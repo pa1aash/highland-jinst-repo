@@ -76,3 +76,7 @@ data/runs/**/*.bin
 *~
 .idea/
 .vscode/
+
+# clangd / local dev artifacts
+sim/compile_commands.json
+sim/build/

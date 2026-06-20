@@ -84,17 +84,18 @@ the double-null risk cheaply and **sets the HEADLINE** that the campaign is then
 
 ## BUILD MANIFEST (from-scratch — there is no pre-existing code)
 
-- [ ] **Geant4 application** (`sim/`): single-particle gun through a target slab into a
+- [x] **Geant4 application** (`sim/`): single-particle gun through a target slab into a
   downstream scorer; configurable momentum; per-event projected kink angles written out.
-  - [ ] `DetectorConstruction` — world, target volume (loads topology geometry), upstream/
-    downstream scoring planes, optional telescope/air to mimic measurement chain.
-  - [ ] `PhysicsList` — **FTFP_BERT + EmStandard_opt4 + WentzelVI + single scattering**,
-    tightened production cuts, small max step (the tail-trustworthy starting point;
-    `ROADMAP_SOURCE.md` §2.4).
-  - [ ] `PrimaryGenerator` — particle gun, momentum from macro (3 energies).
-  - [ ] Scoring — projected kink angle (in/out direction), traversed line-integral t per
-    event where available; ROOT or flat-file output.
-  - [ ] `CMakeLists.txt` + run macros (`vis.mac`, batch `run.mac`).
+  *(S3; Geant4 11.3.2, MT, ROOT output; GATE 3 PASS.)*
+  - [x] `DetectorConstruction` — vacuum world, PLA target slab (G4Box; thickness/material/
+    maxStep macro params; X₀ from `GetRadlen()`). STL-lattice swap-in deferred to S4. *(S3)*
+  - [x] `PhysicsList` — **FTFP_BERT + EmStandard_opt4 (⇒ WentzelVI + single scattering for
+    protons) + StepLimiterPhysics**, cut 0.05 mm, maxStep 0.1 mm (macro params). *(S3)*
+  - [x] `PrimaryGenerator` — proton pencil gun, kinetic energy from macro (200/500/1000 MeV);
+    optional Gaussian divergence. *(S3)*
+  - [x] Scoring — per-primary projected kink angle from entry/exit momentum directions;
+    ROOT ntuple + JSON metadata sidecar (X₀, t/X₀, cut, maxStep, N). *(S3)*
+  - [x] `CMakeLists.txt` + run macros (`vis.mac`, batch `run.mac`) + `run_campaign.sh`. *(S3)*
 - [ ] **Geometry generator** (`geom/`): five topologies → STL/GDML + parametric placement.
   - [ ] Topologies: **(1) solid control, (2) extruded rectilinear lattice, (3) cubic/strut
     lattice, (4) gyroid (TPMS), (5) a second TPMS or stochastic foam** — final five fixed
@@ -189,7 +190,7 @@ results.)
 | **S0** | Roadmap + scaffold + license | ROADMAP.md, STATE.md, tree, LICENSE, compiling paper stub *(done)* |
 | **S1** | Literature: verified references.bib + gap check | `paper/references.bib` (33 refs), `LIT_NOTES.md` *(done)* |
 | S2 | Theory hardening: cumulant deconvolution + N_eff derivation; Highland validation | `paper/sections/theory.tex` (Results 1/2/3), `THEORY_CHECK.md` (per-eqn PASS), `analysis/lib/theory.py`+tests *(done; GATE 2 PASS)*. Highland-validation residual deferred to S3 (needs Geant4 σ_meas). |
-| S3 | Geant4 core (the app) | `sim/` builds; runs a single track through a slab |
+| S3 | Geant4 core (the app) | `sim/` builds + runs; **GATE 3 PASS** — Highland width −3.1/−3.7% (16 mm), κ₄ floor linear (R²≈0.99, ~−18% D4 carry); `VALIDATION.md`, `METHODS_NOTES.md` *(done)* |
 | S4 | Geometry generators (5 topologies) + ray-tracer → **E1** | `geom/`, `data/geom_stats/`, N_eff inputs |
 | S5 | **E0** find the break (matched-pair sweep) + **set HEADLINE BRANCH** | break location/bound; spine decided; headline locked |
 | S6 | Full campaign 5×4×3 + baselines + **E2** re-analysis (reads S5 headline) | `data/runs/` populated; Δκ₄ + CIs; collapse |
@@ -213,3 +214,9 @@ results.)
   0 invented steps); `theory.tex` compiles in `make pdf` with all symbols defined;
   `analysis/lib/theory.py` passes limit-tests (extruded N_eff=1 → 3(1−f)/f; telegraph Var(t)
   + both limits; γ₂-vs-N_eff slope = −1) via `test_theory.py` (21/21). **VERIFIED & PASSED (S2).**
+- [x] **GATE 3 (S3):** `mcs_sim` builds (locked physics confirmed) + emits per-track kink
+  angles; `VALIDATION.md` width matches Highland within −3.1…−3.7% at the 16 mm headline for
+  every energy (step-converged ⇒ physical offset, STOP cleared); solid-slab κ₄ = intrinsic
+  floor (no geometric tail) linear in t to R²≈0.99; empty-frame + solid-control baselines
+  exist. **VERIFIED & PASSED (S3).** Carry-forward: ~−18% κ_M″ (D4) curvature → carry
+  ½κ_M″·Var(t) in the S6 subtraction (preserves N_eff⁻¹).

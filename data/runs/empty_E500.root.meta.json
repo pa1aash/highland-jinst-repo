@@ -1,0 +1,10 @@
+{
+  "material": "G4_Galactic",
+  "thickness_mm": 16,
+  "density_g_cm3": 1e-25,
+  "X0_mm": 6.30435e+27,
+  "t_over_X0": 2.53793e-27,
+  "maxStep_mm": 0.1,
+  "cut_mm": 0.05,
+  "n_events": 200000
+}
