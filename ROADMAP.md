@@ -64,9 +64,10 @@ the double-null risk cheaply and **sets the HEADLINE** that the campaign is then
   *Action:* sweep cell size / momentum in full Geant4 until prediction and transport
   diverge. *Outputs:* `data/runs/E0_*`, break location or bound. *Decides the spine and sets
   the HEADLINE before the campaign.* **Owner: S5.**
-- [ ] **E1 — geometry statistics.** *Inputs:* 9 (5×topology, infill variants) geometries.
-  *Action:* ray-trace p(t), two-point function S₂, ℓ_int for all. *Outputs:*
-  `data/geom_stats/*`, the **N_eff collapse plot** input. **Owner: S4.**
+- [x] **E1 — geometry statistics.** *Done S4:* ray-traced p(t), C(u), ℓ_int, N_eff for
+  5 topologies × 4 infills × 6 cell sizes → `data/geom_stats/summary.csv` (120 rows) +
+  `fig_neff_collapse.pdf`. Estimator validated vs theory (telegraph, 1.70%). Finding:
+  periodic N_eff cell-independent, stochastic ∝1/cell; diamond extreme D3 suppression.
 - [ ] **E2 — re-analysis.** *Inputs:* full 5×4×3 campaign runs (S6). *Action:*
   cumulant-deconvolved Δκ₄ with bootstrap CIs across the campaign; mixture-MLE *f* vs
   mass-measured *f* closure. *Outputs:* `data/analysis/E2_*`. **Owner: S6.**
@@ -96,8 +97,9 @@ the double-null risk cheaply and **sets the HEADLINE** that the campaign is then
   - [x] Scoring — per-primary projected kink angle from entry/exit momentum directions;
     ROOT ntuple + JSON metadata sidecar (X₀, t/X₀, cut, maxStep, N). *(S3)*
   - [x] `CMakeLists.txt` + run macros (`vis.mac`, batch `run.mac`) + `run_campaign.sh`. *(S3)*
-- [ ] **Geometry generator** (`geom/`): five topologies → **ASCII** STL (CADMesh
+- [x] **Geometry generator** (`geom/`): five topologies → **ASCII** STL (CADMesh
   built-in reader is ASCII-only — see `CADMESH_CHECK.md`) + parametric placement.
+  *(done S4: `geom/{topologies,generate}.py`; 20 parts f<1%, watertight, GUARD1–4.)*
   - [ ] Topologies: **(1) solid control, (2) extruded rectilinear lattice, (3) cubic/strut
     lattice, (4) gyroid (TPMS), (5) a second TPMS or stochastic foam** — final five fixed
     in S4; *equal-areal-density solid slab* (~4 mm solid PLA) is a required baseline.
@@ -110,9 +112,9 @@ the double-null risk cheaply and **sets the HEADLINE** that the campaign is then
     the **same effective f as the strut lattice at matched cell size**, so the **D3 TPMS
     suppression** prediction is a *clean topology test* (ℓ_int/N_eff difference at equal f),
     **not an f-confound**. Record achieved f per geometry for closure.
-- [ ] **Ray-tracer** (`geom/`): cast beam-direction rays through each geometry →
-  p(t) histogram, two-point function S₂(z), directional integral correlation length ℓ_int,
-  N_eff = L/(2 ℓ_int). CPU-days, not cluster-scale.
+- [x] **Ray-tracer** (`geom/raytrace.py`): beam-direction rays → p(t), C(u), ℓ_int,
+  Var(t), N_eff_exact (primary) + N_eff_asymp. *(done S4; estimator validated vs
+  telegraph theory to 1.70%; nxy=72,dz=cell/32 converged.)*
 - [ ] **Campaign driver**: 5 topologies × 4 infills × 3 energies + baselines (solid,
   equal-mass solid slab, empty frame/air, one single-scattering point). Emits
   `data/runs/<tag>/`.
@@ -200,7 +202,7 @@ results.)
 | **S1** | Literature: verified references.bib + gap check | `paper/references.bib` (33 refs), `LIT_NOTES.md` *(done)* |
 | S2 | Theory hardening: cumulant deconvolution + N_eff derivation; Highland validation | `paper/sections/theory.tex` (Results 1/2/3), `THEORY_CHECK.md` (per-eqn PASS), `analysis/lib/theory.py`+tests *(done; GATE 2 PASS)*. Highland-validation residual deferred to S3 (needs Geant4 σ_meas). |
 | S3 | Geant4 core (the app) | `sim/` builds + runs; **GATE 3 PASS** — Highland width −3.1/−3.7% (16 mm), κ₄ floor linear (R²≈0.99, ~−18% D4 carry); `VALIDATION.md`, `METHODS_NOTES.md` *(done)* |
-| S4 | Geometry generators (5 topologies, **ASCII STL**) + ray-tracer → **E1** | `geom/`, `data/geom_stats/`, N_eff inputs. **Must also:** (a) emit the E0 matched pair (rectilinear↔gyroid, equal f AND equal ℓ_int) across the E0 cell-size sweep, cached for S5; (b) match gyroid/TPMS effective f to the strut lattice at matched cell size (clean D3 topology test, no f-confound). |
+| S4 | Geometry generators (5 topologies, **ASCII STL**) + ray-tracer → **E1** | *(done; GATE 4 PASS)* `geom/{topologies,generate,raytrace,e1,e0_pair}.py`, `data/geom_stats/{summary,e0_pair}.csv`, `fig_neff_collapse.pdf`. (a) E0 pair: f+cell matched, **ℓ_int NOT matchable (rect↔gyroid periodic+disjoint) → GUARD4 FLAG**, matched-(f,cell) pair shipped; (b) matched-f across topologies <0.15% (clean D3 test). **Finding: periodic N_eff cell-independent; voronoi (stochastic) ∝1/cell.** |
 | S5 | **E0** find the break (matched-pair sweep) + **set HEADLINE BRANCH** | break location/bound; spine decided; headline locked |
 | S6 | Full campaign 5×4×3 + baselines + **E2** re-analysis (reads S5 headline) | `data/runs/` populated; Δκ₄ + CIs; collapse |
 | S7 | **E3** affordability | track-count result |
@@ -223,6 +225,12 @@ results.)
   0 invented steps); `theory.tex` compiles in `make pdf` with all symbols defined;
   `analysis/lib/theory.py` passes limit-tests (extruded N_eff=1 → 3(1−f)/f; telegraph Var(t)
   + both limits; γ₂-vs-N_eff slope = −1) via `test_theory.py` (21/21). **VERIFIED & PASSED (S2).**
+- [x] **GATE 4 (S4):** watertight ASCII STL/topology×infill (f<1%), all 5 load via CADMesh
+  (G4 vol==trimesh, 0 nav err); `summary.csv` w/ N_eff_exact+asymp (120 rows); telegraph
+  estimator-validation reproduces theory.py Var(t)+ℓ_int to **1.70%** (STOP cleared);
+  `e0_pair.csv` matched-(f,cell), **ℓ_int unmatchable→GUARD4 FLAGGED** (not silently shipped);
+  facet counts reported (voronoi >200k → voxelize in S6); `fig_neff_collapse.pdf` renders;
+  ℓ_int converged. **VERIFIED & PASSED (S4).**
 - [x] **GATE 3 (S3):** `mcs_sim` builds (locked physics confirmed) + emits per-track kink
   angles; `VALIDATION.md` width matches Highland within −3.1…−3.7% at the 16 mm headline for
   every energy (step-converged ⇒ physical offset, STOP cleared); solid-slab κ₄ = intrinsic

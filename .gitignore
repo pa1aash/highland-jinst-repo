@@ -83,3 +83,10 @@ sim/build/
 
 # clangd index cache
 **/.cache/
+
+# generated STL meshes (regenerable via geom/generate.py + e0_pair.py)
+geom/stl/*.stl
+geom/stl/e0_pair/*.stl
+
+# keep small geometry-stats raw caches (E1 outputs for S6)
+!data/geom_stats/*.npz

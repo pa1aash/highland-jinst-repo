@@ -78,3 +78,89 @@ cd sim && cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build 
 bash sim/run_campaign.sh                 # data/runs/{solid_E*_t*,empty_E*}.root
 python analysis/validate_highland.py     # -> VALIDATION.md
 ```
+
+---
+
+# S4 — geometry generation, ray-tracer, E1, E0 (provenance)
+
+## Topologies (`geom/topologies.py`)
+Five topologies as periodic/voxel material fields, L=10 mm, beam +z:
+**rectilinear** = cubic strut lattice (struts along x,y,z cell edges; 3-D, has
+z-structure — the printable rectilinear lattice; the 2-D extruded grid is the
+analytic N_eff=1 limit, theory B9); **gyroid / schwarz-P / diamond** TPMS
+(solid = {implicit > level}); **voronoi** = stochastic closed-cell foam
+(Voronoi-face walls, the near-Markov case). Infill f∈{0.20,0.30,0.40,0.50},
+campaign cell 2.5 mm.
+
+## STL generation (`geom/generate.py`) + guards
+- f is the **periodic unit-cell** fraction (a lattice property; tuned/reported on
+  the periodic cell, not the clipped single-cell mesh). All 20 campaign parts hit
+  target f to **<1%** (max +0.36%); **GUARD 3** matched-f spread across topologies
+  **<0.15%** per infill (clean topology test).
+- **GUARD 1 (ASCII):** own ASCII-STL writer; every file re-opened and asserted
+  `solid` header / no NUL / has `facet`. Marching-cubes facets are oriented
+  **outward** (positive signed volume) — skimage winds inward, which gave G4
+  negative-volume inside-out solids and stuck tracks until flipped.
+- **GUARD 2 (facets):** campaign parts are a **single transverse unit cell × full
+  L** (1×1×4 cells) — a 4×4×4 block is ~1.1M facets; single-cell is 62–105k.
+  S6 uses these with **reflective transverse boundaries** + beam sampling across
+  the cell (task-sanctioned; identical p(t)). **Voronoi exception:** the
+  closed-cell foam is facet-prohibitive (3×3 block = 0.73–0.84M facets; loads in
+  G4 but ~324 s/part) → **DECISION: voronoi uses a voxelized G4 representation in
+  S6** (its ray stats already come from the voxel field, not the STL). The four
+  analytic topologies (62–105k facets) load in <1 s and ship as tessellated solids.
+- **CADMesh round-trip:** all 5 topologies load; G4 `GetCubicVolume` matches
+  trimesh exactly (e.g. gyroid 25.12, voronoi 225.17 mm³); 100 primaries, 0 nav
+  errors after the winding fix.
+
+## Ray-tracer (`geom/raytrace.py`) + convergence
+- Per transverse ray: t=∫χ dz; cumulants of p(t); unbiased along-z autocovariance
+  C(u) (÷(Nz−k), not ÷Nz — the biased form imposes a Bartlett window that biased
+  l_int low by ~l_int/L); l_int=(1/C0)∫C du; Var(t); N_eff_exact, N_eff_asymp.
+- **Ray-density convergence (gyroid f0.4):** chosen **nxy=72 (5184 rays/cell),
+  dz=cell/32** → Var(t)/N_eff stable to **<2%**, l_int to **<3%** (dz-limited)
+  across nxy∈{48..128}, dz∈{cell/16..cell/64}.
+
+## E1 + cross-checks (`geom/e1.py` → `data/geom_stats/summary.csv`, 120 rows)
+- **GATE 4 estimator validation (`geom/validate_estimator.py`):** a synthetic
+  telegraph field of known λ_c run through the estimator reproduces theory.py B10
+  Var(t) and l_int=λ_c to **worst residual 1.70%** (tol 5%) → PASS. STOP cleared.
+- theory.py cross-checks: **B7** shape-law identity γ2=3Var/⟨t⟩²=3(1−f)/(fN_eff)
+  to **4e-16**; **B9** extruded (z-constant) → **N_eff=1.000**; **B8** asymptotic.
+- **Key finding — periodic vs stochastic N_eff(cell):** for *deterministic
+  periodic* lattices l_int and N_eff are **cell-independent** (identical cells stay
+  correlated over L) and topology-fixed (gyroid N_eff≈3.86, rect≈2.08,
+  schwarzp≈2.18); the L/(2·l_int) "independent-cell" scaling is a **stochastic**
+  property — voronoi N_eff∝1/cell (26.7→7.5 over cell 0.5→3.3). Diamond is the
+  extreme D3-suppression case (oscillating C → N_eff 40→∞ as Var(t)→0). **Use
+  N_eff_exact (robust) for the campaign; N_eff_asymp only where many-cell holds.**
+- **D2 (foam Markov-ness):** voronoi closed-cell solid-chord distribution vs
+  exponential: KS=0.31, p≈0 (n≈3.1×10⁴) → **not strongly Markov** (closed-cell
+  walls ≠ Poisson chords). Logged observation, not a gate. (The clean Markov
+  validation uses the true telegraph field above.)
+
+## E0 matched pair (`geom/e0_pair.py` → `data/geom_stats/e0_pair.csv`)
+- **GUARD 4 FLAG:** rect↔gyroid **cannot** be matched in l_int — periodic l_int is
+  cell-independent and topology-fixed, and the ranges are **disjoint** (rect≈4.32,
+  gyroid≈2.32 mm; z-columns vs interpenetrating) for *all* (f,cell). Shipped the
+  feasible pair: **matched f (0.40) and cell size**, topology varied (l_int/N_eff
+  differ = the clean topology contrast). csv reports both topologies' f, l_int,
+  N_eff per cell with `l_int_match_ok=False`. *If an equal-N_eff contrast is
+  wanted, S5 should pair a stochastic foam (tunable N_eff) vs a periodic lattice.*
+- Sweep cells 0.01–3 mm; single **cubic** unit-cell STLs cached to
+  `geom/stl/e0_pair/` (S5 tiles by reflection in all 3 axes — a full-L sub-mm part
+  is GB-scale). Momenta {100,200,500,1000} MeV. **Expected break (S5):** lateral
+  scattering ~20–70 µm → straight-chord prediction breaks at cell ~**0.02–0.1 mm
+  (sub-printable)**; lower momentum pushes it to larger cells; no break at
+  printable scale (>~0.3 mm) even at 100 MeV ⇒ the design-rule result.
+
+## Reproduce (S4)
+```sh
+conda activate g4highland
+python geom/validate_estimator.py        # GATE 4 estimator check
+python geom/generate.py                  # geom/stl/*.stl + manifest.csv
+python geom/e1.py                        # data/geom_stats/summary.csv + npz
+python geom/e0_pair.py                   # data/geom_stats/e0_pair.csv + e0 STLs
+python figs/src/fig_neff_collapse.py     # figs/fig_neff_collapse.pdf
+```
+(STL meshes are gitignored — regenerable.)
