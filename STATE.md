@@ -4,7 +4,13 @@ Live state across the 13-session build. `ROADMAP.md` holds the plan + checkboxes
 holds the session log, the numbers as they land, and the gate results. Update at the end of
 every session.
 
-**HEADLINE = UNSET** (set in S5 after E0; see ROADMAP "HEADLINE BRANCH").
+**HEADLINE = DESIGN-RULE (provisional, analytic) — NOT empirically locked.** S5 sets it from
+the lateral-scattering break-scale prediction: y_rms(p) is sub-printable at every momentum incl.
+100 MeV (40 µm = 0.08× the 0.5 mm FDM limit; ≥12× below print at all p), so the homogeneous
+approximation is valid across the whole manufacturable range. **The empirical break (Δκ₄_G4
+departure) is NOT measured — the production Geant4 detector is a homogeneous G4Box and cannot
+load the lattice STLs (S5 BLOCKER below); compute unprovisioned.** Final lock pends the lattice
+campaign after the detector build. Both framings pre-registered first (ROADMAP "HEADLINE BRANCH").
 
 ---
 
@@ -16,6 +22,7 @@ every session.
 | S1 | 2026-06-20 | Verified `paper/references.bib` (33 refs, elsarticle-num, 6 thematic blocks): all arXiv IDs checked vs arXiv API, all DOIs/vols/pages vs Crossref — **0 fabricated, 0 unverified**. Kiedrowski–Vu (2412.19359) VERIFIED → STOP cleared. Caught 6 plan errors (Fioretti≠Lechner; Kim≠Batič; 1909.13725=EUDAQ2 not MBI→added Arling; Frühwirth=2001; Jansen res ~50µm not 50–180; 470M/kHz not from Jansen–Schütze). Extracted paraphrased cited-claim loci for the 4 load-bearing sources → `LIT_NOTES.md`. Gap stress-tested (30+ queries) + two-literatures-disjoint confirmed by direct reference-list reads: **gap HOLDS, no direct threat**; narrowed wording ("geometry- vs cross-section-induced", "kurtosis-based criterion") and added 4 cite-and-distinguish refs (su1996, gottschalk2010, poley2021, cmstracker2024). bibtex `\nocite{*}` test clean. Committed + pushed. |
 | S2 | 2026-06-20 | **Theory typeset + verified + encoded (GATE 2 PASS).** Role: checked the supplied derivation, did not originate. `THEORY_CHECK.md`: per-equation independent verification — dims (§A), B1 scale-mixture κ₄=3Var(v), B2 floor κ_M=bt linearity + exact 2nd-order residual ½κ_M″Var(t), B3 law-of-total-cumulants κ₄=⟨κ_M⟩+3a²Var(t), B4 κ₄-additivity (γ₂ ratio not additive), B5 subtraction Δκ₄=3a²Var(t), B6 triangular-weight Var(t) identity, B7 N_eff shape law, B8 many-cell N_eff=L/2ℓ_int, B9 extruded N_eff=1 EXACT + verified factor-of-2 note (ℓ_int=L ⇒ asymptote=½ out of regime), B10 telegraph finite-L Var(t) + both limits + λc=ΛsΛv/(Λs+Λv), B11 TPMS suppression chain. **All PASS; 0 invented steps; 0 `\needswork` blockers.** 4 deferred items logged (D1 Highland-log a(t)→S3 residual; D2 Kiedrowski–Vu numerical match→E1/S4; D3 TPMS S₂ oscillation premise→S4; D4 2nd-order floor residual). Typeset → `paper/sections/theory.tex` (notation block, every symbol defined once, Results 1/2/3 boxed; wired via `02_theory.tex`→`\input`); `make pdf` exits 0, 8 pp, 0 undefined refs / 0 overfull. Encoded → `analysis/lib/theory.py` + `test_theory.py` (**21/21 pass**: extruded N_eff=1 & γ₂=3(1-f)/f; Markov L≫λc→L/2λc; L≪λc→1; γ₂-vs-N_eff & Δκ₄-vs-N_eff log-log slope=−1). Committed + pushed. |
 | S3 | 2026-06-20 | **Geant4 core built + locked physics + Highland validation (GATE 3 PASS).** Built `sim/` from scratch (all S0 stubs) → `mcs_sim` (Geant4 11.3.2, conda env `g4highland`, MT, ROOT ntuple output). Physics LOCKED: `FTFP_BERT` + `ReplacePhysics(G4EmStandardPhysics_option4)` (gives WentzelVI MSC + single Coulomb scattering for protons) + `G4StepLimiterPhysics`; cut 0.05 mm, maxStep 0.1 mm (macro params). PLA = C₃H₄O₂ ρ1.24; **X₀=315.42 mm from `GetRadlen()`** (≈ lit. 32 cm ✓), used in Highland (no lit. number). Campaign: proton pencil, E∈{200,500,1000} MeV × t∈{3,4,8,16} mm + 3 empty-frame (vacuum). Scoring: per-primary projected kink (entry/exit dir). **Width gate PASS**: σ_core (tail-robust 68% half-width) vs Highland θ₀ at headline 16 mm = **−3.07/−3.65/−3.31%** (200/500/1000) — verified step-converged (maxStep 0.4→0.02 mm flat ⇒ physical Highland offset, not artifact). **κ_M linearity PASS**: κ₄ (fixed per-energy telescope-acceptance window 5·σ_core@16mm) linear in t to R²≈0.987; **but the quadratic gives a ~−18% D4 curvature correction** (κ_M″<0) that MUST be carried in the S6 Δκ₄ subtraction (∝Var(t), preserves N_eff⁻¹ exponent). Empty-frame κ₄≈0 (clean baseline). → `VALIDATION.md`, `METHODS_NOTES.md`. Committed + pushed. |
+| S5 | 2026-06-21 | **E0 prediction + 100 MeV calibration; HEADLINE provisionally DESIGN-RULE; empirical break BLOCKED (GATE 5 PARTIAL).** Pre-registered BOTH framings (criterion / design-rule) into ROADMAP with verbatim abstract sentences + §5 emphasis + figure ordering, committed first. **(T2)** Ran 100 MeV solid calibration (`solid_E100_t{3,4,8,16}`@500k, ~3s/40k → trivial compute) → **W(100)=79.85 mrad**, σ_core@4=6.950, a(100)=1.72e-5, d4frac=−20.9%, appended to Locked-analysis-parameters (200/500/1000 reproduce S3 exactly). **(T3)** Built the line-integral null `analysis/e0_break.py`: Δκ₄_LI=3a²Var(t) with D4 renorm, Var(t) cell-INDEPENDENT (rect 11.53, gyroid 6.21 mm²) ⇒ the null is FLAT in cell (deterministic-periodic t(x,y)=L·g(x/c,y/c)). **(T5-analytic)** Break scale = lateral MCS y_rms=(L/√3)θ₀@4mm = **40/20/8.7/4.8 µm** at 100/200/500/1000 MeV — sub-printable at every p (100 MeV = 12.5× below 0.5 mm FDM, below even 0.05 mm SLA). Topology-contrast PREDICTED **same** break cell (y_rms scattering-set, topology-independent). → `data/analysis/e0_break.{json,md}` + `e0_li_prediction.csv` + `figs/fig_break.pdf`. **(T4 BLOCKER)** Full Geant4 on the lattice NOT runnable: `DetectorConstruction.cc` is homogeneous `G4Box` only — CADMesh/STL loading never integrated into `mcs_sim` (only the S4 standalone test harness), no reflective-cell boundary; campaign compute is the unfilled `[FILL]`. Δκ₄_G4, the measured residual, the empirical topology-contrast, and the above-break agreement are therefore UNMEASURED — reported, not fabricated. Remaining work + compute budget in `e0_break.md §5`. |
 | S4 | 2026-06-20 | **Geometry + ray-tracer + E1 + E0 matched pair (GATE 4 PASS).** 5 topologies (`geom/topologies.py`): rectilinear strut, gyroid/schwarz-P/diamond TPMS, voronoi foam; f∈{.2,.3,.4,.5}, campaign cell 2.5 mm, L=10. `geom/generate.py` → 20 watertight ASCII STLs, **f<1%** (GUARD1 ascii re-check; outward-winding fix after G4 negative-volume/stuck-track bug; GUARD3 matched-f spread <0.15%). **GUARD2:** campaign parts = single transverse cell×L (62–105k facets; 4×4×4 = 1.1M) for S6 reflective boundaries; **voronoi 0.73–0.84M facets (~324s G4 load) → DECISION: voxelized G4 rep in S6**. CADMesh round-trip: all 5 load, G4 vol == trimesh, 0 nav err. **GATE 4 estimator validation** (`validate_estimator.py`): synthetic telegraph reproduces theory.py B10 Var(t)+l_int=λc to **worst 1.70%** (tol 5%) → PASS. E1 (`e1.py` → `summary.csv`, 120 rows): N_eff_exact + N_eff_asymp; **B7 identity 4e-16, B9 extruded N_eff=1.000**. **Finding: periodic-lattice N_eff is cell-INDEPENDENT (topology-fixed); only stochastic voronoi scales N_eff∝1/cell**; diamond = extreme D3 suppression (N_eff 40→∞). D2 foam exp-chord KS=0.31 (not strongly Markov). Ray density nxy=72,dz=cell/32 (converged <2% Var/N_eff, <3% l_int). **E0** (`e0_pair.csv`): **GUARD4 FLAG — rect↔gyroid l_int NOT matchable** (periodic, disjoint 4.32 vs 2.32); shipped matched-(f,cell) pair, topology varied; cubic-cell STLs cached (S5 reflects 3-axis); expected break sub-printable ~0.02–0.1 mm. `fig_neff_collapse.pdf` renders (117 pts, N_eff 2→10⁴). STLs gitignored (regenerable). Committed + pushed. |
 
 ---
@@ -31,7 +38,9 @@ every session.
 | Width invariance across topologies | max\|σ_meas/σ_Highland − 1\| | — | — | E2 / S6 |
 | Δκ₄ vs N_eff fitted exponent | (theory = −1) | — | — | E2 / S6 |
 | Mixture-MLE f vs mass f (closure) | f_MLE − f_mass | — | — | E2 / S6 |
-| Break location | (cell size, momentum) | — | — | E0 / S5 |
+| Break location (PREDICTED, analytic) | cell_break(p) ≈ y_rms=(L/√3)θ₀ | **40 / 20 / 8.7 / 4.8 µm** (100/200/500/1000 MeV) | sub-printable; ≥12× below 0.5 mm FDM at all p | E0 / S5 (lateral-scattering) |
+| Break location (EMPIRICAL, Δκ₄_G4) | (cell size, momentum) | **BLOCKED** — homogeneous-only G4 detector; compute unprovisioned | pending detector build + campaign | E0 / S6 |
+| Topology contrast (PREDICTED) | rect vs gyroid break cell | **same** (y_rms is scattering-set, topology-independent) | empirical test pending | E0 / S5 |
 | Shape-channel track count | N_tracks | — | — | E3 / S7 |
 | Print-realism Δκ₄ shift | δ(Δκ₄) | — | — | E4 / S8 |
 | MSC-model systematic spread | Δκ₄ spread | — | — | E5 / S9 |
@@ -48,9 +57,16 @@ exact (the raw 4th moment is acceptance-dependent / rare-event-dominated).
 
 | E [MeV] | σ_core@16 mm [mrad] | W(E) = 5·σ_core@16 mm [mrad] | D4 amplitude corr. κ_M″/(6a²) |
 |--:|--:|--:|--:|
+| **100**  | **15.970** | **79.85** | **−20.9%** |
 | 200  | 7.567 | 37.84 | −16.7% |
 | 500  | 3.243 | 16.22 | −19.3% |
 | 1000 | 1.790 |  8.95 | −19.6% |
+
+**100 MeV added S5** (E0 momentum extension; `analysis/e0_break.py`, runs
+`solid_E100_t{3,4,8,16}` @500k). σ_core@4 mm = 6.950 mrad, a(100) = 1.720e-05
+rad²/mm, βcp = 190.37 MeV. Computed identically to S3 (same estimator + fixed-window
+rule); 200/500/1000 reproduce S3 exactly. W(100) is applied as a FIXED ABSOLUTE cut,
+identically to the line-integral prediction and to any future Geant4 lattice run.
 
 **Application rule (S6) — do not deviate:** apply W(E) as a **FIXED ABSOLUTE
 angular cut per energy**, identically to the structured target *and* its
@@ -77,6 +93,7 @@ final locked value.
 | GATE 1 | S1 | PASS | 33/33 refs verified (0 UNVERIFIED); Kiedrowski–Vu confirmed; `LIT_NOTES.md` has paraphrased cited-claim loci for the 4 load-bearing sources; gap confirmed + narrowed in writing (§4b, 6 threats neutralized); references.bib passes bibtex `\nocite{*}` test (33 bibitems, 0 Warning--, 0 errors) and the real `make pdf` still exits 0 |
 | GATE 2 | S2 | PASS | every equation PASS in `THEORY_CHECK.md` (§A dims, §B1–B11, §C results) — **0 `\needswork` blockers, 0 invented steps**; `theory.tex` compiles inside `make pdf` (8 pp, 0 undefined refs, 0 overfull), all symbols defined once in the notation block; `theory.py` passes the limit-tests via `test_theory.py` (**21/21**): N_eff→1 reproduces bare-shape 3(1−f)/f, telegraph reproduces Var(t) + both limits (L≫λc→L/2λc, L≪λc→1), γ₂-vs-N_eff slope = −1. Deferred (non-blocking) cross-checks D1–D4 logged in `THEORY_CHECK.md §D`. |
 | GATE 4 | S4 | PASS | watertight ASCII STL per topology×infill (f<1%, GUARD1/3), all 5 load via CADMesh (G4 vol==trimesh, 0 nav err); `summary.csv` complete w/ N_eff_exact+N_eff_asymp (120 rows); **synthetic-telegraph estimator validation reproduces theory.py Var(t)+l_int to worst 1.70%** (recorded; STOP cleared); `e0_pair.csv` ships matched-(f,cell) pair with **l_int_match_ok=False FLAGGED** (rect↔gyroid l_int disjoint, not matchable — periodic; unmatched not silently shipped, reason logged); facet counts reported, **voronoi >200k decision recorded (voxelize in S6)**; `fig_neff_collapse.pdf` renders; l_int converged in ray density. Finding: periodic N_eff cell-independent, stochastic ∝1/cell. |
+| GATE 5 | S5 | **PARTIAL / BLOCKED** | Prediction side COMPLETE: both framings pre-registered first; W(p) incl. **W(100)=79.85 mrad** locked + applied identically to the line-integral prediction and (future) Geant4; Δκ₄_LI null built (cell-independent); break BOUNDED analytically at y_rms(p)=40/20/8.7/4.8 µm — sub-printable at all p (≥12× below FDM) → provisional **design-rule**; residual-threshold documented (max(20%,3σ_boot)). **Empirical side BLOCKED:** no lattice-loading Geant4 detector (homogeneous G4Box only; CADMesh never integrated) + compute unprovisioned ⇒ Δκ₄_G4, the measured break, the topology-contrast test, and the above-break agreement are NOT produced. Gate's empirical clauses cannot be satisfied this session; HEADLINE is provisional pending the detector build + campaign (`e0_break.md §5`). |
 | GATE 3 | S3 | PASS | `mcs_sim` builds (Geant4 11.3.2, locked physics list confirmed) + emits per-track projected kink angles; `VALIDATION.md` width matches Highland within **−3.1 to −3.7%** at the headline 16 mm for every energy (step-converged ⇒ physical, not a step/cut artifact — the STOP condition is cleared); solid-slab κ₄ is the intrinsic floor only (no geometric tail, Var(t)=0) and is linear in t to R²≈0.987; empty-frame + solid-control baselines exist. **Caveat carried forward:** the κ_M(t) floor has a measured ~−18% second-order (D4) curvature (κ_M″<0) — Result 3's κ₄-subtraction must carry ½κ_M″·Var(t) explicitly in S6 (∝Var(t), so the N_eff⁻¹ exponent is unaffected). |
 
 ---
@@ -87,6 +104,9 @@ final locked value.
   framing (Branch C).
 - [ ] If print-realism shifts Δκ₄ ~ topology differences → drop topology-discrimination
   claim; narrow to f-scaling with measured f_eff.
-- [ ] **The one risk:** double null (prediction never breaks at feasible thinness AND is
-  adequate everywhere) → fall back to design-rule headline (Branch B). E0 (S5) prices this
-  out in week 2.
+- [~] **The one risk:** double null (prediction never breaks at feasible thinness AND is
+  adequate everywhere) → fall back to design-rule headline (Branch B). **S5 analytic pricing:
+  the break scale y_rms(p) is sub-printable at every momentum (≤40 µm), so the design-rule
+  branch is favoured.** Note the S5 design REFRAMES this: sweeping to deliberately sub-printable
+  cells always finds a break, so the real failure mode is the model-error STOP (line-integral
+  fails even at LARGE cell ⇒ Result 2 wrong) — UNTESTED, pending the lattice campaign.

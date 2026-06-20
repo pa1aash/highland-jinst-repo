@@ -90,3 +90,6 @@ geom/stl/e0_pair/*.stl
 
 # keep small geometry-stats raw caches (E1 outputs for S6)
 !data/geom_stats/*.npz
+
+# S5 100 MeV calibration ROOT outputs (regenerable via analysis/e0_break.py runner)
+data/runs/solid_E100_t*.root

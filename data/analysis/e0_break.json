@@ -1,0 +1,179 @@
+{
+  "meta": {
+    "L_mm": 10.0,
+    "f": 0.4,
+    "energies_MeV": [
+      100,
+      200,
+      500,
+      1000
+    ],
+    "print_limit_FDM_mm": 0.5,
+    "print_limit_SLA_mm": 0.05,
+    "physics_list": "FTFP_BERT + EmStandard_opt4 (WentzelVI+SS), cut0.05 maxStep0.1",
+    "residual_threshold": "max(20%, 3 sigma_bootstrap)  [for the empirical pass, pending Geant4]"
+  },
+  "calibration": {
+    "100": {
+      "sigma_core_16": 0.01596965930704166,
+      "W": 0.07984829653520831,
+      "sigma_core_4": 0.0069498612428109344,
+      "a_pow": 1.7196566705801988e-05,
+      "kM2": -3.7018224010187423e-10,
+      "d4frac": -0.2086319568071754,
+      "betacp_MeV": 190.3686132815899
+    },
+    "200": {
+      "sigma_core_16": 0.007567078831702649,
+      "W": 0.037835394158513246,
+      "sigma_core_4": 0.003492985228656263,
+      "a_pow": 3.914612476633582e-06,
+      "kM2": -1.5350031241205494e-11,
+      "d4frac": -0.16694770813954934,
+      "betacp_MeV": 364.8590170873295
+    },
+    "500": {
+      "sigma_core_16": 0.0032426407561079607,
+      "W": 0.016213203780539802,
+      "sigma_core_4": 0.0015079650785650084,
+      "a_pow": 7.205794652328899e-07,
+      "kM2": -5.999722813688149e-13,
+      "d4frac": -0.192582212961758,
+      "betacp_MeV": 826.1803159096074
+    },
+    "1000": {
+      "sigma_core_16": 0.0017897791005611864,
+      "W": 0.008948895502805932,
+      "sigma_core_4": 0.0008338839003642936,
+      "a_pow": 2.1942865426073386e-07,
+      "kM2": -5.672783322875267e-14,
+      "d4frac": -0.1963623703580555,
+      "betacp_MeV": 1484.0765617435584
+    }
+  },
+  "topology_geometry": {
+    "rectilinear": {
+      "var_t": 11.527701635001693,
+      "l_int": 4.2461635694084165,
+      "N_eff": 2.083324801112159,
+      "f": 0.4008005401234568,
+      "t_mean": 4.008005401234568
+    },
+    "gyroid": {
+      "var_t": 6.2146198893080316,
+      "l_int": 2.2442327022605637,
+      "N_eff": 3.863965084892714,
+      "f": 0.40065586419753085,
+      "t_mean": 4.0065586419753085
+    }
+  },
+  "line_integral_prediction": [
+    {
+      "topology": "rectilinear",
+      "E_MeV": 100,
+      "var_t_mm2": 11.527701635001693,
+      "N_eff": 2.083324801112159,
+      "a_pow_rad2_per_mm": 1.7196566705801988e-05,
+      "Dk4_LI_leading_rad4": 1.0226981714059731e-08,
+      "Dk4_LI_d4corr_rad4": 8.093306506824248e-09
+    },
+    {
+      "topology": "rectilinear",
+      "E_MeV": 200,
+      "var_t_mm2": 11.527701635001693,
+      "N_eff": 2.083324801112159,
+      "a_pow_rad2_per_mm": 3.914612476633582e-06,
+      "Dk4_LI_leading_rad4": 5.2995809948065e-10,
+      "Dk4_LI_d4corr_rad4": 4.4148280936236417e-10
+    },
+    {
+      "topology": "rectilinear",
+      "E_MeV": 500,
+      "var_t_mm2": 11.527701635001693,
+      "N_eff": 2.083324801112159,
+      "a_pow_rad2_per_mm": 7.205794652328899e-07,
+      "Dk4_LI_leading_rad4": 1.7956750373058563e-11,
+      "Dk4_LI_d4corr_rad4": 1.4498599648613071e-11
+    },
+    {
+      "topology": "rectilinear",
+      "E_MeV": 1000,
+      "var_t_mm2": 11.527701635001693,
+      "N_eff": 2.083324801112159,
+      "a_pow_rad2_per_mm": 2.1942865426073386e-07,
+      "Dk4_LI_leading_rad4": 1.6651396463303296e-12,
+      "Dk4_LI_d4corr_rad4": 1.338168878399732e-12
+    },
+    {
+      "topology": "gyroid",
+      "E_MeV": 100,
+      "var_t_mm2": 6.2146198893080316,
+      "N_eff": 3.863965084892714,
+      "a_pow_rad2_per_mm": 1.7196566705801988e-05,
+      "Dk4_LI_leading_rad4": 5.51339772490354e-09,
+      "Dk4_LI_d4corr_rad4": 4.3631267689006855e-09
+    },
+    {
+      "topology": "gyroid",
+      "E_MeV": 200,
+      "var_t_mm2": 6.2146198893080316,
+      "N_eff": 3.863965084892714,
+      "a_pow_rad2_per_mm": 3.914612476633582e-06,
+      "Dk4_LI_leading_rad4": 2.8570206358674967e-10,
+      "Dk4_LI_d4corr_rad4": 2.38004758860202e-10
+    },
+    {
+      "topology": "gyroid",
+      "E_MeV": 500,
+      "var_t_mm2": 6.2146198893080316,
+      "N_eff": 3.863965084892714,
+      "a_pow_rad2_per_mm": 7.205794652328899e-07,
+      "Dk4_LI_leading_rad4": 9.680540106703826e-12,
+      "Dk4_LI_d4corr_rad4": 7.81624027028975e-12
+    },
+    {
+      "topology": "gyroid",
+      "E_MeV": 1000,
+      "var_t_mm2": 6.2146198893080316,
+      "N_eff": 3.863965084892714,
+      "a_pow_rad2_per_mm": 2.1942865426073386e-07,
+      "Dk4_LI_leading_rad4": 8.976819744483514e-13,
+      "Dk4_LI_d4corr_rad4": 7.214110141179737e-13
+    }
+  ],
+  "break_scale_prediction": [
+    {
+      "E_MeV": 100,
+      "theta0_4mm_mrad": 6.949861242810934,
+      "y_rms_lateral_mm": 0.04012504259367441,
+      "cell_break_pred_mm": 0.04012504259367441,
+      "vs_FDM": 0.08025008518734882,
+      "vs_SLA": 0.8025008518734881
+    },
+    {
+      "E_MeV": 200,
+      "theta0_4mm_mrad": 3.492985228656263,
+      "y_rms_lateral_mm": 0.0201667596204008,
+      "cell_break_pred_mm": 0.0201667596204008,
+      "vs_FDM": 0.0403335192408016,
+      "vs_SLA": 0.40333519240801596
+    },
+    {
+      "E_MeV": 500,
+      "theta0_4mm_mrad": 1.5079650785650085,
+      "y_rms_lateral_mm": 0.008706240440380628,
+      "cell_break_pred_mm": 0.008706240440380628,
+      "vs_FDM": 0.017412480880761257,
+      "vs_SLA": 0.17412480880761255
+    },
+    {
+      "E_MeV": 1000,
+      "theta0_4mm_mrad": 0.8338839003642936,
+      "y_rms_lateral_mm": 0.0048144309434822,
+      "cell_break_pred_mm": 0.0048144309434822,
+      "vs_FDM": 0.0096288618869644,
+      "vs_SLA": 0.096288618869644
+    }
+  ],
+  "empirical_status": "BLOCKED: production DetectorConstruction is homogeneous G4Box only; lattice STL loading not integrated; campaign compute unprovisioned. Dk4_G4 and the measured residual are NOT computed here. See e0_break.md."
+}
