@@ -1,0 +1,78 @@
+# ---------------------------------------------------------------------------
+# LaTeX (paper/)
+# ---------------------------------------------------------------------------
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.spl
+*.bcf
+*.run.xml
+*.xdv
+# Keep the built manuscript out of git; rebuild with `make pdf`.
+paper/main.pdf
+
+# ---------------------------------------------------------------------------
+# Python (analysis/, figs/, geom/)
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---------------------------------------------------------------------------
+# Geant4 / CMake build dirs (sim/)
+# ---------------------------------------------------------------------------
+build/
+sim/build/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile.cmake
+*.o
+*.so
+*.a
+
+# ---------------------------------------------------------------------------
+# ROOT files and large data
+# ---------------------------------------------------------------------------
+*.root
+*.hdf5
+*.h5
+*.npz
+*.npy
+*.parquet
+# Large raw geometry / mesh artifacts
+*.stl
+*.gdml
+# Large run outputs — keep the directory structure (README/.gitkeep tracked),
+# ignore bulk per-run dumps. Re-add specific small released datasets explicitly.
+data/runs/**/*.csv
+data/runs/**/*.dat
+data/runs/**/*.bin
+
+# ---------------------------------------------------------------------------
+# OS / editor cruft
+# ---------------------------------------------------------------------------
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
