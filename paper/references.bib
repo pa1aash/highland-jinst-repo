@@ -1,8 +1,441 @@
-% references.bib --- populated in S11 from ROADMAP_SOURCE.md "References" section.
-% Key anchors to add: Moliere 1947; Highland 1975; Lynch-Dahl 1991; PDG;
-% Fruhwirth-Liendl; Jansen-Schutze 2018 (1709.01009); DATURA (1903.04169);
-% EUTelescope (2011.10356); EUDAQ2 MBI (1909.13725); Hohlmann (1309.0842);
-% 3DET Weber (2312.04672, 2412.20267); ATLAS IBL (1803.00844); ALICE ITS3
-% (2111.09689); Ivanchenko Geant4 MSC; Lechner (1707.02221); Batic (1502.01507);
-% Kiedrowski-Vu (2412.19359); Larmier-Zoia (1708.00765, 1708.04260).
-% Intentionally empty so main.tex compiles; \bibliography needs the file present.
+% references.bib --- verified S1 (2026-06-20). elsarticle-num style.
+% Every entry was resolved to a real record: arXiv IDs checked against the arXiv
+% API; DOIs/volumes/pages checked against Crossref. NO identifier is fabricated.
+% Verification log + per-source claim loci: ../LIT_NOTES.md. Grouped by the six
+% thematic blocks of ROADMAP_SOURCE.md "References".
+%
+% Plan misattributions corrected here (see LIT_NOTES "Corrections"):
+%   - arXiv:1707.02221 is Fioretti et al. (plan said "Lechner").
+%   - arXiv:1502.01507 is Kim et al. (plan said "Batic").
+%   - arXiv:1909.13725 is the EUDAQ2 framework (Ahlburg et al.); the ~470M-track
+%     material-budget-imaging scale belongs with Arling et al. 2022 (arling2022).
+
+% =====================================================================
+% BLOCK 1 --- MCS theory & angular-distribution structure
+% =====================================================================
+
+@article{moliere1947,
+  author  = {Moli{\`e}re, G.},
+  title   = {Theorie der Streuung schneller geladener Teilchen {I}.
+             {Einzelstreuung} am abgeschirmten {Coulomb}-{Feld}},
+  journal = {Zeitschrift f{\"u}r Naturforschung A},
+  volume  = {2},
+  number  = {3},
+  pages   = {133--145},
+  year    = {1947},
+  doi     = {10.1515/zna-1947-0302}
+}
+
+@article{moliere1948,
+  author  = {Moli{\`e}re, G.},
+  title   = {Theorie der Streuung schneller geladener Teilchen {II}.
+             {Mehrfach}- und {Vielfachstreuung}},
+  journal = {Zeitschrift f{\"u}r Naturforschung A},
+  volume  = {3},
+  number  = {2},
+  pages   = {78--97},
+  year    = {1948},
+  doi     = {10.1515/zna-1948-0203},
+  note    = {the multiple-scattering paper proper (part II)}
+}
+
+@article{highland1975,
+  author  = {Highland, Virgil L.},
+  title   = {Some practical remarks on multiple scattering},
+  journal = {Nuclear Instruments and Methods},
+  volume  = {129},
+  number  = {2},
+  pages   = {497--499},
+  year    = {1975},
+  doi     = {10.1016/0029-554X(75)90743-0}
+}
+
+@article{lynchdahl1991,
+  author  = {Lynch, Gerald R. and Dahl, Orin I.},
+  title   = {Approximations to multiple {Coulomb} scattering},
+  journal = {Nuclear Instruments and Methods in Physics Research Section B},
+  volume  = {58},
+  number  = {1},
+  pages   = {6--10},
+  year    = {1991},
+  doi     = {10.1016/0168-583X(91)95671-Y}
+}
+
+@article{pdg2024,
+  author  = {{Particle Data Group} and Navas, S. and others},
+  title   = {Review of {Particle} {Physics}},
+  journal = {Physical Review D},
+  volume  = {110},
+  number  = {3},
+  pages   = {030001},
+  year    = {2024},
+  doi     = {10.1103/PhysRevD.110.030001},
+  note    = {See ``Passage of particles through matter'' review}
+}
+
+@article{fruhwirth2001,
+  author  = {Fr{\"u}hwirth, R. and Liendl, M.},
+  title   = {Mixture models of multiple scattering: computation and simulation},
+  journal = {Computer Physics Communications},
+  volume  = {141},
+  number  = {2},
+  pages   = {230--246},
+  year    = {2001},
+  doi     = {10.1016/S0010-4655(01)00403-9}
+}
+
+% gottschalk2010: heterogeneous scattering power stays at the 2nd moment
+% (Fermi-Eyges Gaussian closure) --- a width-only foil to cite-and-distinguish
+% (gap threat GT-2, LIT_NOTES s4b).
+@article{gottschalk2010,
+  author  = {Gottschalk, Bernard},
+  title   = {On the scattering power of radiotherapy protons},
+  journal = {Medical Physics},
+  volume  = {37},
+  number  = {1},
+  pages   = {352--367},
+  year    = {2010},
+  doi     = {10.1118/1.3264177},
+  note    = {arXiv:0908.1413; heterogeneous scattering power, 2nd moment only}
+}
+
+% =====================================================================
+% BLOCK 2 --- Beam-telescope scattering metrology & tomography (width-based)
+% =====================================================================
+
+@article{jansen2018,
+  author  = {Jansen, Hendrik and Sch{\"u}tze, Paul},
+  title   = {Feasibility of track-based multiple scattering tomography},
+  journal = {Applied Physics Letters},
+  volume  = {112},
+  number  = {14},
+  pages   = {144101},
+  year    = {2018},
+  doi     = {10.1063/1.5005503},
+  note    = {arXiv:1709.01009}
+}
+
+@article{jansen2018datura,
+  author  = {Jansen, Hendrik and others},
+  title   = {Scattering studies with the {DATURA} beam telescope},
+  journal = {Springer Proceedings in Physics},
+  volume  = {212},
+  pages   = {243--250},
+  year    = {2018},
+  doi     = {10.1007/978-981-13-1313-4_47},
+  note    = {arXiv:1903.04169}
+}
+
+@article{bisanz2020,
+  author  = {Bisanz, Tobias and others},
+  title   = {{EUTelescope}: A modular reconstruction framework for beam
+             telescope data},
+  journal = {Journal of Instrumentation},
+  volume  = {15},
+  number  = {09},
+  pages   = {P09020},
+  year    = {2020},
+  doi     = {10.1088/1748-0221/15/09/P09020},
+  note    = {arXiv:2011.10356}
+}
+
+@article{ahlburg2020,
+  author  = {Ahlburg, P. and others},
+  title   = {{EUDAQ} --- a data acquisition software framework for common
+             beam telescopes},
+  journal = {Journal of Instrumentation},
+  volume  = {15},
+  number  = {01},
+  pages   = {P01038},
+  year    = {2020},
+  doi     = {10.1088/1748-0221/15/01/P01038},
+  note    = {arXiv:1909.13725}
+}
+
+@article{arling2022,
+  author  = {Arling, Jan-Hendrik and others},
+  title   = {Material budget imaging with multi-{GeV} electrons},
+  journal = {Journal of Physics: Conference Series},
+  volume  = {2374},
+  number  = {1},
+  pages   = {012007},
+  year    = {2022},
+  doi     = {10.1088/1742-6596/2374/1/012007}
+}
+
+@article{poley2021,
+  author  = {Poley, Luise and others},
+  title   = {Mapping the material distribution of a complex structure in an
+             electron beam},
+  journal = {Journal of Instrumentation},
+  volume  = {16},
+  number  = {01},
+  pages   = {P01010},
+  year    = {2021},
+  doi     = {10.1088/1748-0221/16/01/P01010},
+  note    = {arXiv:2105.10128; still width-only MBI}
+}
+
+@article{cmstracker2024,
+  author  = {{The Tracker Group of the CMS Collaboration}},
+  title   = {Measurement of the fractional radiation length of a pixel module
+             for the {CMS} {Phase}-2 upgrade via the multiple scattering of
+             positrons},
+  journal = {Journal of Instrumentation},
+  volume  = {19},
+  number  = {10},
+  pages   = {P10023},
+  year    = {2024},
+  doi     = {10.1088/1748-0221/19/10/P10023},
+  note    = {arXiv:2407.13721; width-only MCS metrology as of 2024}
+}
+
+% =====================================================================
+% BLOCK 3 --- Additive manufacturing & porous low-mass structures in detectors
+% =====================================================================
+
+@article{hohlmann2013,
+  author       = {Hohlmann, Marcus},
+  title        = {Printing out particle detectors with 3{D}-printers, a
+                  potentially transformational advance for high-energy physics},
+  journal      = {arXiv preprint},
+  year         = {2013},
+  eprint       = {1309.0842},
+  archivePrefix= {arXiv},
+  primaryClass = {physics.ins-det},
+  note         = {arXiv:1309.0842}
+}
+
+@article{weber2025,
+  author  = {Weber, Tim and Boyarintsev, Andrey and Kose, Umut and others},
+  title   = {Additive manufacturing of a 3{D}-segmented plastic scintillator
+             detector for tracking and calorimetry},
+  journal = {Communications Engineering},
+  volume  = {4},
+  pages   = {41},
+  year    = {2025},
+  doi     = {10.1038/s44172-025-00371-z},
+  note    = {arXiv:2312.04672}
+}
+
+@article{kose2024,
+  author       = {Kose, Umut},
+  title        = {Advances in additive manufacturing of 3{D}-segmented plastic
+                  scintillator detectors for particle physics},
+  journal      = {arXiv preprint},
+  year         = {2024},
+  eprint       = {2412.20267},
+  archivePrefix= {arXiv},
+  primaryClass = {physics.ins-det},
+  note         = {NUFACT 2024; arXiv:2412.20267}
+}
+
+@article{atlasibl2018,
+  author  = {{ATLAS Collaboration}},
+  title   = {Production and integration of the {ATLAS} {Insertable} {B}-{Layer}},
+  journal = {Journal of Instrumentation},
+  volume  = {13},
+  number  = {05},
+  pages   = {T05008},
+  year    = {2018},
+  doi     = {10.1088/1748-0221/13/05/T05008},
+  note    = {arXiv:1803.00844; carbon-foam staves, 1.88\% $X_0$ per track}
+}
+
+@article{its3_2022,
+  author  = {Colella, Domenico},
+  title   = {{ALICE} {ITS} 3: the first truly cylindrical inner tracker},
+  journal = {Journal of Instrumentation},
+  volume  = {17},
+  number  = {09},
+  pages   = {C09018},
+  year    = {2022},
+  doi     = {10.1088/1748-0221/17/09/C09018},
+  note    = {on behalf of the ALICE Collaboration; arXiv:2111.09689}
+}
+
+@article{feher2022,
+  author       = {Feh{\'e}r, Anna and others},
+  title        = {Challenges in the thermal modeling of highly porous carbon
+                  foams},
+  journal      = {arXiv preprint},
+  year         = {2022},
+  eprint       = {2209.09561},
+  archivePrefix= {arXiv},
+  primaryClass = {physics.ins-det},
+  note         = {arXiv:2209.09561; carbon-foam characterization, low material budget}
+}
+
+% =====================================================================
+% BLOCK 4 --- Geant4 condensed-history MSC fidelity
+% =====================================================================
+
+@article{ivanchenko2010,
+  author  = {Ivanchenko, V. N. and Kadri, O. and Maire, M. and Urban, L.},
+  title   = {Geant4 models for simulation of multiple scattering},
+  journal = {Journal of Physics: Conference Series},
+  volume  = {219},
+  number  = {3},
+  pages   = {032045},
+  year    = {2010},
+  doi     = {10.1088/1742-6596/219/3/032045}
+}
+
+@article{fioretti2017,
+  author  = {Fioretti, Valentina and Mineo, Teresa and others},
+  title   = {Geant4 simulations of soft proton scattering in {X}-ray optics:
+             a tentative validation using laboratory measurements},
+  journal = {Experimental Astronomy},
+  volume  = {44},
+  number  = {3},
+  pages   = {413--435},
+  year    = {2017},
+  doi     = {10.1007/s10686-017-9559-9},
+  note    = {arXiv:1707.02221}
+}
+
+@article{fuchs2017,
+  author  = {Fuchs, Hermann and others},
+  title   = {Evaluation of {GATE}/{Geant4} multiple {Coulomb} scattering
+             algorithms for a 160 {MeV} proton beam},
+  journal = {Nuclear Instruments and Methods in Physics Research Section B},
+  volume  = {410},
+  pages   = {122--126},
+  year    = {2017},
+  doi     = {10.1016/j.nimb.2017.08.006}
+}
+
+@article{kim2015,
+  author  = {Kim, Sung Hun and Pia, Maria Grazia and Basaglia, Tullio and
+             others},
+  title   = {Validation test of {Geant4} simulation of electron backscattering},
+  journal = {IEEE Transactions on Nuclear Science},
+  volume  = {62},
+  number  = {2},
+  pages   = {451--479},
+  year    = {2015},
+  doi     = {10.1109/TNS.2015.2401055},
+  note    = {arXiv:1502.01507}
+}
+
+% =====================================================================
+% BLOCK 5 --- Stochastic-media transport (closest prior art)
+% =====================================================================
+
+@article{kiedrowski2024,
+  author       = {Kiedrowski, Brian C. and Vu, Eric H.},
+  title        = {Transit-length distribution for particle transport in binary
+                  {Markovian} mixed media},
+  journal      = {arXiv preprint},
+  year         = {2024},
+  eprint       = {2412.19359},
+  archivePrefix= {arXiv},
+  primaryClass = {physics.comp-ph},
+  note         = {arXiv:2412.19359 --- the must-cite p(t) precedent}
+}
+
+@article{larmier2018cls,
+  author  = {Larmier, Coline and Lam, Adam and Brantley, Patrick and
+             Malvagi, Fausto and Palmer, Todd and Zoia, Andrea},
+  title   = {Monte {Carlo} chord length sampling for $d$-dimensional {Markov}
+             binary mixtures},
+  journal = {Journal of Quantitative Spectroscopy and Radiative Transfer},
+  volume  = {204},
+  pages   = {256--271},
+  year    = {2018},
+  doi     = {10.1016/j.jqsrt.2017.09.014},
+  note    = {arXiv:1708.00765}
+}
+
+@article{larmier2018pbs,
+  author  = {Larmier, Coline and Zoia, Andrea and Malvagi, Fausto and
+             Dumonteil, Eric and Mazzolo, Alain},
+  title   = {{Poisson}-box sampling algorithms for three-dimensional {Markov}
+             binary mixtures},
+  journal = {Journal of Quantitative Spectroscopy and Radiative Transfer},
+  volume  = {206},
+  pages   = {70--82},
+  year    = {2018},
+  doi     = {10.1016/j.jqsrt.2017.10.020},
+  note    = {arXiv:1708.04260}
+}
+
+@article{adams1989,
+  author  = {Adams, Marvin L. and Larsen, Edward W. and Pomraning, G. C.},
+  title   = {Benchmark results for particle transport in a binary {Markov}
+             statistical medium},
+  journal = {Journal of Quantitative Spectroscopy and Radiative Transfer},
+  volume  = {42},
+  number  = {4},
+  pages   = {253--266},
+  year    = {1989},
+  doi     = {10.1016/0022-4073(89)90072-1}
+}
+
+% su1996: the CLOSEST charged-particle prior --- Fermi-Eyges pencil-beam
+% transport carried INTO a binary stochastic medium. But it stays at the 2nd
+% moment (Gaussian closure); it never reaches the 4th cumulant. The key
+% cite-and-distinguish (gap threat GT-1, LIT_NOTES s4b).
+@article{su1996,
+  author  = {Su, B. and Pomraning, G. C.},
+  title   = {The {Fermi}-{Eyges} beam analysis for a heterogeneous absorbing
+             stochastic medium},
+  journal = {Annals of Nuclear Energy},
+  volume  = {23},
+  number  = {15},
+  pages   = {1153--1177},
+  year    = {1996},
+  doi     = {10.1016/0306-4549(96)00009-6}
+}
+
+@article{levermore1986,
+  author  = {Levermore, C. D. and Pomraning, G. C. and Sanzo, D. L. and
+             Wong, J.},
+  title   = {Linear transport theory in a random medium},
+  journal = {Journal of Mathematical Physics},
+  volume  = {27},
+  number  = {10},
+  pages   = {2526--2536},
+  year    = {1986},
+  doi     = {10.1063/1.527320}
+}
+
+% =====================================================================
+% BLOCK 6 --- Photon analog (X-ray dark-field; sub-resolution texture from 2nd moment)
+% =====================================================================
+
+@article{vonnardroff1926,
+  author  = {von Nardroff, R.},
+  title   = {Refraction of {X}-rays by small particles},
+  journal = {Physical Review},
+  volume  = {28},
+  number  = {2},
+  pages   = {240--246},
+  year    = {1926},
+  doi     = {10.1103/PhysRev.28.240}
+}
+
+@article{pfeiffer2008,
+  author  = {Pfeiffer, F. and Bech, M. and Bunk, O. and Kraft, P. and
+             Eikenberry, E. F. and Br{\"o}nnimann, Ch. and Gr{\"u}nzweig, C.
+             and David, C.},
+  title   = {Hard-{X}-ray dark-field imaging using a grating interferometer},
+  journal = {Nature Materials},
+  volume  = {7},
+  number  = {2},
+  pages   = {134--137},
+  year    = {2008},
+  doi     = {10.1038/nmat2096}
+}
+
+@article{wang2015,
+  author  = {Wang, Hongchang and Kashyap, Yogesh and Sawhney, Kawal},
+  title   = {Hard-{X}-ray directional dark-field imaging using the speckle
+             scanning technique},
+  journal = {Physical Review Letters},
+  volume  = {114},
+  number  = {10},
+  pages   = {103901},
+  year    = {2015},
+  doi     = {10.1103/PhysRevLett.114.103901}
+}
