@@ -176,21 +176,50 @@ results.)
 
 ---
 
-## HEADLINE BRANCH — *UNSET (fill in Session 5, after E0)*
+## HEADLINE BRANCH — *PRE-REGISTERED S5 (both framings fixed before the break determination)*
 
-> Placeholder. E0 (S5) finds or bounds the break and **sets the HEADLINE**; the full campaign
-> (S6) is then run reading it, and E2 (S6) confirms. Write the chosen spine here and set
-> HEADLINE in `STATE.md` at S5.
+> **Pre-registration (S5, committed BEFORE recording any decision).** Both framings below are
+> written out in full — exact abstract sentence, §5 emphasis, figure ordering — so the chosen
+> spine cannot be retrofitted to the result. The two are mutually exclusive; E0 (the break vs
+> the print limit) selects one. Branch C is the orthogonal Geant4-benchmark kill-pivot.
 >
-> - **Branch A — "the criterion" (break exists):** SC3 is the headline; the paper centers on
->   the homogeneous-approximation validity boundary in (cell size, momentum).
-> - **Branch B — "the design rule" (no feasible break):** structure at these scales is
->   safely averageable; the headline is the *proof + bound* the foam/printed-support
->   community lacks.
-> - **Branch C — "Geant4 benchmark" (kill-criterion tripped):** if single-scattering vs
->   WentzelVI disagree on Δκ₄ by ≫10%, pivot emphasis to transport validation.
+> ### Framing 1 — "the criterion" (break reaches printable scale at some momentum)
+> - **Abstract sentence (verbatim):** *"We show that the homogeneous-density (Highland)
+>   approximation for additively-manufactured low-mass structures has a quantified validity
+>   boundary cell_break(p): below an internal cell size set by the lateral-scattering scale,
+>   full Geant4 transport departs measurably from the line-integral prediction, and we give
+>   that boundary in closed form."*
+> - **§5 emphasis:** lead with the residual-vs-cell-size curves; the break location
+>   cell_break(p) and its functional form vs the lateral-scattering scale y_rms(p) is the
+>   result; the design-rule margin is secondary.
+> - **Figure ordering:** F5 (the break) promoted to the lead results figure; F4 (N_eff
+>   collapse) supports it as the above-break null; F2/F3 (width/shape) are validation.
 >
-> **DECISION (S5):** _______________________________________________
+> ### Framing 2 — "the design rule" (break is sub-printable at every momentum)
+> - **Abstract sentence (verbatim):** *"We show that the homogeneous-density (Highland)
+>   approximation is valid for every additively-manufacturable low-mass structure down to the
+>   print limit: across 100–1000 MeV the geometry-induced excess kurtosis follows the N_eff
+>   scale-mixture shape law with no feasible breakdown, the line-integral picture failing only
+>   at cell sizes [N]× below the smallest printable feature."*
+> - **§5 emphasis:** lead with the N_eff shape-law collapse (the law holds everywhere
+>   feasible); present the break as a sub-printable bound (safe-averaging margin: print-limit
+>   cell vs break cell at each momentum); the criterion is the *floor*, not the headline.
+> - **Figure ordering:** F4 (N_eff collapse, money figure) is the lead; F5 (the break) shown
+>   as a bound with the printability threshold marked, demonstrating the break sits below it.
+>
+> ### Branch C — "Geant4 benchmark" (kill-pivot, orthogonal)
+> - If single-scattering vs WentzelVI disagree on Δκ₄ by ≫10% (E5/S9), pivot emphasis to
+>   transport validation. Not selectable from E0; tracked in the kill-criteria watch.
+>
+> **DECISION (S5): provisionally DESIGN-RULE (Framing 2), on the ANALYTIC prediction — NOT yet
+> empirically locked.** The lateral-scattering break scale y_rms(p)=(L/√3)·θ₀(p) is
+> sub-printable at every momentum incl. 100 MeV (40 µm at 100 MeV = 0.08× the 0.5 mm FDM
+> limit; 4.8 µm at 1000 MeV), so the nearest possible break is ≥12× below the FDM print limit.
+> **The empirical break (Δκ₄_G4 departure) is NOT measured: the production Geant4 detector is a
+> homogeneous G4Box and cannot load the lattice STLs (see STATE S5 + `data/analysis/e0_break.md`
+> BLOCKER); the campaign compute is unprovisioned.** Final lock requires the lattice-transport
+> run after the detector build. If, once run, transport departs at a printable cell at some p,
+> flip to Framing 1.
 
 ---
 
