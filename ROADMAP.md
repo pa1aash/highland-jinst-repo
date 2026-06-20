@@ -30,19 +30,19 @@ Each is independently falsifiable; the paper survives the loss of any one (see
 
 - [ ] **SC1 — Width invariance.** RMS kink angle of a lattice/foam target matches the
   Highland prediction for its *mean* areal density, independent of topology, to within a
-  few percent. *We quantify the residual.* (Owner: S3 theory + S6 re-analysis. Residual
-  number → STATE "Highland-validation residual" row.)
+  few percent. *We quantify the residual.* (Owner: S2 theory + S6 re-analysis (E2). Residual
+  number → STATE "Highland-validation residual" row, filled S2.)
 - [ ] **SC2 — Scale-mixture shape law + N_eff.** The geometry-induced excess fourth
   cumulant follows the Gaussian scale-mixture form; its magnitude is governed by
   **N_eff = L / (2 ℓ_int)** (ℓ_int = directional integral correlation length of the
   material indicator field along the beam). Reduces to N_eff→1 for an extruded cell
   (recovers (3+κ_M)/f − 3); predicts gyroid/TPMS suppression from its two-point function;
   reduces to the Markov benchmark for exponential chords. Theory predicts Δκ₄ ∝ N_eff^(−1).
-  (Owner: S3 derivation, S2 geometry stats, S6 collapse plot.)
+  (Owner: S2 derivation, S4 geometry stats (E1), S6 collapse plot (E2).)
 - [ ] **SC3 — The break.** Full Geant4 transport obeys the line-integral prediction over a
   mapped region and **departs below a cell size set by the lateral-scattering scale**; we
   locate that boundary in (cell size, momentum) and give the validity criterion as a
-  usable formula. (Owner: S4 E0, S5 campaign.)
+  usable formula. (Owner: S5 campaign, S6 E0.)
 - [ ] **SC4 — Affordability (honest).** From the analytic mixture likelihood, the track
   count needed to *measure* the geometry-induced shape at fixed areal density, vs the
   ~10⁸-track width-imaging scale. Expected verdict: coarse-cell radiography plausible,
@@ -52,21 +52,30 @@ Each is independently falsifiable; the paper survives the loss of any one (see
 
 ## Experiments E0–E5
 
-E0 is the kill-switch **and** the result-generator: run it first (after the app + geometry
-exist) to learn which sub-claim is the headline by ~S4.
+E0 is the kill-switch **and** the result-generator. In the empty-repo build it cannot run
+until the Geant4 app (S3) and geometry generator (S4) exist, so it lands at **S6**, run
+**first within S6, before E2**, so the spine decision still gates interpretation.
 
-- [ ] **E0 — find the break (do first).** *Inputs:* Geant4 app (S1), one matched pair tuned
-  to equal *f* and equal ℓ_int (rectilinear vs gyroid) from the geometry generator (S2).
-  *Action:* sweep cell size / momentum in full Geant4 until prediction and transport
-  diverge. *Outputs:* `data/runs/E0_*`, break location or bound. *Decides the spine.*
-  **Owner: S4.**
+> **⚠ SEQUENCING FLAG (S1 reconciliation).** `ROADMAP_SOURCE.md` §4/§12 wants E0 *before* the
+> full campaign (it prices out the double-null risk cheaply). The actual empty-repo order
+> places the campaign (S5) *before* E0 (S6), so some of that "cheap kill-switch" value is
+> lost. Mitigation: E0 reuses the S5 campaign's cell-size / momentum points (the campaign
+> must already sweep them) and adds only targeted matched-pair runs, and is analysed first in
+> S6. **If a leaner option is wanted, run E0 at S5 ahead of the full campaign and shift the
+> campaign+E2 into S6** — costs one extra session unless merged. Carried, not yet decided.
+
+- [ ] **E0 — find the break.** *Inputs:* Geant4 app (S3), one matched pair tuned
+  to equal *f* and equal ℓ_int (rectilinear vs gyroid) from the geometry generator (S4),
+  S5 campaign cell-size/momentum points. *Action:* sweep cell size / momentum in full Geant4
+  until prediction and transport diverge. *Outputs:* `data/runs/E0_*`, break location or
+  bound. *Decides the spine (run before E2).* **Owner: S6.**
 - [ ] **E1 — geometry statistics.** *Inputs:* 9 (5×topology, infill variants) geometries.
   *Action:* ray-trace p(t), two-point function S₂, ℓ_int for all. *Outputs:*
-  `data/geom_stats/*`, the **N_eff collapse plot** input. **Owner: S2.**
+  `data/geom_stats/*`, the **N_eff collapse plot** input. **Owner: S4.**
 - [ ] **E2 — re-analysis.** *Inputs:* full 5×4×3 campaign runs (S5). *Action:*
   cumulant-deconvolved Δκ₄ with bootstrap CIs across the campaign; mixture-MLE *f* vs
   mass-measured *f* closure. *Outputs:* `data/analysis/E2_*`. **Owner: S6.**
-- [ ] **E3 — affordability.** *Inputs:* analytic mixture likelihood (S3). *Action:* track
+- [ ] **E3 — affordability.** *Inputs:* analytic mixture likelihood (S2). *Action:* track
   count to detect geometry-induced shape at fixed areal density; compare to ~10⁸-track
   width-imaging scale. *Outputs:* `data/analysis/E3_*`. **Owner: S7.**
 - [ ] **E4 — print-realism.** *Inputs:* sliced g-code for 1–2 geometries. *Action:*
@@ -94,7 +103,7 @@ exist) to learn which sub-claim is the headline by ~S4.
 - [ ] **Geometry generator** (`geom/`): five topologies → STL/GDML + parametric placement.
   - [ ] Topologies: **(1) solid control, (2) extruded rectilinear lattice, (3) cubic/strut
     lattice, (4) gyroid (TPMS), (5) a second TPMS or stochastic foam** — final five fixed
-    in S2; *equal-areal-density solid slab* (~4 mm solid PLA) is a required baseline.
+    in S4; *equal-areal-density solid slab* (~4 mm solid PLA) is a required baseline.
   - [ ] Infill variants (target ~4 fractions incl. 40%) and cell-size sweep hooks for E0.
 - [ ] **Ray-tracer** (`geom/`): cast beam-direction rays through each geometry →
   p(t) histogram, two-point function S₂(z), directional integral correlation length ℓ_int,
@@ -162,7 +171,7 @@ results.)
 
 ## HEADLINE BRANCH — *UNSET (fill in Session 6, after E0+E2)*
 
-> Placeholder. E0 (S4) finds or bounds the break; E2 (S6) confirms with the full campaign.
+> Placeholder. E0 (S6) finds or bounds the break; E2 (S6) confirms with the full campaign.
 > Then write the chosen spine here and set HEADLINE in `STATE.md`.
 >
 > - **Branch A — "the criterion" (break exists):** SC3 is the headline; the paper centers on
@@ -181,13 +190,13 @@ results.)
 
 | S | Focus | Key outputs |
 |---|---|---|
-| **S0** | Roadmap + scaffold + license (this) | ROADMAP.md, STATE.md, tree, LICENSE, compiling paper stub |
-| S1 | Geant4 app | `sim/` builds; runs a single track through a slab |
-| S2 | Geometry generators (5 topologies) + ray-tracer → **E1** | `geom/`, `data/geom_stats/`, N_eff inputs |
-| S3 | Theory hardening: cumulant deconvolution + N_eff derivation; Highland validation | analytic mixture likelihood; **Highland-validation residual** → STATE |
-| S4 | **E0** — find the break (matched pair sweep) | break location/bound; spine decided |
+| **S0** | Roadmap + scaffold + license | ROADMAP.md, STATE.md, tree, LICENSE, compiling paper stub *(done)* |
+| **S1** | Literature: verified references.bib + gap check | `paper/references.bib` (33 refs), `LIT_NOTES.md` *(done)* |
+| S2 | Theory hardening: cumulant deconvolution + N_eff derivation; Highland validation | analytic mixture likelihood; **Highland-validation residual** → STATE |
+| S3 | Geant4 core (the app) | `sim/` builds; runs a single track through a slab |
+| S4 | Geometry generators (5 topologies) + ray-tracer → **E1** | `geom/`, `data/geom_stats/`, N_eff inputs |
 | S5 | Full campaign 5×4×3 + baselines | `data/runs/` populated |
-| S6 | **E2** re-analysis + **set HEADLINE BRANCH** | Δκ₄ + CIs; collapse; headline locked |
+| S6 | **E0** find the break + **E2** re-analysis + **set HEADLINE BRANCH** | break location/bound; Δκ₄ + CIs; collapse; headline locked |
 | S7 | **E3** affordability | track-count result |
 | S8 | **E4** print-realism | Δκ₄ shift figure data |
 | S9 | **E5** MSC systematic (1 point + scans) | physics-list spread |
