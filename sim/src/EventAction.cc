@@ -9,6 +9,7 @@
 void EventAction::BeginOfEventAction(const G4Event*) {
   fHasEntry = false;
   fHasExit = false;
+  fPathLenPLA = 0.;
 }
 
 void EventAction::EndOfEventAction(const G4Event*) {
@@ -23,5 +24,6 @@ void EventAction::EndOfEventAction(const G4Event*) {
   auto am = G4AnalysisManager::Instance();
   am->FillNtupleDColumn(0, thetax);
   am->FillNtupleDColumn(1, thetay);
+  am->FillNtupleDColumn(2, fPathLenPLA);  // PLA path length (geometry probe)
   am->AddNtupleRow();
 }

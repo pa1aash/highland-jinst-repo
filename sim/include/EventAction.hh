@@ -19,12 +19,15 @@ class EventAction : public G4UserEventAction {
 
   void SetEntryDir(const G4ThreeVector& d) { fEntryDir = d; fHasEntry = true; }
   void SetExitDir(const G4ThreeVector& d) { fExitDir = d; fHasExit = true; }
+  // PLA path length per primary (geometry probe: t = integral chi dz).
+  void AddPathLen(G4double dl) { fPathLenPLA += dl; }
 
  private:
   G4ThreeVector fEntryDir;
   G4ThreeVector fExitDir;
   G4bool fHasEntry = false;
   G4bool fHasExit = false;
+  G4double fPathLenPLA = 0.;  // mm of target material traversed by the primary
 };
 
 #endif  // MCS_EVENTACTION_HH

@@ -29,6 +29,8 @@ class PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction {
   G4GenericMessenger* fMessenger = nullptr;
   G4double fZStart;       // beam origin z (upstream, in vacuum)
   G4double fDivergence;   // Gaussian sigma of the projected entry angle [rad]
+  G4double fSpotXY = 0.;  // full width of uniform transverse sampling [mm]
+                          // (0 = on-axis pencil; set = cell to sample one cell)
 };
 
 #endif  // MCS_PRIMARYGENERATORACTION_HH

@@ -24,6 +24,7 @@ RunAction::RunAction() {
   am->CreateNtuple("kinks", "projected MCS kink angles [rad]");
   am->CreateNtupleDColumn("thetax");
   am->CreateNtupleDColumn("thetay");
+  am->CreateNtupleDColumn("tpla");   // PLA path length [mm] (geometry probe)
   am->FinishNtuple();
 }
 
@@ -68,6 +69,13 @@ void RunAction::WriteMetadataSidecar(const G4Run* run) const {
     << "  \"t_over_X0\": " << (x0_mm > 0 ? thickness_mm / x0_mm : 0.) << ",\n"
     << "  \"maxStep_mm\": " << det->GetMaxStep() / mm << ",\n"
     << "  \"cut_mm\": " << cut_mm << ",\n"
+    << "  \"geom\": \"" << det->GetGeomType() << "\",\n"
+    << "  \"topology\": \"" << det->GetTopology() << "\",\n"
+    << "  \"infill\": " << det->GetInfill() << ",\n"
+    << "  \"cell_mm\": " << det->GetCellSize() / mm << ",\n"
+    << "  \"depth_mm\": " << det->GetTargetDepth() / mm << ",\n"
+    << "  \"ntile\": " << det->GetNTile() << ",\n"
+    << "  \"reflective\": " << (det->GetReflective() ? 1 : 0) << ",\n"
     << "  \"n_events\": " << nevt << "\n"
     << "}\n";
   f.close();

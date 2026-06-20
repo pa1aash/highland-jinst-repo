@@ -89,7 +89,10 @@ the double-null risk cheaply and **sets the HEADLINE** that the campaign is then
   downstream scorer; configurable momentum; per-event projected kink angles written out.
   *(S3; Geant4 11.3.2, MT, ROOT output; GATE 3 PASS.)*
   - [x] `DetectorConstruction` — vacuum world, PLA target slab (G4Box; thickness/material/
-    maxStep macro params; X₀ from `GetRadlen()`). STL-lattice swap-in deferred to S4. *(S3)*
+    maxStep macro params; X₀ from `GetRadlen()`). *(S3)* **STL-lattice + voxel + reflective
+    swap-in DONE S5.5** (`/mcs/det/geom slab|stl|voxel`, CADMesh + `G4PVParameterised`;
+    geometry-consistent with the ray-tracer; proton campaign builds VOXELS — abutted
+    rectilinear unit-cell tiling is navigation-fragile; see `data/analysis/geom_consistency.md`).
   - [x] `PhysicsList` — **FTFP_BERT + EmStandard_opt4 (⇒ WentzelVI + single scattering for
     protons) + StepLimiterPhysics**, cut 0.05 mm, maxStep 0.1 mm (macro params). *(S3)*
   - [x] `PrimaryGenerator` — proton pencil gun, kinetic energy from macro (200/500/1000 MeV);

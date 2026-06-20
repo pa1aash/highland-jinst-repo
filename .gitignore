@@ -93,3 +93,6 @@ geom/stl/e0_pair/*.stl
 
 # S5 100 MeV calibration ROOT outputs (regenerable via analysis/e0_break.py runner)
 data/runs/solid_E100_t*.root
+
+# S5.5 voxel fields (regenerable via geom/make_lattice_voxel.py + make_voronoi_voxel.py)
+data/geom_stats/voxel/*.raw

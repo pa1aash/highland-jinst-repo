@@ -26,9 +26,14 @@ PrimaryGeneratorAction::~PrimaryGeneratorAction() {
 }
 
 void PrimaryGeneratorAction::GeneratePrimaries(G4Event* event) {
-  // Pencil beam on the z axis. Position fixed; direction +z (+ optional small
-  // Gaussian projected divergence applied independently in x-z and y-z).
-  fGun->SetParticlePosition({0., 0., fZStart});
+  // Beam on the z axis (or uniformly across one transverse cell if fSpotXY>0,
+  // to sample the lattice). Direction +z (+ optional small Gaussian divergence).
+  G4double bx = 0., by = 0.;
+  if (fSpotXY > 0.) {
+    bx = (G4UniformRand() - 0.5) * fSpotXY;
+    by = (G4UniformRand() - 0.5) * fSpotXY;
+  }
+  fGun->SetParticlePosition({bx, by, fZStart});
   if (fDivergence > 0.) {
     const G4double ax = G4RandGauss::shoot(0., fDivergence);
     const G4double ay = G4RandGauss::shoot(0., fDivergence);
@@ -48,4 +53,8 @@ void PrimaryGeneratorAction::DefineCommands() {
   fMessenger->DeclareProperty(
       "divergence", fDivergence,
       "Gaussian sigma of the projected entry angle [rad] (0 = pencil)");
+  fMessenger->DeclarePropertyWithUnit(
+      "spotXY", "mm", fSpotXY,
+      "full width of uniform transverse beam sampling (0 = on-axis pencil; "
+      "set = cell to sample one lattice cell)");
 }
