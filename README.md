@@ -63,8 +63,9 @@ The series builds bottom-up, then writes:
 cd paper && make pdf      # → paper/main.pdf  (latexmk + elsarticle)
 ```
 
-Requires a TeX Live install with `elsarticle` and `siunitx` (in the user tree at
-`~/Library/texmf` on this machine).
+Requires a TeX Live install with the package stack documented (and verified to
+compile together) in `paper/TEXDEPS.md` — `elsarticle` + `siunitx` live in the
+user tree at `~/Library/texmf`; the rest are in the TeX Live base.
 
 ## Licensing
 

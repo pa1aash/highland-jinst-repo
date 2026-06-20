@@ -9,11 +9,21 @@
 % Template: elsarticle (NIM A native, JINST-portable). Venue: JINST primary.
 % ---------------------------------------------------------------------------
 
+% Full dependency stack, verified to compile together (S1; see TEXDEPS.md).
+% Load order matters: lmodern before microtype (microtype font expansion needs
+% scalable Type-1 fonts; default CM bitmaps cause a fatal pdfTeX error);
+% hyperref loaded last.
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
-\usepackage{siunitx}
 \usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{subcaption}
 \usepackage{lineno}
+\usepackage{url}
+\usepackage{hyperref}
 
 \journal{Journal of Instrumentation (JINST)}
 
