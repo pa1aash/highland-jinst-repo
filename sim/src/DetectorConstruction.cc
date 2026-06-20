@@ -159,29 +159,29 @@ G4VPhysicalVolume* DetectorConstruction::BuildVoxel(G4LogicalVolume* worldLV,
                 "/mcs/det/geom voxel needs /mcs/det/voxel <file.raw>");
   }
   auto vacuum = G4Material::GetMaterial("G4_Galactic");
-  auto param = new VoxelParam(fVoxelPath, target, vacuum);  // reads N + field
-  const G4int N = param->GetN();
-  fVoxelN = N;
-  const G4double box = N * param->GetVoxelSize();  // full transverse/z extent
-  fTargetDepth = box;
+  auto param = new VoxelParam(fVoxelPath, target, vacuum);  // reads Nx,Ny,Nz+field
+  fVoxelN = param->GetNz();
+  const G4double bx = param->GetBoxX(), by = param->GetBoxY(), bz = param->GetBoxZ();
+  fTargetDepth = bz;
   fCellSize = param->GetCellSize();
 
-  // Mother box holding the N^3 parameterised voxels (block centred at origin).
-  auto motherS = new G4Box("VoxMother", 0.5 * box, 0.5 * box, 0.5 * box);
+  // Mother box holding the Nx*Ny*Nz parameterised voxels (centred at origin).
+  auto motherS = new G4Box("VoxMother", 0.5 * bx, 0.5 * by, 0.5 * bz);
   auto motherLV = new G4LogicalVolume(motherS, vacuum, "VoxMother");
   motherLV->SetVisAttributes(G4VisAttributes::GetInvisible());
   fTargetPV = new G4PVPlacement(nullptr, {}, motherLV, "VoxMother", worldLV,
                                 false, 0, true);
 
-  auto voxS = new G4Box("Voxel", 0.5 * param->GetVoxelSize(),
-                        0.5 * param->GetVoxelSize(),
-                        0.5 * param->GetVoxelSize());
+  const G4double h = 0.5 * param->GetVoxelSize();
+  auto voxS = new G4Box("Voxel", h, h, h);
   auto voxLV = new G4LogicalVolume(voxS, target, "Voxel");  // material per-copy
   voxLV->SetUserLimits(new G4UserLimits(fMaxStep));
-  new G4PVParameterised("Voxels", voxLV, motherLV, kUndefined, N * N * N, param);
-  G4cout << "[BuildVoxel] " << fVoxelPath << "  N=" << N
-         << "  voxel=" << param->GetVoxelSize() / mm << " mm  box=" << box / mm
-         << " mm" << G4endl;
+  new G4PVParameterised("Voxels", voxLV, motherLV, kUndefined,
+                        param->GetNtotal(), param);
+  G4cout << "[BuildVoxel] " << fVoxelPath << "  " << param->GetNx() << "x"
+         << param->GetNy() << "x" << param->GetNz() << "  voxel="
+         << param->GetVoxelSize() / mm << " mm  box=" << bx / mm << "x" << by / mm
+         << "x" << bz / mm << " mm" << G4endl;
   return fTargetPV;
 }
 

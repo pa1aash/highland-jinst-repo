@@ -40,10 +40,11 @@ Each is independently falsifiable; the paper survives the loss of any one (see
   (recovers (3+κ_M)/f − 3); predicts gyroid/TPMS suppression from its two-point function;
   reduces to the Markov benchmark for exponential chords. Theory predicts Δκ₄ ∝ N_eff^(−1).
   (Owner: S2 derivation, S4 geometry stats (E1), S6 collapse plot (E2).)
-- [ ] **SC3 — The break.** Full Geant4 transport obeys the line-integral prediction over a
-  mapped region and **departs below a cell size set by the lateral-scattering scale**; we
-  locate that boundary in (cell size, momentum) and give the validity criterion as a
-  usable formula. (Owner: S5 E0, S6 campaign.)
+- [x] **SC3 — The break.** *(S5-rebuilt E0.)* Located: full Geant4 obeys the line-integral
+  prediction at large printable cells (Δκ₄_G4≈Δκ₄_LI, ratio 0.97–0.99) and the transport-aware
+  map **departs below cell_break(p) ≈ 5–7·y_rms(p) ∝ 1/(βcp)** (rect 559/260/111/62 µm, gyroid
+  376/183/76/44 µm @100/200/500/1000 MeV; 10% threshold), Geant4-confirmed at 3 cells (Var(t_act)
+  ≤1.1%, Δκ₄_TA in CI). Validity criterion = usable formula. HEADLINE. (S6 extends coverage.)
 - [ ] **SC4 — Affordability (honest).** From the analytic mixture likelihood, the track
   count needed to *measure* the geometry-induced shape at fixed areal density, vs the
   ~10⁸-track width-imaging scale. Expected verdict: coarse-cell radiography plausible,
@@ -59,7 +60,7 @@ can run is **S5** — and it runs there, **before the full campaign (S6)**, so i
 the double-null risk cheaply and **sets the HEADLINE** that the campaign is then run to read
 (`ROADMAP_SOURCE.md` §4/§12 E0-first intent honored).
 
-- [ ] **E0 — find the break (do first).** *Inputs:* Geant4 app (S3), one matched pair tuned
+- [x] **E0 — find the break (do first).** *(S5-rebuilt: transport-aware map + Geant4 confirmation; HEADLINE=criterion.)* *Inputs:* Geant4 app (S3), one matched pair tuned
   to equal *f* and equal ℓ_int (rectilinear vs gyroid) from the geometry generator (S4).
   *Action:* sweep cell size / momentum in full Geant4 until prediction and transport
   diverge. *Outputs:* `data/runs/E0_*`, break location or bound. *Decides the spine and sets
@@ -218,11 +219,17 @@ results.)
 > empirically locked.** The lateral-scattering break scale y_rms(p)=(L/√3)·θ₀(p) is
 > sub-printable at every momentum incl. 100 MeV (40 µm at 100 MeV = 0.08× the 0.5 mm FDM
 > limit; 4.8 µm at 1000 MeV), so the nearest possible break is ≥12× below the FDM print limit.
-> **The empirical break (Δκ₄_G4 departure) is NOT measured: the production Geant4 detector is a
-> homogeneous G4Box and cannot load the lattice STLs (see STATE S5 + `data/analysis/e0_break.md`
-> BLOCKER); the campaign compute is unprovisioned.** Final lock requires the lattice-transport
-> run after the detector build. If, once run, transport departs at a printable cell at some p,
-> flip to Framing 1.
+> **DECISION LOCKED (S5-rebuilt, 2026-06-21): FRAMING 1 — "the criterion".** The transport-aware
+> break map (validated against full Geant4 at printable cells: Var(t_act) ≤1.1%, Δκ₄_TA in
+> bootstrap CI at all 6 cells) locates cell_break(p) where transport departs >10% from the
+> straight-chord line-integral prediction: **rect 559/260/111/62 µm, gyroid 376/183/76/44 µm at
+> 100/200/500/1000 MeV.** The break **reaches FDM-printable scale at 100 MeV** (rect 559 µm =
+> 1.12× the 0.5 mm FDM limit) and is SLA-reachable (~0.05 mm) at every momentum → the homogeneous
+> approximation has a quantified, manufacturable validity boundary. cell_break(p) ≈ 5–7·y_rms(p)
+> ∝ 1/(βcp); weakly topology-dependent (rect breaks at ~1.45× the gyroid cell). The earlier S5
+> provisional design-rule (naive cell≈y_rms≈40 µm) is superseded — the gradual 10%-departure onset
+> sits at ~6·y_rms, pushing the break to printable scale. (`data/analysis/e0_break.md`,
+> `transport_vs_g4.md`, `figs/fig_break.pdf`.)
 
 ---
 

@@ -36,14 +36,17 @@ SWEEP_CELLS = (0.5, 1.0, 1.6, 2.5, 3.3, 4.0)     # 10/cell = 20..2.5 cells deep
 OUT = os.path.join(os.path.dirname(HERE), "data", "geom_stats")
 
 
-def trace_analytic(name, cell, f, nxy=72):
-    p, _ = topo.tune_analytic(name, cell, f, n=80, tol=8e-4)
-    chi, dz = topo.ray_chi_analytic(name, cell, p, L, nxy=nxy, dz=cell / 32.0)
+SPC = 80   # S5(rebuilt) Phase A: converged sampling resolution (resolution_convergence.md)
+
+
+def trace_analytic(name, cell, f, nxy=SPC):
+    p, _ = topo.tune_analytic(name, cell, f, n=max(80, SPC), tol=8e-4)
+    chi, dz = topo.ray_chi_analytic(name, cell, p, L, nxy=nxy, dz=cell / SPC)
     return rt.stats_from_chi(chi, dz, L, corr_frac=0.9)
 
 
 def trace_voronoi(cell, f, rng):
-    vox = max(cell / 24.0, 0.02)
+    vox = max(cell / 60.0, 0.02)
     box = (4 * cell, 4 * cell, L)
     gs = tuple(int(round(b / vox)) for b in box)
     delta = topo.voronoi_delta(cell, box, gs, rng)
