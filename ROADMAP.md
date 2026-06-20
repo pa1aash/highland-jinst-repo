@@ -96,11 +96,20 @@ the double-null risk cheaply and **sets the HEADLINE** that the campaign is then
   - [x] Scoring — per-primary projected kink angle from entry/exit momentum directions;
     ROOT ntuple + JSON metadata sidecar (X₀, t/X₀, cut, maxStep, N). *(S3)*
   - [x] `CMakeLists.txt` + run macros (`vis.mac`, batch `run.mac`) + `run_campaign.sh`. *(S3)*
-- [ ] **Geometry generator** (`geom/`): five topologies → STL/GDML + parametric placement.
+- [ ] **Geometry generator** (`geom/`): five topologies → **ASCII** STL (CADMesh
+  built-in reader is ASCII-only — see `CADMESH_CHECK.md`) + parametric placement.
   - [ ] Topologies: **(1) solid control, (2) extruded rectilinear lattice, (3) cubic/strut
     lattice, (4) gyroid (TPMS), (5) a second TPMS or stochastic foam** — final five fixed
     in S4; *equal-areal-density solid slab* (~4 mm solid PLA) is a required baseline.
   - [ ] Infill variants (target ~4 fractions incl. 40%) and cell-size sweep hooks for E0.
+  - [ ] **(a) E0 matched pair — S4 must EMIT it (cached for S5):** the rectilinear↔gyroid
+    pair (default) tuned to **equal f AND equal ℓ_int**, generated across the **E0 cell-size
+    sweep range** so S5 can run the break sweep without regenerating geometry. Verify equal
+    f (mass) and equal ℓ_int (ray-tracer) before caching.
+  - [ ] **(b) Matched-(f, cell-size) condition:** the gyroid/2nd-TPMS generators must target
+    the **same effective f as the strut lattice at matched cell size**, so the **D3 TPMS
+    suppression** prediction is a *clean topology test* (ℓ_int/N_eff difference at equal f),
+    **not an f-confound**. Record achieved f per geometry for closure.
 - [ ] **Ray-tracer** (`geom/`): cast beam-direction rays through each geometry →
   p(t) histogram, two-point function S₂(z), directional integral correlation length ℓ_int,
   N_eff = L/(2 ℓ_int). CPU-days, not cluster-scale.
@@ -191,7 +200,7 @@ results.)
 | **S1** | Literature: verified references.bib + gap check | `paper/references.bib` (33 refs), `LIT_NOTES.md` *(done)* |
 | S2 | Theory hardening: cumulant deconvolution + N_eff derivation; Highland validation | `paper/sections/theory.tex` (Results 1/2/3), `THEORY_CHECK.md` (per-eqn PASS), `analysis/lib/theory.py`+tests *(done; GATE 2 PASS)*. Highland-validation residual deferred to S3 (needs Geant4 σ_meas). |
 | S3 | Geant4 core (the app) | `sim/` builds + runs; **GATE 3 PASS** — Highland width −3.1/−3.7% (16 mm), κ₄ floor linear (R²≈0.99, ~−18% D4 carry); `VALIDATION.md`, `METHODS_NOTES.md` *(done)* |
-| S4 | Geometry generators (5 topologies) + ray-tracer → **E1** | `geom/`, `data/geom_stats/`, N_eff inputs |
+| S4 | Geometry generators (5 topologies, **ASCII STL**) + ray-tracer → **E1** | `geom/`, `data/geom_stats/`, N_eff inputs. **Must also:** (a) emit the E0 matched pair (rectilinear↔gyroid, equal f AND equal ℓ_int) across the E0 cell-size sweep, cached for S5; (b) match gyroid/TPMS effective f to the strut lattice at matched cell size (clean D3 topology test, no f-confound). |
 | S5 | **E0** find the break (matched-pair sweep) + **set HEADLINE BRANCH** | break location/bound; spine decided; headline locked |
 | S6 | Full campaign 5×4×3 + baselines + **E2** re-analysis (reads S5 headline) | `data/runs/` populated; Δκ₄ + CIs; collapse |
 | S7 | **E3** affordability | track-count result |

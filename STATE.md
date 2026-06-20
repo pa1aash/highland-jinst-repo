@@ -12,7 +12,7 @@ every session.
 
 | S | Date | What happened |
 |---|------|---------------|
-| S0 | 2026-06-20 | Distilled `ROADMAP_SOURCE.md` → `ROADMAP.md` (4 sub-claims, E0–E5, BUILD + FIGURE manifests, venue=JINST/elsarticle, HEADLINE placeholder). Scaffolded `sim/ geom/ data/ analysis/ figs/ paper/`. Added MIT (code) + CC-BY-4.0 (data) licenses, README, .gitignore. `paper/` compiles a near-empty elsarticle PDF via `make pdf`. Committed + pushed. |
+| S0 | 2026-06-20 | Distilled `ROADMAP_SOURCE.md` → `ROADMAP.md` (4 sub-claims, E0–E5, BUILD + FIGURE manifests, template=elsarticle (NIM A) — venue JINST-first per plan, swap via a `make jinst` target (to add at venue switch), HEADLINE placeholder). Scaffolded `sim/ geom/ data/ analysis/ figs/ paper/`. Added MIT (code) + CC-BY-4.0 (data) licenses, README, .gitignore. `paper/` compiles a near-empty elsarticle PDF via `make pdf`. Committed + pushed. |
 | S1 | 2026-06-20 | Verified `paper/references.bib` (33 refs, elsarticle-num, 6 thematic blocks): all arXiv IDs checked vs arXiv API, all DOIs/vols/pages vs Crossref — **0 fabricated, 0 unverified**. Kiedrowski–Vu (2412.19359) VERIFIED → STOP cleared. Caught 6 plan errors (Fioretti≠Lechner; Kim≠Batič; 1909.13725=EUDAQ2 not MBI→added Arling; Frühwirth=2001; Jansen res ~50µm not 50–180; 470M/kHz not from Jansen–Schütze). Extracted paraphrased cited-claim loci for the 4 load-bearing sources → `LIT_NOTES.md`. Gap stress-tested (30+ queries) + two-literatures-disjoint confirmed by direct reference-list reads: **gap HOLDS, no direct threat**; narrowed wording ("geometry- vs cross-section-induced", "kurtosis-based criterion") and added 4 cite-and-distinguish refs (su1996, gottschalk2010, poley2021, cmstracker2024). bibtex `\nocite{*}` test clean. Committed + pushed. |
 | S2 | 2026-06-20 | **Theory typeset + verified + encoded (GATE 2 PASS).** Role: checked the supplied derivation, did not originate. `THEORY_CHECK.md`: per-equation independent verification — dims (§A), B1 scale-mixture κ₄=3Var(v), B2 floor κ_M=bt linearity + exact 2nd-order residual ½κ_M″Var(t), B3 law-of-total-cumulants κ₄=⟨κ_M⟩+3a²Var(t), B4 κ₄-additivity (γ₂ ratio not additive), B5 subtraction Δκ₄=3a²Var(t), B6 triangular-weight Var(t) identity, B7 N_eff shape law, B8 many-cell N_eff=L/2ℓ_int, B9 extruded N_eff=1 EXACT + verified factor-of-2 note (ℓ_int=L ⇒ asymptote=½ out of regime), B10 telegraph finite-L Var(t) + both limits + λc=ΛsΛv/(Λs+Λv), B11 TPMS suppression chain. **All PASS; 0 invented steps; 0 `\needswork` blockers.** 4 deferred items logged (D1 Highland-log a(t)→S3 residual; D2 Kiedrowski–Vu numerical match→E1/S4; D3 TPMS S₂ oscillation premise→S4; D4 2nd-order floor residual). Typeset → `paper/sections/theory.tex` (notation block, every symbol defined once, Results 1/2/3 boxed; wired via `02_theory.tex`→`\input`); `make pdf` exits 0, 8 pp, 0 undefined refs / 0 overfull. Encoded → `analysis/lib/theory.py` + `test_theory.py` (**21/21 pass**: extruded N_eff=1 & γ₂=3(1-f)/f; Markov L≫λc→L/2λc; L≪λc→1; γ₂-vs-N_eff & Δκ₄-vs-N_eff log-log slope=−1). Committed + pushed. |
 | S3 | 2026-06-20 | **Geant4 core built + locked physics + Highland validation (GATE 3 PASS).** Built `sim/` from scratch (all S0 stubs) → `mcs_sim` (Geant4 11.3.2, conda env `g4highland`, MT, ROOT ntuple output). Physics LOCKED: `FTFP_BERT` + `ReplacePhysics(G4EmStandardPhysics_option4)` (gives WentzelVI MSC + single Coulomb scattering for protons) + `G4StepLimiterPhysics`; cut 0.05 mm, maxStep 0.1 mm (macro params). PLA = C₃H₄O₂ ρ1.24; **X₀=315.42 mm from `GetRadlen()`** (≈ lit. 32 cm ✓), used in Highland (no lit. number). Campaign: proton pencil, E∈{200,500,1000} MeV × t∈{3,4,8,16} mm + 3 empty-frame (vacuum). Scoring: per-primary projected kink (entry/exit dir). **Width gate PASS**: σ_core (tail-robust 68% half-width) vs Highland θ₀ at headline 16 mm = **−3.07/−3.65/−3.31%** (200/500/1000) — verified step-converged (maxStep 0.4→0.02 mm flat ⇒ physical Highland offset, not artifact). **κ_M linearity PASS**: κ₄ (fixed per-energy telescope-acceptance window 5·σ_core@16mm) linear in t to R²≈0.987; **but the quadratic gives a ~−18% D4 curvature correction** (κ_M″<0) that MUST be carried in the S6 Δκ₄ subtraction (∝Var(t), preserves N_eff⁻¹ exponent). Empty-frame κ₄≈0 (clean baseline). → `VALIDATION.md`, `METHODS_NOTES.md`. Committed + pushed. |
@@ -24,7 +24,7 @@ every session.
 | Quantity | Symbol | Value | CI / systematic | Source (E#, session) |
 |---|---|---|---|---|
 | Highland-validation residual | (σ_core/θ₀ − 1), t=16 mm | **−3.07% / −3.65% / −3.31%** (200/500/1000 MeV) | step-converged (maxStep-independent) | E (solid slab) / S3 |
-| κ_M(t) floor D4 curvature | κ_M″/(6a²) | **≈ −18%** | carry in S6 Δκ₄ (∝Var(t), keeps N_eff⁻¹) | S3 (κ₄-vs-t quad fit) |
+| κ_M(t) floor D4 curvature (per energy) | κ_M″/(6a²) | **−16.7% / −19.3% / −19.6%** (200/500/1000 MeV) | carry per-energy in S6 Δκ₄ (∝Var(t), keeps N_eff⁻¹); see Locked-analysis-parameters | S3 (κ₄-vs-t quad fit) |
 | Width invariance across topologies | max\|σ_meas/σ_Highland − 1\| | — | — | E2 / S6 |
 | Δκ₄ vs N_eff fitted exponent | (theory = −1) | — | — | E2 / S6 |
 | Mixture-MLE f vs mass f (closure) | f_MLE − f_mass | — | — | E2 / S6 |
@@ -32,6 +32,37 @@ every session.
 | Shape-channel track count | N_tracks | — | — | E3 / S7 |
 | Print-realism Δκ₄ shift | δ(Δκ₄) | — | — | E4 / S8 |
 | MSC-model systematic spread | Δκ₄ spread | — | — | E5 / S9 |
+
+---
+
+## Locked analysis parameters (for S6)
+
+Measured in S3 (`VALIDATION.md` is source of truth). These freeze the κ₄
+acceptance so the S6 Δκ₄ subtraction's single-scattering-tail cancellation is
+exact (the raw 4th moment is acceptance-dependent / rare-event-dominated).
+
+**Per-energy κ₄ acceptance window** W(E) = 5·σ_core(16 mm):
+
+| E [MeV] | σ_core@16 mm [mrad] | W(E) = 5·σ_core@16 mm [mrad] | D4 amplitude corr. κ_M″/(6a²) |
+|--:|--:|--:|--:|
+| 200  | 7.567 | 37.84 | −16.7% |
+| 500  | 3.243 | 16.22 | −19.3% |
+| 1000 | 1.790 |  8.95 | −19.6% |
+
+**Application rule (S6) — do not deviate:** apply W(E) as a **FIXED ABSOLUTE
+angular cut per energy**, identically to the structured target *and* its
+areal-density-matched solid control. **Do NOT recompute 5·σ_core per run** — a
+per-run (√t-scaling) window breaks the κ₄-subtraction tail cancellation and
+spuriously inflates curvature. The D4 amplitude correction is **per-energy**
+(κ_M″/(6a²) varies −16.7%…−19.6%, *not* a single −18%): renormalize the measured
+Δκ₄ at each energy (divide by 1+κ_M″/(6a²), equivalently subtract ½κ_M″·Var(t)).
+
+**FLAG — window is provenance, not a mandate:** the 16 mm anchor was an S3
+linearity-check convenience. **S6 must DECIDE the window deliberately**: anchor it
+to the ~4 mm areal-density-matched solid control, apply it uniformly across all
+targets at a given energy, and **scan the window width as a systematic** (report
+Δκ₄ stability vs W). The W(E) above is the starting point/provenance, not the
+final locked value.
 
 ---
 
