@@ -80,3 +80,6 @@ data/runs/**/*.bin
 # clangd / local dev artifacts
 sim/compile_commands.json
 sim/build/
+
+# clangd index cache
+**/.cache/
