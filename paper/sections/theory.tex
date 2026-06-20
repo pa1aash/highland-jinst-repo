@@ -1,0 +1,390 @@
+% =====================================================================
+% Section 2 — Theory.  Typeset S2 from the supplied (verified) derivation.
+% Verification log: ../../THEORY_CHECK.md (per-equation PASS; GATE 2 PASS).
+% Self-contained: defines \needswork locally so the file compiles standalone
+% even if the preamble lacks it.  (No \needswork is currently used — the
+% derivation has zero open gaps; the macro is kept for downstream edits.)
+% =====================================================================
+\providecommand{\needswork}[1]{\textbf{\color{red}[NEEDS WORK: #1]}}
+\providecommand{\rperp}{\ensuremath{\mathbf{r}_{\!\perp}}}
+\providecommand{\zhat}{\ensuremath{\hat{\mathbf{z}}}}
+\providecommand{\Neff}{\ensuremath{N_{\mathrm{eff}}}}
+\providecommand{\lint}{\ensuremath{\ell_{\mathrm{int}}}}
+\providecommand{\kM}{\ensuremath{\kappa_{M}}}
+
+\section{Theory}
+\label{sec:theory}
+
+We work throughout in the thin-target, small-angle regime
+$t/X_0 \lesssim 0.05$, where $t$ is the equivalent solid thickness traversed by
+a ray and $X_0$ the radiation length. In this regime the geometry of a two-phase
+target enters the multiple-Coulomb-scattering (MCS) kink-angle distribution
+\emph{only} through the distribution of beam-direction material line-integrals.
+The angular distribution is then a Gaussian scale mixture, and its geometry-induced
+non-Gaussianity is carried entirely by the fourth cumulant. The central object is a
+single dimensionless number, the effective cell count $\Neff$, computed from the
+material indicator field's chord autocovariance. Section~\ref{sec:theory:setup}
+fixes notation and the scale-mixture setup; Sec.~\ref{sec:theory:cumulants}
+derives the cumulants and Result~1; Sec.~\ref{sec:theory:floor} adds the intrinsic
+Moli\`ere floor; Sec.~\ref{sec:theory:neff} derives $\Neff$ and Result~2;
+Sec.~\ref{sec:theory:algebra} establishes the $\kappa_4$-subtraction identity,
+Result~3; Sec.~\ref{sec:theory:limits} collects the limiting checks; and
+Sec.~\ref{sec:theory:validity} states the regime of validity.
+
+% ---------------------------------------------------------------------
+\subsection{Notation and the line-integral / scale-mixture setup}
+\label{sec:theory:setup}
+
+The beam propagates along $+z$; the projected kink angle $\theta$ is the
+projection of the scattering angle onto one plane (the $x$--$z$ plane). The
+target has depth $L$ along the beam. The material is described by the indicator
+field $\chi(\rperp,z)\in\{0,1\}$, equal to $1$ in the solid phase and $0$ in
+void, at transverse position $\rperp$ and depth $z$. We assume statistical
+homogeneity along $z$, so the solid volume (infill) fraction
+\begin{equation}
+  f \;\equiv\; \langle\chi\rangle \;=\; \langle\chi(\rperp,z)\rangle
+  \quad\text{is independent of } z .
+  \label{eq:f}
+\end{equation}
+The beam-direction material line-integral seen by the straight ray at $\rperp$ is
+\begin{equation}
+  t(\rperp)\;\equiv\;\int_0^L \chi(\rperp,z)\,\mathrm{d}z ,
+  \label{eq:tdef}
+\end{equation}
+the equivalent solid thickness traversed (units: length). Its distribution over
+the beam ensemble --- rays sampled uniformly in $\rperp$ over the illuminated
+area, equivalently the unit-cell average for a periodic lattice by ergodicity ---
+is $p(t)$.
+
+The Highland scattering power is encoded in
+\begin{equation}
+  a \;\equiv\; \left(\frac{13.6~\mathrm{MeV}}{\beta c p}\right)^{\!2}
+  \frac{z^2}{X_0},
+  \label{eq:a}
+\end{equation}
+the projected-angle variance accumulated per unit equivalent solid thickness,
+with units $\mathrm{angle}^2/\mathrm{length}$ (here $\beta c p \equiv \beta\,(pc)$
+is an energy and $z$ the projectile charge number). The slowly varying Highland
+logarithmic factor $[1+0.038\ln(t z^2/(X_0\beta^2))]$ is an $O(1)$ correction
+absorbed into a local $a(t)$; we treat $a$ as constant to leading order and carry
+its weak $t$-dependence as a higher-order correction
+(Sec.~\ref{sec:theory:validity}). The conditional projected-angle variance for a
+ray that traversed material amount $t$ is, to leading order,
+\begin{equation}
+  v(t)\;\equiv\;a\,t .
+  \label{eq:vdef}
+\end{equation}
+
+\paragraph{Physical foundation.}
+In the thin-target small-angle regime, lateral wandering of the particle over the
+target depth is negligible, so the trajectory is a straight line along $z$ and the
+accumulated MCS depends \emph{only} on the total material along that line,
+$t(\rperp)$ --- not on how that material is arranged. The target's geometry
+therefore enters the angular distribution only through $p(t)$. The breakdown of
+this straight-chord assumption, where the cell size approaches the lateral-scattering
+scale and the straight chord $t$ mispredicts the sampled material, is the boundary
+probed empirically in this paper (Sec.~\ref{sec:theory:validity}).
+
+Conditional on $t$, the projected kink angle is approximately zero-mean Gaussian
+with variance $v(t)$. The marginal distribution is then a \emph{Gaussian scale
+mixture},
+\begin{equation}
+  f_\theta(\theta)\;=\;\int p(t)\,\mathcal{N}\!\bigl(\theta;\,0,\,v(t)\bigr)\,\mathrm{d}t .
+  \label{eq:mixture}
+\end{equation}
+
+% ---------------------------------------------------------------------
+\subsection{Scale-mixture cumulants and the width-invariance lemma}
+\label{sec:theory:cumulants}
+
+Write $X\equiv\theta$ with $X\mid v \sim \mathcal{N}(0,v)$ and $v$ distributed
+through $p(t)$ via Eq.~\eqref{eq:vdef}. The conditional Gaussian moments are
+$\mathbb{E}[X^2\mid v]=v$, $\mathbb{E}[X^4\mid v]=3v^2$, with all odd moments
+vanishing. Taking expectations over $v$,
+\begin{align}
+  \kappa_2(\theta) &= \mathbb{E}[X^2] = \mathbb{E}[v], \label{eq:k2raw}\\
+  \mathbb{E}[\theta^4] &= 3\,\mathbb{E}[v^2], \label{eq:m4raw}\\
+  \kappa_4(\theta) &= \mathbb{E}[\theta^4]-3\bigl(\mathbb{E}[\theta^2]\bigr)^2
+   = 3\,\mathbb{E}[v^2]-3\,\mathbb{E}[v]^2 = 3\,\mathrm{Var}(v).
+  \label{eq:k4var}
+\end{align}
+With $v=at$ this gives the leading-order cumulants
+\begin{equation}
+  \kappa_2(\theta) = a\,\langle t\rangle,
+  \qquad
+  \kappa_4(\theta) = 3\,a^2\,\mathrm{Var}(t),
+  \label{eq:k2k4}
+\end{equation}
+and the excess kurtosis
+\begin{equation}
+  \gamma_2 \;\equiv\; \frac{\kappa_4}{\kappa_2^{\,2}}
+  \;=\; \frac{3\,\mathrm{Var}(v)}{\mathbb{E}[v]^2}
+  \;=\; \frac{3\,\mathrm{Var}(t)}{\langle t\rangle^2}
+  \;=\; 3\,\mathrm{CV}^2(t),
+  \label{eq:gamma2cv}
+\end{equation}
+where $\mathrm{CV}(t)=\mathrm{std}(t)/\langle t\rangle$ is the coefficient of
+variation of $p(t)$. A homogeneous target has $\mathrm{Var}(t)=0$ and hence
+$\gamma_2=0$ (Gaussian at leading order); a structured target has
+$\gamma_2=3\,\mathrm{CV}^2(t)$. The geometry-induced non-Gaussianity lives
+entirely in the fourth cumulant.
+
+Equation~\eqref{eq:k2k4} depends on $p(t)$ only through its mean $\langle t\rangle
+=fL$ (Sec.~\ref{sec:theory:neff}), which gives the first numbered result.
+
+\medskip\noindent\fbox{\parbox{0.96\linewidth}{%
+\textbf{Result 1 (width-invariance lemma).}
+$\kappa_2(\theta)=a\langle t\rangle = a\,f L$. The RMS projected kink angle is set
+entirely by the \emph{mean} traversed material $fL$, independent of topology
+(exact at leading order). All topology dependence is pushed into $\kappa_4$.}}
+
+% ---------------------------------------------------------------------
+\subsection{The intrinsic Moli\`ere floor $\kM(t)$}
+\label{sec:theory:floor}
+
+The conditional distribution $\theta\mid t$ is not exactly Gaussian: the
+Moli\`ere/Rutherford single-scattering tail gives a nonzero conditional fourth
+cumulant $\kappa_4(\theta\mid t)\equiv\kM(t)$. Modelling single-thickness MCS as a
+process with stationary independent increments along the path --- each thin
+sublayer contributes an independent angular kick, and cumulants of independent
+increments add --- and holding material and energy constant along the thin path,
+the fourth cumulant is linear in path length:
+\begin{equation}
+  \kM(t) \;=\; b\,t
+  \qquad\text{to first order in } t/X_0 ,
+  \label{eq:floor}
+\end{equation}
+with $b$ the per-unit-length intrinsic fourth-cumulant coefficient set by the
+screened-Rutherford tail, calibrated from the solid control as
+$b=\kappa_4^{\mathrm{solid}}/\langle t\rangle$.
+
+Combining the floor with the scale mixture via the law of total cumulants, using
+$\kappa_2(\theta\mid t)=v(t)$, $\kappa_4(\theta\mid t)=\kM(t)$, vanishing odd
+conditional cumulants, and the central-moment identity
+$\mu_4=\kappa_4+3\kappa_2^2$ for the zero-mean conditional,
+\begin{align}
+  \mathbb{E}[\theta^4\mid t] &= \kM(t) + 3\,v(t)^2
+  \;\Longrightarrow\;
+  \mathbb{E}[\theta^4] = \langle\kM(t)\rangle + 3\,\mathbb{E}[v^2],
+  \label{eq:m4floor}\\
+  \kappa_4(\theta) &= \mathbb{E}[\theta^4]-3\,\mathbb{E}[\theta^2]^2
+  = \langle\kM(t)\rangle + 3\,\mathrm{Var}(v)
+  = \langle\kM(t)\rangle + 3\,a^2\,\mathrm{Var}(t).
+  \label{eq:k4floor}
+\end{align}
+The total fourth cumulant is thus the sum of a \emph{mean intrinsic floor}
+$\langle\kM(t)\rangle$ and the \emph{geometric scale-mixture term}
+$3a^2\mathrm{Var}(t)$. Equation~\eqref{eq:k4floor} reduces to the general law of
+total cumulance with vanishing conditional first and third cumulants,
+$\kappa_4(\theta)=\mathbb{E}[\kappa_4(\theta\mid t)]+3\,\mathrm{Var}(\kappa_2(\theta\mid t))$,
+which is the same expression.
+
+% ---------------------------------------------------------------------
+\subsection{$\Neff$ from the chord autocovariance}
+\label{sec:theory:neff}
+
+The mean line-integral follows directly from Eq.~\eqref{eq:f}:
+\begin{equation}
+  \langle t\rangle \;=\; \int_0^L \langle\chi\rangle\,\mathrm{d}z \;=\; f L
+  \qquad(\text{areal density} \propto fL).
+  \label{eq:tmean}
+\end{equation}
+For the variance, introduce the along-beam autocovariance averaged over $\rperp$,
+$C(z,z')\equiv\mathrm{Cov}\bigl(\chi(z),\chi(z')\bigr)$. Then
+\begin{equation}
+  \mathrm{Var}(t)
+  = \Bigl\langle\Bigl(\textstyle\int_0^L\chi\,\mathrm{d}z\Bigr)^2\Bigr\rangle
+    - \langle t\rangle^2
+  = \int_0^L\!\!\int_0^L C(z,z')\,\mathrm{d}z\,\mathrm{d}z'.
+  \label{eq:varint}
+\end{equation}
+Stationarity along $z$ gives $C(z,z')=C(u)$ with $u=z-z'$. Using the
+triangular-weight identity
+$\int_0^L\!\int_0^L g(z-z')\,\mathrm{d}z\,\mathrm{d}z'=\int_{-L}^{L}(L-|u|)\,g(u)\,\mathrm{d}u$,
+\begin{equation}
+  \boxed{\;\mathrm{Var}(t)
+  = \int_{-L}^{L}(L-|u|)\,C(u)\,\mathrm{d}u
+  = 2\int_0^{L}(L-u)\,C(u)\,\mathrm{d}u\;}
+  \qquad\text{(exact, finite }L\text{)}.
+  \label{eq:vartri}
+\end{equation}
+At zero lag $C(0)=\mathrm{Var}(\chi)=f(1-f)$ (a Bernoulli indicator of mean $f$).
+Define the directional \emph{integral correlation length}
+\begin{equation}
+  \lint \;\equiv\; \frac{1}{C(0)}\int_0^\infty C(u)\,\mathrm{d}u
+  \;=\; \frac{1}{f(1-f)}\int_0^\infty C(u)\,\mathrm{d}u .
+  \label{eq:lint}
+\end{equation}
+
+The effective cell count is defined exactly by
+\begin{equation}
+  \boxed{\;\Neff \;\equiv\; \frac{f(1-f)\,L^2}{\mathrm{Var}(t)}\;}
+  \label{eq:neffexact}
+\end{equation}
+By construction this makes the shape law exact:
+\begin{equation}
+  \gamma_2 = \frac{3\,\mathrm{Var}(t)}{\langle t\rangle^2}
+           = \frac{3\,\mathrm{Var}(t)}{(fL)^2}
+           = \frac{3(1-f)}{f\,\Neff},
+  \qquad
+  \Delta\kappa_4 = 3a^2\,\mathrm{Var}(t) = \frac{3a^2 f(1-f)L^2}{\Neff},
+  \label{eq:shapelaw}
+\end{equation}
+so $\gamma_2\propto \Neff^{-1}$: the predicted log-log exponent of $\Delta\kappa_4$
+(or $\gamma_2$) versus $\Neff$ at fixed $f$ is $-1$.
+
+In the many-cell limit $L\gg\lint$ the weight $(L-|u|)\approx L$ over the support
+of $C$ in Eq.~\eqref{eq:vartri}, giving
+$\mathrm{Var}(t)\approx L\int_{-\infty}^{\infty}C(u)\,\mathrm{d}u = 2f(1-f)\lint L$
+and hence
+\begin{equation}
+  \Neff \;=\; \frac{L}{2\,\lint}
+  \qquad (L\gg\lint).
+  \label{eq:neffasymp}
+\end{equation}
+
+\medskip\noindent\fbox{\parbox{0.96\linewidth}{%
+\textbf{Result 2 ($\Neff$ shape law).}
+$\Delta\kappa_4 = 3a^2\mathrm{Var}(t)$, equivalently
+$\gamma_2 = 3(1-f)/(f\,\Neff)$ with the exact definition
+$\Neff\equiv f(1-f)L^2/\mathrm{Var}(t)$, which equals $L/(2\lint)$ in the many-cell
+limit and $1$ for an extruded cell (Sec.~\ref{sec:theory:limits}). The excess
+kurtosis falls as $\Neff^{-1}$ (exponent $-1$) --- the $\Neff$ collapse.}}
+
+% ---------------------------------------------------------------------
+\subsection{Convolution algebra and the $\kappa_4$-subtraction identity}
+\label{sec:theory:algebra}
+
+The measured projected angle is a sum of independent deflections from the target,
+the telescope, and air, $\theta_{\mathrm{meas}}=\theta_{\mathrm{target}}
++\theta_{\mathrm{tel}}+\theta_{\mathrm{air}}$ (projected angles add at small
+angles; the processes are independent). Cumulants of independent variables add:
+\begin{equation}
+  \kappa_n(\theta_{\mathrm{meas}})=\kappa_n(\theta_{\mathrm{target}})
+  +\kappa_n(\theta_{\mathrm{tel}})+\kappa_n(\theta_{\mathrm{air}}).
+  \label{eq:kadd}
+\end{equation}
+In particular $\kappa_4$ adds. The excess kurtosis $\gamma_2=\kappa_4/\kappa_2^2$
+is a \emph{ratio} of additive quantities and does \emph{not} add --- which is why
+the analysis is carried out in cumulant space, not kurtosis space.
+
+Define the geometry-induced signal as the difference between a structured target
+and a solid control of matched mean thickness $\langle t\rangle$, both measured
+through the same telescope and air,
+\begin{equation}
+  \Delta\kappa_4 \;\equiv\; \kappa_4(\text{structured}) - \kappa_4(\text{solid}\,@\,\langle t\rangle).
+  \label{eq:dk4def}
+\end{equation}
+Two cancellations occur. (i) The empty-frame term
+$\kappa_4(\theta_{\mathrm{tel}}\oplus\theta_{\mathrm{air}})$ is common to both runs
+and cancels. (ii) The intrinsic floor cancels to first order in $t/X_0$: the
+structured target contributes $\langle\kM(t)\rangle$ and the solid control, with
+deterministic $t=\langle t\rangle$, contributes $\kM(\langle t\rangle)$; by the
+linearity of $\kM$ (Eq.~\eqref{eq:floor}),
+$\langle\kM(t)\rangle=b\langle t\rangle=\kM(\langle t\rangle)$ identically. The
+solid control further has $\mathrm{Var}(t)=0$, so its geometric term vanishes.
+Therefore
+\begin{equation}
+  \Delta\kappa_4
+  = \bigl[\langle\kM(t)\rangle + 3a^2\mathrm{Var}(t)\bigr]
+    - \bigl[\kM(\langle t\rangle) + 0\bigr]
+  = 3a^2\,\mathrm{Var}(t),
+  \label{eq:dk4result}
+\end{equation}
+isolating the pure geometric scale-mixture term.
+
+\medskip\noindent\fbox{\parbox{0.96\linewidth}{%
+\textbf{Result 3 ($\kappa_4$-subtraction identity).}
+$\kappa_4$ is additive over independent scatterers, and
+$\Delta\kappa_4=\kappa_4^{\mathrm{struct}}-\kappa_4^{\mathrm{solid}}$ at matched
+$\langle t\rangle$ cancels both the empty-frame term and the intrinsic floor
+$\kM(t)$ (the latter to first order in $t/X_0$, by the linearity of $\kM$),
+leaving $\Delta\kappa_4=3a^2\mathrm{Var}(t)$.}}
+
+The leading systematic on the subtraction arises at second order in $t/X_0$, where
+$\kM$ acquires curvature. A Taylor expansion of $\kM$ about $\langle t\rangle$
+leaves a residual
+\begin{equation}
+  \langle\kM(t)\rangle - \kM(\langle t\rangle)
+  \;\approx\; \tfrac{1}{2}\,\kM''(\langle t\rangle)\,\mathrm{Var}(t),
+  \label{eq:floorresidual}
+\end{equation}
+itself $\propto\mathrm{Var}(t)$ and hence a fractional correction of order
+$(\text{curvature})\times(t/X_0)$, small in the thin regime. It is carried, not
+dropped (Sec.~\ref{sec:theory:validity}).
+
+% ---------------------------------------------------------------------
+\subsection{Reductions and limiting checks}
+\label{sec:theory:limits}
+
+\paragraph{(i) Extruded / binary cell.}
+For a cross-section constant along $z$, $\chi(\rperp,z)=\chi(\rperp)$, each ray
+sees $t=L$ with probability $f$ or $t=0$ with probability $1-f$, i.e.
+$t=L\cdot\mathrm{Bernoulli}(f)$. Then $\langle t\rangle=fL$,
+$\mathrm{Var}(t)=L^2 f(1-f)$, $\gamma_2=3(1-f)/f$, and
+\begin{equation}
+  \Neff = \frac{f(1-f)L^2}{L^2 f(1-f)} = 1 \qquad\text{(exact)}.
+  \label{eq:neff1}
+\end{equation}
+Here $C(u)=f(1-f)$ is constant over $[0,L]$, so $\lint=L$ and the asymptotic
+form~\eqref{eq:neffasymp} would give $\tfrac12$ --- wrong, because $L\gg\lint$
+fails ($\lint=L$). The exact definition~\eqref{eq:neffexact} gives $1$ correctly:
+Eq.~\eqref{eq:neffasymp} is the many-cell asymptote, while
+Eq.~\eqref{eq:neffexact} is exact and bridges to $\Neff=1$.
+
+\paragraph{(ii) Exponential-chord / binary Markov mixture (Kiedrowski--Vu benchmark).}
+If the indicator along a line is a stationary two-state telegraph (Markov) process
+with mean solid and void chord lengths $\Lambda_s$, $\Lambda_v$ and
+$f=\Lambda_s/(\Lambda_s+\Lambda_v)$, the autocovariance is exponential,
+\begin{equation}
+  C(u)=f(1-f)\,e^{-|u|/\lambda_c},
+  \qquad
+  \lambda_c=\frac{\Lambda_s\Lambda_v}{\Lambda_s+\Lambda_v}
+          =\Bigl(\tfrac{1}{\Lambda_s}+\tfrac{1}{\Lambda_v}\Bigr)^{-1},
+  \label{eq:telegraph}
+\end{equation}
+so $\lint=\int_0^\infty e^{-u/\lambda_c}\,\mathrm{d}u=\lambda_c$. The exact
+finite-$L$ variance follows from Eq.~\eqref{eq:vartri},
+\begin{equation}
+  \mathrm{Var}(t)=2f(1-f)\Bigl[L\lambda_c-\lambda_c^2\bigl(1-e^{-L/\lambda_c}\bigr)\Bigr],
+  \label{eq:varmarkov}
+\end{equation}
+with limits $\mathrm{Var}(t)\to 2f(1-f)\lambda_c L$, $\Neff\to L/(2\lambda_c)$ for
+$L\gg\lambda_c$, and $\mathrm{Var}(t)\to f(1-f)L^2$, $\Neff\to 1$ for
+$L\ll\lambda_c$ (recovering the extruded limit). This is the free cross-check
+against the Kiedrowski--Vu transit-length cumulants used in the geometry
+validation (E1).
+
+\paragraph{(iii) Gyroid / TPMS suppression (predicted).}
+For a smooth periodic triply-periodic minimal surface (TPMS), the along-beam
+autocovariance is $C(u)=S_2(u\zhat)-f^2$, where $S_2$ is the two-point
+(both-points-in-solid) function, computable from the geometry; note
+$C(0)=S_2(0)-f^2=f(1-f)$ consistently. Because the TPMS solid is smoothly
+interpenetrating, $S_2$ along $z$ oscillates (with decay), so positive and
+negative lobes partially cancel in $\int_0^\infty C(u)\,\mathrm{d}u$, giving a
+\emph{smaller} $\lint$ than a strut lattice at equal $(f,\text{cell size})$, hence
+a \emph{larger} $\Neff=L/(2\lint)$ and a \emph{suppressed}
+$\gamma_2=3(1-f)/(f\Neff)$. The prediction route
+$S_2\!\to\!C(u)\!\to\!\lint\!\to\!\Neff\!\to\!\gamma_2$ is tested against the
+Geant4 $\Delta\kappa_4$; the ray-tracer (E1) measures $S_2$ and $\lint$ directly.
+When $C$ changes sign the robust operational quantity is the exact
+$\Neff$~\eqref{eq:neffexact} (always positive); the $\lint$-form is the many-cell
+proxy.
+
+% ---------------------------------------------------------------------
+\subsection{Regime of validity}
+\label{sec:theory:validity}
+
+The derivation is leading order in $t/X_0\lesssim0.05$. Three approximations are
+carried explicitly. (1) The scattering power $a$ is treated as constant; its
+Highland logarithmic $t$-dependence is a higher-order correction, and the residual
+it leaves on Result~1 is quantified as the Highland-validation residual against the
+solid-slab Geant4 width. (2) The intrinsic floor $\kM(t)$ is taken linear in $t$;
+its second-order curvature leaves the subtraction residual
+$\tfrac12\kM''(\langle t\rangle)\mathrm{Var}(t)$ of Eq.~\eqref{eq:floorresidual}.
+(3) The straight-chord assumption --- that geometry enters only through $p(t)$ ---
+rests on negligible lateral wandering; its breakdown at small cell size or low
+momentum, where the cell size approaches the lateral-scattering scale, is not a
+flaw of the theory but its tested boundary, located empirically in this work. The
+asymptotic $\Neff=L/(2\lint)$ holds for $L\gg\lint$; the exact
+$\Neff\equiv f(1-f)L^2/\mathrm{Var}(t)$ is used whenever $L\lesssim\lint$.

@@ -188,7 +188,7 @@ results.)
 |---|---|---|
 | **S0** | Roadmap + scaffold + license | ROADMAP.md, STATE.md, tree, LICENSE, compiling paper stub *(done)* |
 | **S1** | Literature: verified references.bib + gap check | `paper/references.bib` (33 refs), `LIT_NOTES.md` *(done)* |
-| S2 | Theory hardening: cumulant deconvolution + N_eff derivation; Highland validation | analytic mixture likelihood; **Highland-validation residual** → STATE |
+| S2 | Theory hardening: cumulant deconvolution + N_eff derivation; Highland validation | `paper/sections/theory.tex` (Results 1/2/3), `THEORY_CHECK.md` (per-eqn PASS), `analysis/lib/theory.py`+tests *(done; GATE 2 PASS)*. Highland-validation residual deferred to S3 (needs Geant4 σ_meas). |
 | S3 | Geant4 core (the app) | `sim/` builds; runs a single track through a slab |
 | S4 | Geometry generators (5 topologies) + ray-tracer → **E1** | `geom/`, `data/geom_stats/`, N_eff inputs |
 | S5 | **E0** find the break (matched-pair sweep) + **set HEADLINE BRANCH** | break location/bound; spine decided; headline locked |
@@ -209,3 +209,7 @@ results.)
   near-empty 2-page elsarticle PDF; LICENSE (MIT code) + LICENSE-data (CC-BY-4.0) present;
   commit pushed to origin. **VERIFIED & PASSED (S0).** Note for S1+: `elsarticle` + `siunitx`
   were installed into the user TeX tree (`~/Library/texmf`); `make pdf` needs no env override.
+- [x] **GATE 2 (S2):** `THEORY_CHECK.md` PASS for every equation (0 `\needswork` blockers,
+  0 invented steps); `theory.tex` compiles in `make pdf` with all symbols defined;
+  `analysis/lib/theory.py` passes limit-tests (extruded N_eff=1 → 3(1−f)/f; telegraph Var(t)
+  + both limits; γ₂-vs-N_eff slope = −1) via `test_theory.py` (21/21). **VERIFIED & PASSED (S2).**
