@@ -4,6 +4,13 @@ Live state across the 13-session build. `ROADMAP.md` holds the plan + checkboxes
 holds the session log, the numbers as they land, and the gate results. Update at the end of
 every session.
 
+**[DIRECTION UNDER AUDIT — see `data/analysis/DIRECTION_AUDIT.md`; the directional wording below
+(safe-averaging for cell ≥ cell_break; foams affected "below" momenta) is DISPUTED and was CONFIRMED
+inverted by the S5-audit data check (Δκ₄ grows with cell ⇒ homogeneous valid for FINE cells/cell ≤
+cell_break, fails for COARSE/foam cells; foams non-Gaussian ABOVE p\*(d)). Wording NOT yet rewritten,
+pending the corrected reframe. The boundary LOCATION, Geant4 confirmation, geometry/N_eff, and the
+FDM-printability-fragile finding are unaffected.]**
+
 **HEADLINE = DESIGN-RULE (S5-verify 2026-06-21; autonomous rule + anti-fishing guard, logged in
 `DECISION_LOG.md`).** There is a **Geant4-CONFIRMED validity boundary cell_break(p)** for the
 homogeneous-density (Highland) approximation: below an internal cell set by the lateral-scattering

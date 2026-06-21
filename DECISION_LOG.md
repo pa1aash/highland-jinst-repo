@@ -1,5 +1,13 @@
 # DECISION_LOG.md — S5-verify autonomous framing decision
 
+**[DIRECTION UNDER AUDIT — see `data/analysis/DIRECTION_AUDIT.md`; the current
+directional wording (homogeneous valid above cell_break; foams affected below
+momenta) is DISPUTED and was confirmed inverted by the S5-audit data check. The
+design-rule-vs-criterion verdict below is affected: with the corrected direction
+the foam-relevance reading flips toward criterion. NOT yet rewritten, pending the
+corrected reframe. The Geant4 confirmation of the boundary location and the
+FDM-printability-fragile finding stand.]**
+
 Transparent, auditable application of the Phase-4b ROBUST-CRITERION rule to the
 **Phase-1 Geant4-confirmed** data (not the transport map alone). The choice is
 autonomous; this log makes it fully reproducible.
