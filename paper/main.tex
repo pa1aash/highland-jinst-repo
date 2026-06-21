@@ -41,17 +41,28 @@ validity of the homogeneous (Highland) approximation}
             country={TBD}}
 
 \begin{abstract}
-% Placeholder abstract (S0). Final claim stated per ROADMAP_SOURCE.md S1.
+% Lead framing: DESIGN-RULE (S5-verify autonomous decision; see DECISION_LOG.md).
 For thin two-phase targets in the small-angle regime, the projected
 multiple-Coulomb-scattering kink-angle distribution of a structured component
 depends on its geometry only through the distribution of beam-direction
 material line-integrals --- a Gaussian scale mixture over traversed mass. We
 derive a closed-form effective-cell count $N_\mathrm{eff} = L/(2\,\ell_\mathrm{int})$
-governing the geometry-induced excess fourth cumulant, validate it against full
-Geant4 transport across five lattice/foam topologies, locate where the
-homogeneous (Highland) approximation breaks, and give the validity criterion as
-a usable design rule for porous and 3D-printed low-mass detector structures.
-\textit{[Abstract is a placeholder; finalized in S11.]}
+governing the geometry-induced excess fourth cumulant and validate it against
+full Geant4 transport across five lattice/foam topologies. We then give a
+\emph{design rule} for porous and additively-manufactured low-mass detector
+structures: the homogeneous (Highland) approximation is safe to average whenever
+the internal cell size exceeds a validity boundary
+$c_\mathrm{break}(p)\approx 5\!-\!7\,y_\mathrm{rms}(p)\propto 1/(\beta c p)$, set
+by the lateral-scattering scale, below which proton trajectory wandering smears
+the line-integral picture. Full Geant4 directly confirms this boundary at
+\SI{100}{MeV} --- the break ratio matches the transport prediction to
+$\le\!1.3\%$ and the onset falls at the predicted cell (rectilinear
+$\sim\!\SI{560}{\micro\metre}$, gyroid $\sim\!\SI{380}{\micro\metre}$). The
+boundary sweeps the carbon-foam pore band ($\sim\!100\!-\!\SI{500}{\micro\metre}$)
+across feasible proton momenta, so for low-momentum probes of foam-scale supports
+the internal geometry becomes a measurable, quantifiable correction rather than
+an averaging error.
+\textit{[Draft; finalized in S11.]}
 \end{abstract}
 
 \begin{keyword}

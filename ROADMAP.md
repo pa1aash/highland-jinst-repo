@@ -219,17 +219,21 @@ results.)
 > empirically locked.** The lateral-scattering break scale y_rms(p)=(L/√3)·θ₀(p) is
 > sub-printable at every momentum incl. 100 MeV (40 µm at 100 MeV = 0.08× the 0.5 mm FDM
 > limit; 4.8 µm at 1000 MeV), so the nearest possible break is ≥12× below the FDM print limit.
-> **DECISION LOCKED (S5-rebuilt, 2026-06-21): FRAMING 1 — "the criterion".** The transport-aware
-> break map (validated against full Geant4 at printable cells: Var(t_act) ≤1.1%, Δκ₄_TA in
-> bootstrap CI at all 6 cells) locates cell_break(p) where transport departs >10% from the
-> straight-chord line-integral prediction: **rect 559/260/111/62 µm, gyroid 376/183/76/44 µm at
-> 100/200/500/1000 MeV.** The break **reaches FDM-printable scale at 100 MeV** (rect 559 µm =
-> 1.12× the 0.5 mm FDM limit) and is SLA-reachable (~0.05 mm) at every momentum → the homogeneous
-> approximation has a quantified, manufacturable validity boundary. cell_break(p) ≈ 5–7·y_rms(p)
-> ∝ 1/(βcp); weakly topology-dependent (rect breaks at ~1.45× the gyroid cell). The earlier S5
-> provisional design-rule (naive cell≈y_rms≈40 µm) is superseded — the gradual 10%-departure onset
-> sits at ~6·y_rms, pushing the break to printable scale. (`data/analysis/e0_break.md`,
-> `transport_vs_g4.md`, `figs/fig_break.pdf`.)
+> **DECISION LOCKED (S5-verify, 2026-06-21): FRAMING 2 — "the design rule"** (autonomous rule +
+> anti-fishing guard; full audit in `DECISION_LOG.md`). The validity boundary cell_break(p) is
+> **Geant4-CONFIRMED** — Phase-1 directly brackets the break at 100 MeV (break ratio matches
+> transport to ≤1.3%, onset at rect ≈559 / gyroid ≈376 µm as predicted, step-stable). cell_break(p):
+> **rect 559/260/111/62 µm, gyroid 376/183/76/44 µm at 100/200/500/1000 MeV**; ≈5–7·y_rms ∝ 1/(βcp);
+> sits in the carbon-foam pore band (~100–500 µm) across feasible momenta.
+> **BUT the printability classification is THRESHOLD-FRAGILE** (FDM-0.5 overlap fails at 20%; foam-
+> band overlap not robust across the full 5–20% for a directly-confirmed point — gyroid exits at 5%,
+> rect needs 20%; the across-threshold-robust rect@200=260 µm is not directly bracketed). The
+> anti-fishing hard guard trips ⇒ **ROBUST-CRITERION = FALSE ⇒ design-rule lead.** Report cell_break
+> as the Geant4-confirmed graded boundary (safe to average above it); the **criterion is the §7
+> secondary reading** (the boundary reaches carbon-foam pore scale at ≤~150 MeV). This *supersedes*
+> the S5-rebuilt criterion lock (which rested on the now-fragile rect@100/FDM/10% point); the break
+> itself is confirmed, only its lead framing is revised. (`DECISION_LOG.md`, `data/analysis/
+> {confirm_100mev.json,transport_vs_g4.md,break_sensitivity.md,foam_overlap.md}`, `figs/fig_break_boundary.pdf`.)
 
 ---
 

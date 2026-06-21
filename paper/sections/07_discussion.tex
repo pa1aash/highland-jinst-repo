@@ -5,4 +5,32 @@
 % Applicability domain; AM and foam detector components; therapy and imaging
 % outlooks (numbers, no claims); limits of the binary model; one-sentence ML
 % future-work outlook. (ROADMAP_SOURCE S7, S10.)
-\textit{[Stub.]}
+% --- S5-verify draft: criterion as the secondary reading ---
+
+\subsection{Threshold and nozzle dependence of the boundary}
+The safe-averaging boundary of Sec.~\ref{sec:break} is defined at a $10\%$
+departure of the chord variance; its absolute location moves with that (arbitrary)
+tolerance and with the (vendor-dependent) minimum printable feature. At
+\SI{100}{MeV} the rectilinear boundary is $1174/559/\SI{271}{\micro\metre}$ at
+$5/10/20\%$: it exceeds a \SI{0.5}{mm} FDM nozzle at the $5$ and $10\%$ tolerances
+but not at $20\%$. The classification of a given printed structure as
+``above'' or ``below'' the boundary is therefore tolerance- and momentum-specific,
+which is why we lead with the conservative safe-averaging bound rather than a
+single-threshold printability claim.
+
+\subsection{Secondary reading: a validity criterion at the foam-pore scale}
+The same Geant4-confirmed boundary admits a stronger, operationally pointed
+reading. Across $5\!-\!20\%$ tolerances the boundary for both topologies lies in
+the $\sim\!100\!-\!\SI{500}{\micro\metre}$ range that characterises reticulated
+carbon-foam supports in modern trackers~\cite{atlasibl2018,feher2022}: the
+rectilinear boundary sweeps the pore band for $p\sim\!110\!-\!\SI{570}{MeV}$ and
+the gyroid boundary for $p\lesssim\!\SI{380}{MeV}$. In that regime --- low-momentum
+protons probing foam-scale or coarsely-printed low-mass structure --- the
+internal geometry makes the kink-angle distribution measurably non-Gaussian, and
+the homogeneous approximation incurs a quantifiable bias rather than a negligible
+one. Read this way the result is a \emph{validity criterion}:
+$c_\mathrm{break}(p)$ marks where geometry-aware analysis becomes necessary. We
+present this as the secondary interpretation because its operational punchline ---
+``the approximation breaks at manufacturable feature sizes'' --- depends on the
+chosen tolerance for a directly-confirmed momentum, whereas the safe-averaging
+bound does not.

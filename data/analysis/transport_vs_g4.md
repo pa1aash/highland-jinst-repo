@@ -34,3 +34,38 @@ At 2.5/1.0 mm ratio TA/LI≈1 → straight-chord shape law (SC2) holds (Δκ₄_
 - **Model-error STOP NOT triggered:** the line-integral prediction matches Geant4 at the large printable cells where straight-chord must hold → Result 2 is sound; the second-order trajectory↔scattering residual is bounded ≤ the ~1% Var agreement / κ₄ bootstrap width.
 
 The transport-aware break map (Phase C) is therefore validated for extrapolation to sub-printable cells where Geant4's step regime is not valid.
+
+## Phase 1 (S5-verify): the 100 MeV break — Geant4-CONFIRMED
+
+The decisive, previously-unconfirmed point: at 100 MeV the transport map predicts
+the break at rect 559 / gyroid 376 µm. Full Geant4 (voxel res20 → 28 µm voxels,
+steps above the S3 0.02 mm floor; correct f; W(100)=79.85 mrad; 300k) at cells
+BRACKETING each break, compared on the floor-free break observable
+Var(t_actual)/Var(t_straight):
+
+| topo | cell mm | ratio Var(t_act)/Var(t_str): Geant4 | transport | ΔVar(G4-vs-TA) |
+|--|--:|--:|--:|--:|
+| rect | 1.00 | 0.934 | 0.945 | −1.1% |
+| rect | 0.56 | **0.891** | 0.898 | −0.7% |
+| rect | 0.30 | 0.824 | 0.821 | +0.3% |
+| gyroid | 0.56 | 0.928 | 0.941 | −1.3% |
+| gyroid | 0.38 | **0.896** | 0.903 | −0.7% |
+| gyroid | 0.20 | 0.810 | 0.808 | +0.2% |
+
+**Verdict: CONFIRMED.** Geant4 reproduces the transport break ratio to ≤1.3% at
+all cells, and the break onset (ratio = 0.90) falls at the transport-predicted cell
+for both topologies (rect ≈ 0.56 mm, gyroid ≈ 0.38 mm). Geant4 also reproduces the
+wandering-reduced ⟨t_actual⟩ (−4% rect / −11% gyroid vs the straight chord) exactly
+— an independent confirmation of the trajectory model. Δκ₄_TA is within the Geant4
+bootstrap CI at all 6 cells (the absolute Δκ₄_G4 carries a floor-subtraction
+systematic from the wandering ⟨t⟩ shift; the Var ratio is the clean observable).
+
+**Step-regime (1b): STABLE.** Same res20 geometry (28 µm voxels), maxStep 0.1
+(≈28 µm steps, above floor) vs 0.01 (≈10 µm, below floor): Var(t_act) ΔVar = 0.00%
+(break observable exactly step-independent); Δκ₄ CIs overlap. The sub-floor cells
+(rect 0.3 @15 µm, gyroid 0.2 @10 µm) match transport identically to the above-floor
+cells, confirming the break observable is not corrupted by the MSC step regime.
+
+This is the first DIRECT Geant4 bracketing of a break (the S5-rebuilt 200 MeV
+validation cells were all above the 200 MeV break). The 100 MeV break — the point
+the criterion headline rested on — is now Geant4-backed, not extrapolated.
