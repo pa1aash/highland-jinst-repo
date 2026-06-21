@@ -1,16 +1,54 @@
-# DECISION_LOG.md — S5-verify autonomous framing decision
+# DECISION_LOG.md — framing decision history
 
-**[DIRECTION UNDER AUDIT — see `data/analysis/DIRECTION_AUDIT.md`; the current
-directional wording (homogeneous valid above cell_break; foams affected below
-momenta) is DISPUTED and was confirmed inverted by the S5-audit data check. The
-design-rule-vs-criterion verdict below is affected: with the corrected direction
-the foam-relevance reading flips toward criterion. NOT yet rewritten, pending the
-corrected reframe. The Geant4 confirmation of the boundary location and the
-FDM-printability-fragile finding stand.]**
+## ENTRY 2 (S5-reframe, 2026-06-21) — PHYSICS-DIRECTION CORRECTION (current, supersedes Entry 1)
+
+The S5-audit (commit 53b3106, `data/analysis/DIRECTION_AUDIT.md`) confirmed from
+data that Entry 1's directional reading was inverted. This entry records the
+correction and the resulting framing; Entry 1 is preserved below as history.
+
+**Keystone evidence (Δκ₄ vs cell, transport + Geant4, fixed topology/f/momentum):**
+Δκ₄_actual INCREASES with cell size — rect@100 MeV: 8.08e-9 (3 mm) → 3.33e-9
+(0.03 mm); all four (rect/gyroid × 100/1000 MeV) curves monotone; the 5 mm eval
+saturates and the fine end → Gaussian. Since the homogeneous model predicts
+Δκ₄=0, its error = Δκ₄_actual is LARGE for coarse cells and →0 for fine cells.
+
+**Model-side disentanglement:** cell_break keys on Var(t_act)/Var(t_str) crossing
+0.90 as cell shrinks. Var(t_str) is cell-independent; Var(t_act)→Var_str at coarse
+cells, →0 at fine cells. ⇒ **homogeneous valid BELOW cell_break (fine), fails
+ABOVE (coarse); line-integral valid ABOVE (coarse), fails below.** The two models
+are valid on OPPOSITE sides. Entry 1 conflated "line-integral valid above the
+break" (true, = SC2) with "homogeneous valid above the break" (false).
+
+**Corrected p\*(d)** (homogeneous fails for pore d at p > p\*(d)), rect/10%:
+500 µm > ~111 MeV, 250 µm > ~209 MeV, 100 µm > ~567 MeV (gyroid lower).
+
+**Corrected verdict — foam-failure regime is PRIMARY, momentum-gated.** With the
+right direction, foam/print-scale (coarse, 100–500 µm) structure sits ABOVE
+cell_break at moderate-to-high momentum, so the homogeneous approximation fails
+robustly there (the failure exists across 5–20% thresholds; only the onset p\*(d)
+shifts). This supersedes Entry 1's design-rule-as-sole-lead, which rested on the
+**mis-specified condition (iii)** (it tested whether cell_break stays strictly
+INSIDE the foam band and counted a boundary rising ABOVE the band — i.e. MORE foams
+on the failing side — as a robustness FAILURE; that is backwards). NOT over-claimed:
+the failure is momentum-gated, finest foams at therapy energies remain averaged.
+
+**Explicitly:** (a) geometry results — Var(t_str) cell-independence, the N_eff
+dichotomy, the collapse, and the Geant4 boundary LOCATION — are UNAFFECTED by the
+direction correction (straight-chord facts). (b) **FDM-printability stays DROPPED**
+(Entry 1 §4 finding, genuinely threshold-fragile). The anti-fishing guard was NOT
+reopened: the foam-relevance is robust on corrected-direction physics grounds, not
+via a re-fished printability threshold. SC2 is intact and now positioned as the
+predictor for the failing regime.
+
+---
+
+## ENTRY 1 (S5-verify, 2026-06-21) — autonomous framing decision [SUPERSEDED by Entry 2 on direction]
 
 Transparent, auditable application of the Phase-4b ROBUST-CRITERION rule to the
 **Phase-1 Geant4-confirmed** data (not the transport map alone). The choice is
-autonomous; this log makes it fully reproducible.
+autonomous; this log makes it fully reproducible. *(Directional wording below is
+inverted — see Entry 2; preserved as history. The FDM-printability-fragile finding
+and the Geant4 boundary-location confirmation stand.)*
 
 ## Inputs (Geant4-confirmed, 100 MeV; data/analysis/confirm_100mev.json)
 

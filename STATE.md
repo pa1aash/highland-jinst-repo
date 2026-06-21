@@ -4,36 +4,38 @@ Live state across the 13-session build. `ROADMAP.md` holds the plan + checkboxes
 holds the session log, the numbers as they land, and the gate results. Update at the end of
 every session.
 
-**[DIRECTION UNDER AUDIT — see `data/analysis/DIRECTION_AUDIT.md`; the directional wording below
-(safe-averaging for cell ≥ cell_break; foams affected "below" momenta) is DISPUTED and was CONFIRMED
-inverted by the S5-audit data check (Δκ₄ grows with cell ⇒ homogeneous valid for FINE cells/cell ≤
-cell_break, fails for COARSE/foam cells; foams non-Gaussian ABOVE p\*(d)). Wording NOT yet rewritten,
-pending the corrected reframe. The boundary LOCATION, Geant4 confirmation, geometry/N_eff, and the
-FDM-printability-fragile finding are unaffected.]**
+**HEADLINE = HOMOGENEOUS-APPROXIMATION VALIDITY BOUNDARY (S5-reframe 2026-06-21; corrected
+direction per audit `DIRECTION_AUDIT.md` / commit 53b3106).** We establish and Geant4-confirm a
+validity boundary **cell_break(p) ≈ 5–7·y_rms(p) ∝ 1/(βcp)** for the homogeneous-density (Highland)
+approximation, set by the lateral-scattering scale. **Structures COARSER than cell_break fail**
+(the proton resolves individual chords; porosity imprints an N_eff-governed excess kurtosis the
+Gaussian/Highland model cannot reproduce); **structures FINER than cell_break recover the
+homogeneous limit** (MCS wandering averages the structure out). The geometry-induced Δκ₄ therefore
+GROWS with cell size (rect@100 MeV: 8.1e-9 @3 mm → 3.3e-9 @0.03 mm — the keystone trend confirming
+the direction). cell_break(p): rect 559/260/111/62 µm, gyroid 376/183/76/44 µm at 100/200/500/1000
+MeV. **Geant4-confirmed at 100 MeV**: break ratio Var(t_act)/Var(t_str) matches transport to ≤1.3%,
+onset at rect ≈559 / gyroid ≈376 µm, ⟨t_act⟩ wandering shift (−4/−11%) matched, step-regime stable.
 
-**HEADLINE = DESIGN-RULE (S5-verify 2026-06-21; autonomous rule + anti-fishing guard, logged in
-`DECISION_LOG.md`).** There is a **Geant4-CONFIRMED validity boundary cell_break(p)** for the
-homogeneous-density (Highland) approximation: below an internal cell set by the lateral-scattering
-scale, full Geant4 transport departs from the straight-chord line-integral prediction. **The break
-is REAL, not extrapolated** — Phase-1 Geant4 directly brackets it at 100 MeV (the decisive point):
-the break ratio Var(t_act)/Var(t_str) matches transport to ≤1.3% and the onset (ratio 0.90) lands
-at rect ≈559 µm / gyroid ≈376 µm as predicted; ⟨t_act⟩ also matches (wandering −4/−11%); step-
-regime stable (ΔVar=0.00% across the 0.02 mm floor). cell_break(p) ≈ 5–7·y_rms ∝ 1/(βcp): rect
-559/260/111/62 µm, gyroid 376/183/76/44 µm at 100/200/500/1000 MeV. **The boundary sits at the
-carbon-foam pore scale (~100–500 µm) and sweeps it across feasible momenta.**
+**Operational consequence (primary, MOMENTUM-GATED — not universal):** detector carbon foams and
+3D-printed cells (~100–500 µm) sit on the FAILING (coarse) side for p **above** p\*(d): coarse
+~500 µm pores fail from ~111 MeV, ~250 µm from ~209 MeV, fine ~100 µm from ~567 MeV (rect, 10%;
+gyroid ~1.5× finer). Robust to the departure-threshold choice (p\*(d) shifts across 5–20% but stays
+feasible) — NOT robust across all momenta: at therapy energies (~100–200 MeV) the finest foams
+remain safely averaged. The complementary safe-averaging design rule holds on the fine/low-momentum
+side. **SC2** is correctly positioned as the predictor FOR the failing regime: Δκ₄_G4 ≈ Δκ₄_LI to
+0.97–0.99 for cell > cell_break (the line-integral scale mixture reproduces the kurtosis exactly
+where the homogeneous model fails).
 
-**Why design-rule, not criterion:** the break's *printability classification* is THRESHOLD-FRAGILE.
-The FDM-0.5 overlap (rect@100 ≥0.5 mm) holds at 5/10% but FAILS at 20% (271 µm); the foam-band
-overlap is not robust across the full 5–20% for a directly-Geant4-confirmed point (gyroid exits the
-band on the printable side at 5%→630 µm; rect needs the 20% cut). The anti-fishing hard guard trips
-(overlap requires >10% for rect; the across-threshold-robust point rect@200=260 µm is not directly
-bracketed). So the robust LEAD is the safe-averaging bound, with cell_break(p) reported as the
-Geant4-confirmed graded boundary. **Secondary reading (§7): the criterion** — the boundary reaches
-carbon-foam pore scale at ≤~150 MeV, where foam-scale supports' geometry begins to matter.
+**FDM-printability stays DROPPED** as a load-bearing claim (separate, correct S5-verify finding —
+genuinely threshold-fragile: rect@100/FDM-0.5 holds at 5–10% but fails at 20%, one topology/one
+momentum; §7 caveated note only). The anti-fishing guard was NOT reopened; the foam-relevance is
+robust on corrected-direction physics grounds, not a re-fished threshold.
 
-*Supersedes the S5-rebuilt CRITERION headline (it rested on the rect@100/FDM/10% point, now shown
-threshold-fragile) and the earlier S5 provisional design-rule (naive cell≈y_rms≈40 µm). Both
-framings were pre-registered first (ROADMAP "HEADLINE BRANCH"); E0+verify selected design-rule.*
+*Supersedes the S5-verify DESIGN-RULE-as-sole-lead (it rested on the now-corrected mis-specified
+robustness condition iii — see DECISION_LOG) and the S5-rebuilt CRITERION (rect@100/FDM/10% point,
+threshold-fragile). Geometry (Var(t_str) cell-independence, N_eff dichotomy, collapse), the Geant4
+boundary LOCATION, and SC2 are unaffected by the direction correction. Both framings were
+pre-registered first (ROADMAP "HEADLINE BRANCH").*
 
 **S5.5 (2026-06-21): production detector integration DONE + 4 validations passed.** `mcs_sim`
 now macro-selects `slab`/`stl`/`voxel`/`reflective` (CADMesh + G4 voxel parameterisation). The

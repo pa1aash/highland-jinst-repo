@@ -40,11 +40,12 @@ Each is independently falsifiable; the paper survives the loss of any one (see
   (recovers (3+κ_M)/f − 3); predicts gyroid/TPMS suppression from its two-point function;
   reduces to the Markov benchmark for exponential chords. Theory predicts Δκ₄ ∝ N_eff^(−1).
   (Owner: S2 derivation, S4 geometry stats (E1), S6 collapse plot (E2).)
-- [x] **SC3 — The break.** *(S5-rebuilt E0.)* Located: full Geant4 obeys the line-integral
-  prediction at large printable cells (Δκ₄_G4≈Δκ₄_LI, ratio 0.97–0.99) and the transport-aware
-  map **departs below cell_break(p) ≈ 5–7·y_rms(p) ∝ 1/(βcp)** (rect 559/260/111/62 µm, gyroid
-  376/183/76/44 µm @100/200/500/1000 MeV; 10% threshold), Geant4-confirmed at 3 cells (Var(t_act)
-  ≤1.1%, Δκ₄_TA in CI). Validity criterion = usable formula. HEADLINE. (S6 extends coverage.)
+- [x] **SC3 — The break.** *(S5-rebuilt E0 + S5-verify/audit/reframe.)* Located + Geant4-confirmed:
+  cell_break(p) ≈ 5–7·y_rms(p) ∝ 1/(βcp) (rect 559/260/111/62 µm, gyroid 376/183/76/44 µm
+  @100/200/500/1000 MeV; 10%). **DIRECTION (corrected, audit 53b3106): homogeneous valid for cells
+  FINER than cell_break, FAILS for COARSER; Δκ₄ grows with cell.** Above the break Δκ₄_G4≈Δκ₄_LI
+  0.97–0.99 (line-integral = the failing-regime predictor, = SC2). Foam/print structure fails for
+  p > p\*(d) (momentum-gated). HEADLINE. (S6 extends coverage.)
 - [ ] **SC4 — Affordability (honest).** From the analytic mixture likelihood, the track
   count needed to *measure* the geometry-induced shape at fixed areal density, vs the
   ~10⁸-track width-imaging scale. Expected verdict: coarse-cell radiography plausible,
@@ -219,21 +220,24 @@ results.)
 > empirically locked.** The lateral-scattering break scale y_rms(p)=(L/√3)·θ₀(p) is
 > sub-printable at every momentum incl. 100 MeV (40 µm at 100 MeV = 0.08× the 0.5 mm FDM
 > limit; 4.8 µm at 1000 MeV), so the nearest possible break is ≥12× below the FDM print limit.
-> **DECISION LOCKED (S5-verify, 2026-06-21): FRAMING 2 — "the design rule"** (autonomous rule +
-> anti-fishing guard; full audit in `DECISION_LOG.md`). The validity boundary cell_break(p) is
-> **Geant4-CONFIRMED** — Phase-1 directly brackets the break at 100 MeV (break ratio matches
-> transport to ≤1.3%, onset at rect ≈559 / gyroid ≈376 µm as predicted, step-stable). cell_break(p):
-> **rect 559/260/111/62 µm, gyroid 376/183/76/44 µm at 100/200/500/1000 MeV**; ≈5–7·y_rms ∝ 1/(βcp);
-> sits in the carbon-foam pore band (~100–500 µm) across feasible momenta.
-> **BUT the printability classification is THRESHOLD-FRAGILE** (FDM-0.5 overlap fails at 20%; foam-
-> band overlap not robust across the full 5–20% for a directly-confirmed point — gyroid exits at 5%,
-> rect needs 20%; the across-threshold-robust rect@200=260 µm is not directly bracketed). The
-> anti-fishing hard guard trips ⇒ **ROBUST-CRITERION = FALSE ⇒ design-rule lead.** Report cell_break
-> as the Geant4-confirmed graded boundary (safe to average above it); the **criterion is the §7
-> secondary reading** (the boundary reaches carbon-foam pore scale at ≤~150 MeV). This *supersedes*
-> the S5-rebuilt criterion lock (which rested on the now-fragile rect@100/FDM/10% point); the break
-> itself is confirmed, only its lead framing is revised. (`DECISION_LOG.md`, `data/analysis/
-> {confirm_100mev.json,transport_vs_g4.md,break_sensitivity.md,foam_overlap.md}`, `figs/fig_break_boundary.pdf`.)
+> **DECISION LOCKED (S5-reframe, 2026-06-21): BOUNDARY-PRIMARY, FOAM-FAILURE ABOVE p\*(d),
+> MOMENTUM-GATED** (corrected direction per audit `DIRECTION_AUDIT.md` / commit 53b3106; full history
+> in `DECISION_LOG.md` Entry 2). The validity boundary cell_break(p) is **Geant4-CONFIRMED** (Phase-1
+> brackets it at 100 MeV: break ratio matches transport ≤1.3%, onset at rect ≈559 / gyroid ≈376 µm,
+> step-stable). cell_break(p): **rect 559/260/111/62 µm, gyroid 376/183/76/44 µm at 100/200/500/1000
+> MeV**; ≈5–7·y_rms ∝ 1/(βcp). **DIRECTION (corrected): homogeneous is valid for cells FINER than
+> cell_break (wandering averages the structure) and FAILS for cells COARSER (proton resolves chords →
+> N_eff kurtosis); Δκ₄ GROWS with cell.** Operational consequence (primary): foam/print-scale
+> structure (~100–500 µm) is on the FAILING side for p **above** p\*(d) — 500 µm from ~111 MeV, 250 µm
+> from ~209 MeV, 100 µm from ~567 MeV (rect, 10%). **Momentum-gated, not universal** (finest foams at
+> ~100–200 MeV stay averaged); robust to the 5–20% threshold (onset shifts, stays feasible). SC2 is
+> the predictor for the failing regime (Δκ₄_G4≈Δκ₄_LI 0.97–0.99 above the break). **FDM-printability
+> stays DROPPED** (threshold-fragile; §7 caveat only) — anti-fishing guard NOT reopened. This
+> *supersedes* the S5-verify design-rule-as-sole-lead (based on the now-corrected mis-specified
+> condition iii) and the S5-rebuilt criterion lock; the break LOCATION + geometry/N_eff/SC2 are
+> unchanged, only the directional interpretation is corrected. (`DECISION_LOG.md`,
+> `data/analysis/{DIRECTION_AUDIT.md,confirm_100mev.json,transport_vs_g4.md,break_sensitivity.md,foam_overlap.md}`,
+> `figs/fig_break_boundary.pdf`.)
 
 ---
 
@@ -247,7 +251,7 @@ results.)
 | S3 | Geant4 core (the app) | `sim/` builds + runs; **GATE 3 PASS** — Highland width −3.1/−3.7% (16 mm), κ₄ floor linear (R²≈0.99, ~−18% D4 carry); `VALIDATION.md`, `METHODS_NOTES.md` *(done)* |
 | S4 | Geometry generators (5 topologies, **ASCII STL**) + ray-tracer → **E1** | *(done; GATE 4 PASS)* `geom/{topologies,generate,raytrace,e1,e0_pair}.py`, `data/geom_stats/{summary,e0_pair}.csv`, `fig_neff_collapse.pdf`. (a) E0 pair: f+cell matched, **ℓ_int NOT matchable (rect↔gyroid periodic+disjoint) → GUARD4 FLAG**, matched-(f,cell) pair shipped; (b) matched-f across topologies <0.15% (clean D3 test). **Finding: periodic N_eff cell-independent; voronoi (stochastic) ∝1/cell.** |
 | S5 | **E0** find the break (matched-pair sweep) + **set HEADLINE BRANCH** | break location/bound; spine decided; headline locked |
-| S6 | Full campaign 5×4×3 + baselines + **E2** re-analysis (reads S5 headline) | `data/runs/` populated; Δκ₄ + CIs; collapse |
+| S6 | Full campaign 5×4×3 + baselines + **E2** re-analysis (reads S5 headline) | `data/runs/` populated; Δκ₄ + CIs; collapse. **Emphasis (corrected spine): Voronoi-foam is the headline-relevant geometry** (carbon-foam analog = the coarse, failing-regime structure spanning N_eff continuously); weight the foam-overlap / N_eff-collapse sampling toward it; periodic lattices anchor the cell-independence contrast. Build lattices as VOXELS (S5.5). |
 | S7 | **E3** affordability | track-count result |
 | S8 | **E4** print-realism | Δκ₄ shift figure data |
 | S9 | **E5** MSC systematic (1 point + scans) | physics-list spread |

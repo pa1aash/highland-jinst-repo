@@ -39,3 +39,13 @@ Entry = ✓ if cell_break ≥ nozzle (the break sits at/above a printable featur
 
 - rectilinear @100 MeV: c_break = 1174 / 559 / 271 µm (5/10/20%). FDM-0.5 overlap (c_break ≥ 0.5 mm): Y/Y/N.
 - gyroid @100 MeV: c_break = 630 / 376 / 187 µm (5/10/20%). FDM-0.5 overlap (c_break ≥ 0.5 mm): Y/N/N.
+
+## [S5-AUDIT/REFRAME NOTE — see DIRECTION_AUDIT.md]
+
+The "criterion bites if cell_break ≥ nozzle" row above frames printability as the
+relevance test. Printability stays **dropped** as a load-bearing claim (genuinely
+threshold-fragile: rect@100/FDM-0.5 holds at 5–10% but fails at 20%, one topology
+at one momentum). The physics result is the momentum-gated **foam-scale** failure
+boundary (homogeneous fails for pore d above p\*(d); see `foam_overlap.md` and
+`DIRECTION_AUDIT.md`), which is independent of any printer. Direction note: the
+homogeneous approximation fails for cells COARSER than cell_break, not finer.

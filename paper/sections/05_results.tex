@@ -7,18 +7,22 @@
 % criterion (SC3); print-realism degradation. (ROADMAP_SOURCE S5.)
 % --- S5-verify draft: design-rule lead + SC2 durable result ---
 
-\subsection{The safe-averaging boundary (design rule)}
+\subsection{The homogeneous-approximation validity boundary}
 \label{sec:break}
 The homogeneous (Highland) approximation treats a porous component as a uniform
-slab of its mean areal density. It is accurate while the proton samples the same
-transverse column it entered; it degrades once lateral scattering carries the
-proton across many internal cells, averaging out the line-integral fluctuations
-that drive the geometry-induced excess kurtosis. We locate this boundary with a
-transport-aware ray-tracer on the analytic geometry --- a small-angle
-multiple-scattering trajectory integrated through the material field --- and
-define the break as the cell size where the wandering chord variance
-$\mathrm{Var}(t_\mathrm{act})$ departs by $>\!10\%$ from the straight-chord
-$\mathrm{Var}(t_\mathrm{str})$. The resulting validity boundary is
+slab of its mean areal density, predicting a purely Gaussian kink-angle core
+($\Delta\kappa_4 = 0$). It is accurate only while multiple-Coulomb wandering
+carries the proton across \emph{many} internal cells over the target depth, so
+that every trajectory accumulates the same mean material and the line-integral
+fluctuations average out. It fails once the cell is coarse enough that the proton
+resolves individual chords: the spread in traversed mass then survives and imprints
+the geometry-induced excess kurtosis $\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$. We
+locate the crossover with a transport-aware ray-tracer on the analytic geometry ---
+a small-angle multiple-scattering trajectory integrated through the material field
+--- and define the break as the cell size where the wandering chord variance
+$\mathrm{Var}(t_\mathrm{act})$ has fallen $10\%$ below the straight-chord
+$\mathrm{Var}(t_\mathrm{str})$ (i.e.\ where wandering has begun to wash the
+structure out). The resulting validity boundary is
 \begin{equation}
   c_\mathrm{break}(p)\;\approx\;5\!-\!7\;y_\mathrm{rms}(p),\qquad
   y_\mathrm{rms}(p)=\tfrac{L}{\sqrt{3}}\,\theta_0(p)\;\propto\;\frac{1}{\beta c p},
@@ -26,9 +30,29 @@ $\mathrm{Var}(t_\mathrm{str})$. The resulting validity boundary is
 \end{equation}
 giving $c_\mathrm{break}=559/260/111/\SI{62}{\micro\metre}$ (rectilinear) and
 $376/183/76/\SI{44}{\micro\metre}$ (gyroid) at $p=100/200/500/\SI{1000}{MeV}$
-(Fig.~\ref{fig:boundary}). \emph{For any cell size safely above
-$c_\mathrm{break}(p)$ the homogeneous approximation is valid}, which is the
-operational design rule.
+(Fig.~\ref{fig:boundary}). \emph{For cells finer than $c_\mathrm{break}(p)$ the
+homogeneous approximation is recovered} (wandering averages the structure);
+\emph{for cells coarser than $c_\mathrm{break}(p)$ it fails} and the porosity
+imprints an $N_\mathrm{eff}$-governed kurtosis. The geometry-induced excess
+$\Delta\kappa_4$ accordingly \emph{grows} with cell size, saturating at the
+straight-chord value for coarse cells and vanishing as cells shrink below the
+wandering scale (rectilinear at \SI{100}{MeV}: $\Delta\kappa_4 =
+8.1\times10^{-9}$ at a \SI{3}{mm} cell, falling to $3.3\times10^{-9}$ at
+\SI{0.03}{mm}).
+
+\paragraph{Foam- and print-scale relevance (momentum-gated).}
+Because $c_\mathrm{break}$ decreases with momentum, a porous structure of feature
+size $d$ sits on the failing (coarse) side for proton momenta \emph{above}
+$p^\ast(d)$, where $c_\mathrm{break}(p^\ast)=d$. For detector carbon-foam pores
+and printed cells (Fig.~\ref{fig:boundary}, $10\%$ threshold, rectilinear):
+$d=\SI{500}{\micro\metre}$ fails above $\sim\!\SI{111}{MeV}$,
+$\SI{250}{\micro\metre}$ above $\sim\!\SI{209}{MeV}$, and
+$\SI{100}{\micro\metre}$ above $\sim\!\SI{567}{MeV}$ (gyroid: lower, the TPMS
+breaks at $\sim\!1.5\times$ finer cells). The onset $p^\ast(d)$ shifts with the
+chosen departure threshold but stays within the feasible momentum range across
+$5\!-\!20\%$, so the \emph{existence} of a foam-scale failure regime is robust;
+at therapy energies ($\sim\!100\!-\!\SI{200}{MeV}$) the \emph{finest} foams remain
+safely averaged.
 
 \paragraph{Geant4 confirmation of the boundary.}
 The boundary is not extrapolated: full Geant4 transport (voxelised geometry,
@@ -44,11 +68,13 @@ $28$ and \SI{10}{\micro\metre} steps). The absolute boundary is threshold- and
 nozzle-dependent (Sec.~\ref{sec:discussion}); the \emph{existence and location} of
 the boundary are robust and Geant4-confirmed.
 
-\subsection{Scale-mixture shape law confirmed above the break (SC2)}
-Independently of where the boundary lies, the geometry-induced excess fourth
-cumulant follows the predicted scale-mixture form wherever the straight-chord
-picture holds. For cells well above $c_\mathrm{break}$, full Geant4
+\subsection{The scale-mixture model predicts the failing regime (SC2)}
+On the failing (coarse) side of the boundary the homogeneous model is wrong, but
+the geometry-induced kurtosis is not unpredictable: it follows the line-integral
+scale mixture exactly. For cells above $c_\mathrm{break}$, full Geant4
 $\Delta\kappa_4$ agrees with the line-integral prediction to within
 $0.97\!-\!0.99$ at the fixed, cell-independent $N_\mathrm{eff}$ --- a
-threshold-independent, empirical confirmation of the shape law (Result~2). This
-validates SC2 directly, independently of the collapse plot.
+threshold-independent, empirical confirmation of the shape law (Result~2). The
+scale-mixture model is thus the quantitative tool for precisely the regime where
+the homogeneous approximation breaks down, and this validates SC2 directly,
+independently of the collapse plot.
