@@ -58,14 +58,19 @@ def neff_asbuilt(topo_name, infill):
     return s.f, s.var_t, s.N_eff_exact
 
 
+def k4_solid_matched(E, infill):
+    """kappa4 of the AREAL-DENSITY-MATCHED solid control: t = f*L mm (the lattice's
+    mean traversed material). A single t=4mm baseline gives the wrong (even
+    negative) Delta_kappa4 for f != 0.40 -- caught in Phase-0c."""
+    t = round(infill * L)
+    p = os.path.join(RUNS, f"solid_E{E}_t{t}.root")
+    if not os.path.exists(p):
+        return None
+    _, k4 = ks.cumulants_in_window(ks.load_run(p).angles, W[E])
+    return k4
+
+
 def analyze(nevt_min):
-    # baselines
-    solid = {E: ks.load_run(os.path.join(RUNS, f"solid_E{E}_t4.root"))
-             for E in W if os.path.exists(os.path.join(RUNS, f"solid_E{E}_t4.root"))}
-    k4_solid = {}
-    for E, rd in solid.items():
-        _, k4 = ks.cumulants_in_window(rd.angles, W[E])
-        k4_solid[E] = k4
 
     rows, qc = [], []
     for topo_name in TOPOS:
@@ -86,9 +91,12 @@ def analyze(nevt_min):
                 k4m, lo, hi = ks.bootstrap_kappa4(rd.angles, W[E])
                 ci_w = (hi - lo)
                 g2 = k4 / k2 ** 2 if k2 > 0 else float("nan")
-                dk4 = k4m - k4_solid.get(E, 0.0)
+                # AREAL-DENSITY-MATCHED solid baseline (t = f*L), not a single t=4mm.
+                k4sol = k4_solid_matched(E, infill)
+                k4sol = k4sol if k4sol is not None else 0.0
+                dk4 = k4m - k4sol
                 # CI of dk4 ~ bootstrap CI of struct (solid is high-stats anchor)
-                dk4_lo, dk4_hi = lo - k4_solid.get(E, 0.0), hi - k4_solid.get(E, 0.0)
+                dk4_lo, dk4_hi = lo - k4sol, hi - k4sol
                 fb, var_t, neff = neff_asbuilt(topo_name, infill)
                 ndiv = meta.get("n_events", 0)
                 # stability = the DECONVOLVED Delta_kappa4 (the trend quantity) is
@@ -106,7 +114,7 @@ def analyze(nevt_min):
                                  k4_stable=bool(k4_stable), thin=bool(thin)))
                 qc.append((tag, n, ks.core_sigma(rd.angles)*1e3, g2, ci_w,
                            stuck, thin))
-    return rows, qc, k4_solid
+    return rows, qc
 
 
 def fit_exponent(rows):
@@ -131,13 +139,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--nevt-min", type=int, default=500000)
     args = ap.parse_args()
-    rows, qc, k4_solid = analyze(args.nevt_min)
+    rows, qc = analyze(args.nevt_min)
     if not rows:
         print("no campaign runs found"); return 1
     fit = fit_exponent(rows)
 
     out = dict(window_mrad={str(k): v*1e3 for k, v in W.items()},
-               D4=D4, k4_solid={str(k): v for k, v in k4_solid.items()},
+               D4=D4,
                n_configs=len(rows), exponent_fit=fit, rows=rows,
                headline_frame="homogeneous fails for coarse structure; "
                "line-integral scale mixture predicts the kurtosis (SC2)")

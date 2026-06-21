@@ -31,7 +31,13 @@ INFILLS = (0.20, 0.30, 0.40, 0.50)
 ENERGIES = (200, 500, 1000)
 CELL, DEPTH = 2.5, 10.0
 MAXSTEP, CUT = 0.1, 0.05
-SOLID_T = {"control": 4, "areal": 4}   # 40%x10mm = 4 mm equal-areal-density slab
+# Areal-density-matched solid controls: a lattice at infill f has mean traversed
+# material f*L, so its matched homogeneous baseline is a t = f*L solid slab. The
+# kappa4 deconvolution Delta_kappa4 = kappa4(struct) - kappa4(solid@f*L) requires
+# the f-MATCHED thickness (a single t=4mm baseline gives the wrong, even negative,
+# Delta_kappa4 for f != 0.40 -- caught in Phase-0c calibration). One control per
+# infill: f={0.2,0.3,0.4,0.5} -> t={2,3,4,5} mm.
+SOLID_THICKS = sorted({round(f * DEPTH) for f in INFILLS})   # {2,3,4,5} mm
 
 
 def tag_lattice(topo, infill, E):
@@ -109,7 +115,8 @@ def jobs(args):
     if not args.lattice_only:
         for E in args.energies:
             out.append(("empty", None, None, E))
-            out.append(("solid", None, SOLID_T["control"], E))
+            for t in SOLID_THICKS:                 # areal-matched controls {2,3,4,5} mm
+                out.append(("solid", None, t, E))
     return out
 
 
