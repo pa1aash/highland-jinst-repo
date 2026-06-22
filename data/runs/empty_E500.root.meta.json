@@ -6,5 +6,12 @@
   "t_over_X0": 2.53793e-27,
   "maxStep_mm": 0.1,
   "cut_mm": 0.05,
-  "n_events": 200000
+  "geom": "slab",
+  "topology": "",
+  "infill": 0,
+  "cell_mm": 2.5,
+  "depth_mm": 16,
+  "ntile": 3,
+  "reflective": 0,
+  "n_events": 10000000
 }
