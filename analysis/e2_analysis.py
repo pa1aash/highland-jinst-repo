@@ -348,19 +348,24 @@ def write_md(out, rows, fit, energies):
           "## Collapse fit  (C = Delta_kappa4 / [3 a_eff^2 f(1-f) L^2]  vs  N_eff; "
           "theory C = N_eff^-1, slope -1, intercept 0)\n"]
     if fit:
-        L_ += [f"- **Fitted slope = {fit['slope']:.3f}  (95% CI "
-               f"[{fit['slope_lo']:.3f}, {fit['slope_hi']:.3f}], Birge-inflated "
-               f"x{fit['birge']:.1f}); OLS cross-check {fit['slope_ols']:.3f}**  "
-               f"vs theory **-1**.",
-               f"- Brackets -1: **{fit['brackets_minus1']}**; excludes -1/2: "
-               f"{fit['excludes_half']}; excludes -2: {fit['excludes_two']}.",
-               f"- **Prefactor k = exp(intercept) = {fit['prefactor_k']:.3f}** (theory 1) "
-               "-- the scale mixture holds in ABSOLUTE normalisation, not just exponent.",
-               f"- R^2 = {fit['r2']:.3f}; n_pts = {fit['n_pts']} (non-diamond, resolved).",
+        L_ += ["**Two DISTINCT evidences, not equal weight:**\n",
+               f"1. **Exponent (parameter-free).** Fitted slope = {fit['slope']:.3f} "
+               f"(95% CI [{fit['slope_lo']:.3f}, {fit['slope_hi']:.3f}], Birge-inflated "
+               f"x{fit['birge']:.1f}; OLS cross-check {fit['slope_ols']:.3f}) vs theory -1. "
+               f"Brackets -1: **{fit['brackets_minus1']}**; excludes -1/2: "
+               f"{fit['excludes_half']}; excludes -2: {fit['excludes_two']}. n_pts = "
+               f"{fit['n_pts']}, R^2 = {fit['r2']:.3f}. This is the load-bearing result.",
+               f"2. **Prefactor k = exp(intercept) = {fit['prefactor_k']:.3f}** (theory 1). "
+               "This is NOT an independent zero-parameter confirmation of equal strength: it "
+               "uses a_eff CALIBRATED from the solid controls (a fixed transfer constant, "
+               "a_eff/a=0.84), so k~=1 is a **transferability check** -- the solid-calibrated "
+               "scattering power carries over to the structured targets' kurtosis -- not a "
+               "free-standing absolute prediction. Report it as corroboration, weaker than (1).\n",
                f"- chi2/dof: free fit = {fit['chi2_dof_free']:.2f}; parameter-free theory "
                f"line (slope -1, int 0) = {fit['chi2_dof_theory']:.2f}. The >1 chi2 is real "
-               "config-to-config scatter (mainly the stochastic-voronoi N_eff), folded into "
-               "the slope CI via the Birge ratio.\n"]
+               "config-to-config scatter, **concentrated in the stochastic-voronoi family** "
+               "(the periodic points lie within errors); it is folded into the slope CI via "
+               "the Birge ratio.\n"]
     else:
         L_ += ["- **Fit not defined** (<4 resolved non-diamond configs). Escalate stats.\n"]
     # scale-mixture closure per topology
@@ -369,10 +374,14 @@ def write_md(out, rows, fit, energies):
            "| topology | k_eff |", "|--|--:|"]
     for t, (m, s) in ktop.items():
         L_.append(f"| {t} | {m:.3f} +/- {s:.3f} |")
-    L_ += ["\nAll four lattice families (periodic AND stochastic voronoi) give k_eff ~= 1 "
-           "with the MEASURED path variance Var(tpla) -- the line-integral scale mixture "
-           "Delta_kappa4 = 3 a^2 Var(t) is confirmed UNIVERSALLY, including the stochastic "
-           "foam.\n",
+    L_ += ["\n**Honest restatement (not 'all four collapse identically'):** the periodic "
+           "topologies (rect, schwarzp, gyroid) collapse onto the C = 1/N_eff line WITHIN "
+           "errors; the stochastic **voronoi is consistent with the same law but noisier** "
+           "(larger deconvolution CI and the dominant contribution to the chi^2 scatter). "
+           "With the all-order floor subtraction and the MEASURED path variance Var(tpla), "
+           "k_eff ~= 1 for all four families -- the line-integral scale mixture "
+           "Delta_kappa4 = 3 a^2 Var(t) holds across periodic and stochastic geometry, with "
+           "the stochastic case carrying the larger uncertainty.\n",
            "## Per-config (sorted by N_eff)\n",
            "| topology | f | N_eff | Delta_kappa4 [rad^4] | CI frac | k_eff | gamma2 | "
            "width ratio | resolved |",

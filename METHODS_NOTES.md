@@ -154,6 +154,71 @@ campaign cell 2.5 mm.
   (sub-printable)**; lower momentum pushes it to larger cells; no break at
   printable scale (>~0.3 mm) even at 100 MeV ⇒ the design-rule result.
 
+---
+
+# S6 — Δκ₄ deconvolution: the all-order floor subtraction (provenance)
+
+## The estimand and why a low-order floor expansion is biased (a priori)
+
+The geometry-induced signal is Δκ₄ = κ₄(struct) − ⟨κ_M⟩, where, by the law of total
+cumulants for the projected-angle scale mixture (THEORY_CHECK B3),
+
+  κ₄(struct) = ⟨κ_M(t)⟩ + 3a²Var(t),   ⟨·⟩ = average over the per-proton path length t.
+
+The intrinsic floor κ_M(t) (the solid-slab κ₄ at traversed material t) is **nonlinear**
+in t — it is linear to leading order but carries a measured ≈ −18% second-order
+curvature (κ_M″ < 0; VALIDATION.md §2, the "D4" term) plus higher-order terms. The
+correct floor to subtract is therefore the **average of κ_M over the actual path-length
+distribution**, ⟨κ_M(t)⟩, not the floor at the mean thickness κ_M(⟨t⟩).
+
+Expanding ⟨κ_M(t)⟩ about ⟨t⟩ = f·L:
+
+  ⟨κ_M(t)⟩ = κ_M(f L) + ½κ_M″·Var(t) + ⅙κ_M‴·μ₃(t) + …
+
+The **2nd-order (solid@f·L + D4)** subtraction keeps only the first two terms — it
+matches the solid control at the *nominal* mean thickness and applies the Var(t)-
+proportional D4 amplitude factor. It drops μ₃(t) = skew·Var(t)^{3/2} and higher. This
+is exact only for a **symmetric, narrow** path-length distribution.
+
+That is an a-priori problem for any **small signal on a large, curved floor with a
+skewed path length**: the dropped term enters the *deconvolved* signal as
+
+  bias(k_eff) ∝ κ_M‴·μ₃(t) / (3a²Var(t)) ∝ κ_M‴ · skew(t) / Var(t)^{1/2} … / signal,
+
+so the **fractional** bias scales with the path skewness and **inversely with the
+signal size** (the signal ∝ Var(t)). Configurations that are simultaneously small-
+signal (high N_eff) and skewed are biased **high** by the truncation. This is a
+statement about estimator construction, independent of which geometry happens to be
+small-signal-and-skewed.
+
+## The locked deconvolution (all-order)
+
+Subtract the floor averaged over the **measured** per-primary path length t_pla (the
+`tpla` ntuple column, scored per proton): Δκ₄ = κ₄(struct, W) − ⟨κ_M(t_pla)⟩, with
+κ_M(t) interpolated from the matched solid controls at t = {2,3,4,5,8,16} mm and
+κ_M(0)=0 (empty frame). This is exact in the path-length distribution to all orders
+(within the floor interpolation) and carries **no free parameter**: the floor is the
+measured solid κ₄, the average is over the measured t_pla. It supersedes the 2nd-order
+(solid@f·L + D4) expansion uniformly at every energy.
+
+## Audit that licenses it (S6 Stage-2A; `analysis/e2_methods_lock.py`)
+
+The fix was validated to be **physically keyed, not tuned**, on the existing 500 MeV
+data (no new sims): recomputing the scale-mixture closure k_eff = Δκ₄/(3a_eff²Var(t_pla))
+under BOTH subtractions, the all-order subtraction (i) moves **every** materially-biased
+config **toward** the theory value k_eff = 1 (all four rectilinear infills and the
+high-N_eff voronoi included), (ii) **does not over-subtract** (no config's all-order
+k_eff exceeds 1 beyond 2σ), and (iii) the correction Δ = k_eff(2nd) − k_eff(all-order)
+correlates with the predicted key variable **skew(t_pla)/Var(t_pla)** at ρ = 0.78, vs
+ρ = 0.17 for skewness alone (`figs/fig_floor_correction.pdf`). The rectilinear strut
+lattice receives the largest *periodic* correction because it has the broadest, most-
+skewed t_pla (bimodal hit/miss chords, skew ≈ 1.95) — exactly as the bias formula
+predicts; the smooth TPMS receive near-zero correction. The before/after both-
+subtractions table (k_eff: voronoi 2.05 → 1.08; rect 0.89 → 0.96; schwarzp 0.98 → 1.01;
+gyroid 0.96 → 0.98) is the citable methods result: **extracting a small excess kurtosis
+from a dominant Gaussian floor with a skewed path-length distribution requires all-order
+floor subtraction; a low-order expansion biases low-signal stochastic geometries high.**
+
 ## Reproduce (S4)
 ```sh
 conda activate g4highland

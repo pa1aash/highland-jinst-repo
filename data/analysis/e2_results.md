@@ -10,11 +10,12 @@
 
 ## Collapse fit  (C = Delta_kappa4 / [3 a_eff^2 f(1-f) L^2]  vs  N_eff; theory C = N_eff^-1, slope -1, intercept 0)
 
-- **Fitted slope = -0.947  (95% CI [-1.024, -0.873], Birge-inflated x2.7); OLS cross-check -1.001**  vs theory **-1**.
-- Brackets -1: **True**; excludes -1/2: True; excludes -2: True.
-- **Prefactor k = exp(intercept) = 0.931** (theory 1) -- the scale mixture holds in ABSOLUTE normalisation, not just exponent.
-- R^2 = 0.975; n_pts = 16 (non-diamond, resolved).
-- chi2/dof: free fit = 7.05; parameter-free theory line (slope -1, int 0) = 7.23. The >1 chi2 is real config-to-config scatter (mainly the stochastic-voronoi N_eff), folded into the slope CI via the Birge ratio.
+**Two DISTINCT evidences, not equal weight:**
+
+1. **Exponent (parameter-free).** Fitted slope = -0.947 (95% CI [-1.024, -0.873], Birge-inflated x2.7; OLS cross-check -1.001) vs theory -1. Brackets -1: **True**; excludes -1/2: True; excludes -2: True. n_pts = 16, R^2 = 0.975. This is the load-bearing result.
+2. **Prefactor k = exp(intercept) = 0.931** (theory 1). This is NOT an independent zero-parameter confirmation of equal strength: it uses a_eff CALIBRATED from the solid controls (a fixed transfer constant, a_eff/a=0.84), so k~=1 is a **transferability check** -- the solid-calibrated scattering power carries over to the structured targets' kurtosis -- not a free-standing absolute prediction. Report it as corroboration, weaker than (1).
+
+- chi2/dof: free fit = 7.05; parameter-free theory line (slope -1, int 0) = 7.23. The >1 chi2 is real config-to-config scatter, **concentrated in the stochastic-voronoi family** (the periodic points lie within errors); it is folded into the slope CI via the Birge ratio.
 
 ## Scale-mixture closure  k_eff = Delta_kappa4 / (3 a_eff^2 Var(tpla))  (theory 1)
 
@@ -25,7 +26,7 @@
 | gyroid | 0.982 +/- 0.029 |
 | voronoi | 1.084 +/- 0.062 |
 
-All four lattice families (periodic AND stochastic voronoi) give k_eff ~= 1 with the MEASURED path variance Var(tpla) -- the line-integral scale mixture Delta_kappa4 = 3 a^2 Var(t) is confirmed UNIVERSALLY, including the stochastic foam.
+**Honest restatement (not 'all four collapse identically'):** the periodic topologies (rect, schwarzp, gyroid) collapse onto the C = 1/N_eff line WITHIN errors; the stochastic **voronoi is consistent with the same law but noisier** (larger deconvolution CI and the dominant contribution to the chi^2 scatter). With the all-order floor subtraction and the MEASURED path variance Var(tpla), k_eff ~= 1 for all four families -- the line-integral scale mixture Delta_kappa4 = 3 a^2 Var(t) holds across periodic and stochastic geometry, with the stochastic case carrying the larger uncertainty.
 
 ## Per-config (sorted by N_eff)
 

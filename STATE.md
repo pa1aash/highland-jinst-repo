@@ -72,8 +72,8 @@ sweep is now runnable, pending only cluster compute.
 | Geometry N_eff_exact range | N_eff = f(1−f)L²/Var(t) | **2.08 (rect) … ~10⁴ (diamond; →∞ at f0.5)**; gyroid 3.86, schwarzp 2.18, voronoi 7.5–27 | periodic=cell-indep, stochastic ∝1/cell | E1 / S4 |
 | Ray-tracer estimator validation | telegraph Var(t)/l_int residual | **worst 1.70%** | tol 5% (GATE 4 STOP cleared) | S4 |
 | Width invariance (Result 1) | κ₂_struct/κ₂_solid@f·L | **1.000** (range 0.96–1.08) | max\|dev\| **7.9%** | E2 / S6-Stage1 (500 MeV) |
-| Δκ₄ vs N_eff fitted exponent | (theory = −1) | **−0.947** (OLS −1.00) | **95% CI [−1.024, −0.873]**; brackets −1, excludes −½ & −2; k=0.93; R²=0.975; 16 cfgs N_eff 2.1–16.5 | E2 / S6-Stage1 (500 MeV) |
-| Scale-mixture closure (SC2) | k_eff = Δκ₄/(3a_eff²Var(tpla)) | **≈1 all topologies** (rect 0.96, schwarzp 1.01, gyroid 0.98, voronoi 1.08) | universal incl. stochastic foam; a_eff/a_H=0.843 | E2 / S6-Stage1 |
+| Δκ₄ vs N_eff fitted exponent (LOAD-BEARING, parameter-free) | (theory = −1) | **−0.947** (OLS −1.00) | **95% CI [−1.024, −0.873]**; brackets −1, excludes −½ & −2; R²=0.975; 16 cfgs N_eff 2.1–16.5. Periodic within errors; voronoi consistent but noisier (dominates χ²≈7) | E2 / S6-Stage1 (500 MeV) |
+| Scale-mixture prefactor (TRANSFERABILITY check, weaker) | k = exp(intercept), theory 1 | **k≈0.93–1.0** (k_eff: rect 0.96, schwarzp 1.01, gyroid 0.98, voronoi 1.08) | uses a_eff CALIBRATED from solids (a_eff/a_H=0.843) → not an independent zero-param confirmation | E2 / S6-Stage1 |
 | Mixture-MLE f vs mass f (closure) | f_MLE/f_designed | **0.74** (voronoi ~1.0; periodic 0.6–0.76) | residual = straight-chord omits wandering; f_width recovers f exactly | E2 / S6-Stage1 |
 | Break location (transport-aware, Geant4-confirmed) | cell_break(p), rect | **559 / 260 / 111 / 62 µm** (100/200/500/1000 MeV) | rect 100 MeV = 1.12× FDM; SLA-reachable all p | E0 / S5-rebuilt |
 | Break location, gyroid | cell_break(p), gyroid | **376 / 183 / 76 / 44 µm** (100/200/500/1000 MeV) | 10% threshold; ≈5–7·y_rms(p) | E0 / S5-rebuilt |
