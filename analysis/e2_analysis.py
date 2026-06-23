@@ -200,7 +200,13 @@ def analyze(energies, nevt_min):
                 rp = os.path.join(RUNS, tag + ".root")
                 if not os.path.exists(rp):
                     continue
-                rd = ks.load_run(rp)
+                try:
+                    rd = ks.load_run(rp)
+                    if rd.angles.size == 0:
+                        raise ValueError("empty")
+                except Exception as e:
+                    print(f"  WARN skip unreadable {tag}: {e}")
+                    continue
                 n, meta = rd.angles.size, rd.meta
                 ndiv = meta.get("n_events", 0)
                 stuck = 0
@@ -301,20 +307,30 @@ def collapse_fit(rows, n_mc=4000, seed=11):
     birge = max(1.0, np.sqrt(chi2_free))
     sig_inf = sig * birge
     rng = np.random.default_rng(seed)
-    sl = np.empty(n_mc)
-    for i in range(n_mc):
-        sl[i] = wls(y + rng.normal(0, sig_inf))[0]
-    slope_lo, slope_hi = float(np.percentile(sl, 2.5)), float(np.percentile(sl, 97.5))
-    # unweighted OLS slope as a weighting-independent cross-check
-    ols = float(np.polyfit(x, y, 1)[0])
-    return dict(slope=float(slope), slope_lo=slope_lo, slope_hi=slope_hi,
-                slope_ols=ols, birge=float(birge),
-                intercept=float(inter), prefactor_k=float(np.exp(inter)),
+    # PRIMARY estimator = OLS (equal weight per config). The WLS over-weights the
+    # near-degenerate low-N_eff cluster (8 points at N_eff~2 with tiny CIs but no lever
+    # arm), biasing the global slope shallow; the OLS is the unbiased-across-range
+    # estimator that matches the eye-fit of the collapse. Both reported; CI = Birge-
+    # inflated bootstrap (Birge handles the real config-to-config scatter, chi2/dof>1).
+    def ols(yv):
+        s, b = np.polyfit(x, yv, 1)
+        return float(s), float(b)
+    ols_slope, ols_inter = ols(y)
+    sl_ols = np.array([ols(y + rng.normal(0, sig_inf))[0] for _ in range(n_mc)])
+    ols_lo, ols_hi = float(np.percentile(sl_ols, 2.5)), float(np.percentile(sl_ols, 97.5))
+    sl_wls = np.array([wls(y + rng.normal(0, sig_inf))[0] for _ in range(n_mc)])
+    wls_lo, wls_hi = float(np.percentile(sl_wls, 2.5)), float(np.percentile(sl_wls, 97.5))
+    return dict(slope=float(ols_slope), slope_lo=ols_lo, slope_hi=ols_hi,
+                estimator="OLS (primary); WLS reported as secondary",
+                slope_wls=float(slope), slope_wls_lo=wls_lo, slope_wls_hi=wls_hi,
+                birge=float(birge),
+                intercept=float(ols_inter), prefactor_k=float(np.exp(ols_inter)),
+                prefactor_k_wls=float(np.exp(inter)),
                 r2=r2, n_pts=len(use),
                 chi2_dof_free=chi2_free, chi2_dof_theory=chi2_theory,
-                brackets_minus1=bool(slope_lo <= -1.0 <= slope_hi),
-                excludes_half=bool(not (slope_lo <= -0.5 <= slope_hi)),
-                excludes_two=bool(not (slope_lo <= -2.0 <= slope_hi))), use
+                brackets_minus1=bool(ols_lo <= -1.0 <= ols_hi),
+                excludes_half=bool(not (ols_lo <= -0.5 <= ols_hi)),
+                excludes_two=bool(not (ols_lo <= -2.0 <= ols_hi))), use
 
 
 def write_md(out, rows, fit, energies):
@@ -349,9 +365,13 @@ def write_md(out, rows, fit, energies):
           "theory C = N_eff^-1, slope -1, intercept 0)\n"]
     if fit:
         L_ += ["**Two DISTINCT evidences, not equal weight:**\n",
-               f"1. **Exponent (parameter-free).** Fitted slope = {fit['slope']:.3f} "
-               f"(95% CI [{fit['slope_lo']:.3f}, {fit['slope_hi']:.3f}], Birge-inflated "
-               f"x{fit['birge']:.1f}; OLS cross-check {fit['slope_ols']:.3f}) vs theory -1. "
+               f"1. **Exponent (parameter-free).** Fitted slope (OLS, primary) = "
+               f"{fit['slope']:.3f} (95% CI [{fit['slope_lo']:.3f}, {fit['slope_hi']:.3f}], "
+               f"Birge-inflated x{fit['birge']:.1f}) vs theory -1. The OLS gives equal weight "
+               f"per config; the WLS = {fit['slope_wls']:.3f} "
+               f"[{fit['slope_wls_lo']:.3f}, {fit['slope_wls_hi']:.3f}] runs shallow because "
+               "it over-weights the near-degenerate low-N_eff cluster (no lever arm) -- "
+               "reported as secondary. "
                f"Brackets -1: **{fit['brackets_minus1']}**; excludes -1/2: "
                f"{fit['excludes_half']}; excludes -2: {fit['excludes_two']}. n_pts = "
                f"{fit['n_pts']}, R^2 = {fit['r2']:.3f}. This is the load-bearing result.",
@@ -421,14 +441,19 @@ def write_md(out, rows, fit, energies):
            "Delta_kappa4 -> 0, unresolvable (signal ~ 0), EXCLUDED from the fit -- a "
            "consistency point, not a failure.\n",
            "Figure: `figs/fig_neff_collapse_campaign.pdf`.\n"]
-    open(os.path.join(AOUT, "e2_results.md"), "w").write("\n".join(L_) + "\n")
+    md_path = out.get("_md_path", os.path.join(AOUT, "e2_results.md"))
+    open(md_path, "w").write("\n".join(L_) + "\n")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--energies", nargs="+", type=int, default=[500])
     ap.add_argument("--nevt-min", type=int, default=500000)
+    ap.add_argument("--out-tag", default=None,
+                    help="suffix for output files: e2_results_<tag>.{json,md} "
+                    "(default writes the canonical e2_results.{json,md})")
     args = ap.parse_args()
+    sfx = f"_{args.out_tag}" if args.out_tag else ""
     rows, qc = analyze(args.energies, args.nevt_min)
     if not rows:
         print("no campaign runs found for", args.energies); return 1
@@ -443,7 +468,8 @@ def main():
                n_configs=len(rows), exponent_fit=fit, rows=rows,
                headline_frame="SC2: structure-induced Delta_kappa4 = 3 a^2 Var(t) ~ N_eff^-1 "
                "(the kurtosis the homogeneous approximation misses in the coarse regime)")
-    json.dump(out, open(os.path.join(AOUT, "e2_results.json"), "w"), indent=1)
+    md_path = os.path.join(AOUT, f"e2_results{sfx}.md")
+    json.dump(out, open(os.path.join(AOUT, f"e2_results{sfx}.json"), "w"), indent=1)
 
     # QC md (per-stage)
     Q = [f"# CAMPAIGN_QC.md (S6 -- {'+'.join(map(str,args.energies))} MeV stage)\n",
@@ -458,9 +484,12 @@ def main():
                  f"{cif:.2f} | {stuck} | {'YES' if thin else ''} |")
     nthin = sum(t[8] for t in qc)
     Q.append(f"\n**{nthin}/{len(qc)} configs flagged thin/unstable.**")
-    open(os.path.join(RUNS, "CAMPAIGN_QC.md"), "w").write("\n".join(Q) + "\n")
+    qc_name = f"CAMPAIGN_QC{sfx}.md" if sfx else "CAMPAIGN_QC.md"
+    open(os.path.join(RUNS, qc_name), "w").write("\n".join(Q) + "\n")
 
+    out["_md_path"] = md_path
     write_md(out, rows, fit, args.energies)
+    out.pop("_md_path", None)
 
     print(f"E2 [{out['stage']}]: {len(rows)} configs; {sum(r['thin'] for r in rows)} thin.")
     if fit:

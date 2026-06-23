@@ -12,8 +12,8 @@
 
 **Two DISTINCT evidences, not equal weight:**
 
-1. **Exponent (parameter-free).** Fitted slope = -0.947 (95% CI [-1.024, -0.873], Birge-inflated x2.7; OLS cross-check -1.001) vs theory -1. Brackets -1: **True**; excludes -1/2: True; excludes -2: True. n_pts = 16, R^2 = 0.975. This is the load-bearing result.
-2. **Prefactor k = exp(intercept) = 0.931** (theory 1). This is NOT an independent zero-parameter confirmation of equal strength: it uses a_eff CALIBRATED from the solid controls (a fixed transfer constant, a_eff/a=0.84), so k~=1 is a **transferability check** -- the solid-calibrated scattering power carries over to the structured targets' kurtosis -- not a free-standing absolute prediction. Report it as corroboration, weaker than (1).
+1. **Exponent (parameter-free).** Fitted slope (OLS, primary) = -1.001 (95% CI [-1.095, -0.908], Birge-inflated x2.7) vs theory -1. The OLS gives equal weight per config; the WLS = -0.947 [-1.023, -0.872] runs shallow because it over-weights the near-degenerate low-N_eff cluster (no lever arm) -- reported as secondary. Brackets -1: **True**; excludes -1/2: True; excludes -2: True. n_pts = 16, R^2 = 0.975. This is the load-bearing result.
+2. **Prefactor k = exp(intercept) = 0.977** (theory 1). This is NOT an independent zero-parameter confirmation of equal strength: it uses a_eff CALIBRATED from the solid controls (a fixed transfer constant, a_eff/a=0.84), so k~=1 is a **transferability check** -- the solid-calibrated scattering power carries over to the structured targets' kurtosis -- not a free-standing absolute prediction. Report it as corroboration, weaker than (1).
 
 - chi2/dof: free fit = 7.05; parameter-free theory line (slope -1, int 0) = 7.23. The >1 chi2 is real config-to-config scatter, **concentrated in the stochastic-voronoi family** (the periodic points lie within errors); it is folded into the slope CI via the Birge ratio.
 

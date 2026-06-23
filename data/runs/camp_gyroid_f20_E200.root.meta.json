@@ -13,5 +13,5 @@
   "depth_mm": 10,
   "ntile": 3,
   "reflective": 0,
-  "n_events": 20000
+  "n_events": 6000000
 }
