@@ -76,10 +76,16 @@ def a_eff_of_E(E):
 
 
 def build_floor(E):
-    """Intrinsic kappa_M(t) floor interpolator from the solid controls (+ empty at t=0).
-    Used for the ALL-ORDER floor subtraction <kappa_M(tpla)> -- exact in the path-length
-    distribution, superseding the solid@<t> + 2nd-order (D4) approximation (which is
-    inadequate for the small-signal / skewed-tpla configs, e.g. voronoi)."""
+    """Intrinsic kappa_M(t) floor for the ALL-ORDER subtraction <kappa_M(tpla)>.
+
+    LOCKED FORM (S6 Stage-2 Phase-0b decision): a constrained PHYSICAL functional form
+    kappa_M(t) = b*t + c*t^2 through the origin (empty frame -> kappa_M(0)=0), least-
+    squares fit to the matched solid controls t={2,3,4,5,8,16} mm. b*t is the leading MCS
+    kurtosis accumulation (linear in material); c*t^2 carries the measured 2nd-order (D4)
+    floor curvature. Supersedes the earlier free piecewise-linear interpolation, which left
+    a floor-MODEL systematic on the small-signal / skewed-tpla configs (the all-order
+    correction evaluates kappa_M between/outside the control points). The physical form
+    fits the controls to <1% and removes the interpolation-artifact ambiguity."""
     kt, kv = [0.0], [0.0]                         # empty frame: kappa_M(0) = 0
     for t in SOLID_THICKS:
         p = os.path.join(RUNS, f"solid_E{E}_t{t}.root")
@@ -87,7 +93,10 @@ def build_floor(E):
             _, k4 = ks.cumulants_in_window(ks.load_run(p).angles, W[E])
             kt.append(float(t)); kv.append(k4)
     kt, kv = np.array(kt), np.array(kv)
-    return lambda tt: np.interp(np.clip(tt, kt.min(), kt.max()), kt, kv)
+    A = np.vstack([kt, kt ** 2]).T                # through-origin physical form [t, t^2]
+    b, c = np.linalg.lstsq(A, kv, rcond=None)[0]
+    tmax = kt.max()
+    return lambda tt: (b * np.clip(tt, 0.0, tmax) + c * np.clip(tt, 0.0, tmax) ** 2)
 
 
 # --------------------------------------------------------------------------

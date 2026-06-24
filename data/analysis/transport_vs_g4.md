@@ -69,3 +69,47 @@ cells, confirming the break observable is not corrupted by the MSC step regime.
 This is the first DIRECT Geant4 bracketing of a break (the S5-rebuilt 200 MeV
 validation cells were all above the 200 MeV break). The 100 MeV break — the point
 the criterion headline rested on — is now Geant4-backed, not extrapolated.
+
+---
+
+## S6 Stage-2 Phase-1: foam-scale (0.2 mm cell) Geant4 gamma2 spot-check (200 MeV)
+
+The Phase-C cell_homog boundary rests on the transport tool extrapolating gamma2(cell)
+from the 2.5 mm Geant4 anchor down ~12x to foam scales (100-500 um). This phase tests
+that extrapolation with a FULL Geant4 run at a 0.2 mm foam-scale cell (rect + gyroid,
+f=0.4, 200 MeV, 1e7), at coarse voxel resolutions so the step stays above the S3
+0.02 mm MSC-corruption floor (res4 -> 0.05 mm voxel/step; res8 -> 0.025 mm).
+
+**gamma2 = Delta_kappa4/kappa2^2** (all-order physical floor, W(200)); the geometry-
+matched test is the break ratio = gamma2_G4 / gamma2_straight (same voxel field), which
+the transport tool predicts at 0.2 mm @ 200 MeV: rect 0.868, gyroid 0.908.
+
+| topo | res | voxel | f_built | gamma2_G4 | gamma2_straight | ratio G4/straight | transport ratio |
+|--|--|--|--|--|--|--|--|
+| rect   | 4 | 0.050 | 0.469 | 1.400 +/- 0.047 | 1.504 | 0.931 | 0.868 |
+| rect   | 8 | 0.025 | 0.365 | 1.965 +/- 0.068 | 2.301 | **0.854** | 0.868 |
+| gyroid | 4 | 0.050 | 0.480 | 0.505 +/- 0.045 | 0.752 | 0.671 | 0.908 |
+| gyroid | 8 | 0.025 | 0.477 | 0.733 +/- 0.043 | 0.868 | 0.868 | 0.908 |
+
+**Geometry-convergence diagnostic (gamma2_straight vs voxel res, ray-traced, no Geant4):**
+rect 1.50(f.50)/2.30(f.39)/2.00/2.20 at res 4/8/16/32 -> analytic 2.18(f.40);
+gyroid 0.75(f.50)/0.84(f.50)/1.24/1.17 -> analytic 1.16(f.40). The 0.2 mm geometry
+converges only at res16-32, whose voxel/step (0.0125/0.00625 mm) fall BELOW the 0.02 mm
+MSC-corruption floor. **There is no voxel resolution that simultaneously resolves the
+0.2 mm geometry AND keeps the Geant4 step above the MSC floor.**
+
+**Branch / verdict:**
+- **rect res8 is a clean in-band validation:** its geometry is ~converged (gamma2_straight
+  2.30 ~= analytic 2.18, f 0.39 ~= 0.40) at a clean-step resolution, and the Geant4
+  break ratio 0.854 matches the transport prediction 0.868 to ~1.5%, with gamma2_G4 = 1.97
+  (substantial -> homogeneous-kurtosis approximation FAILS at the 0.2 mm foam-scale cell,
+  200 MeV; 0 stuck). 0.2 mm is just below cell_break(200)=0.267 mm, so a ratio ~0.85
+  (mild line-integral departure onset), not 1, is the expected, consistent value.
+- **gyroid is geometry-resolution-limited:** at clean-step res (4,8) f=0.50 (vs 0.40) and
+  gamma2_straight is 28% under converged; a clean gyroid foam-scale point is unattainable
+  with voxels. Its ratio (0.868) is consistent with transport (0.908) but not on a
+  converged geometry.
+- **Honest limitation:** foam-scale Geant4 validation is obstructed by the voxel
+  geometry-resolution vs MSC-step-floor tension. rect provides a clean confirmation of the
+  transport tool in-band; gyroid does not. The precise cell_homog (~um) rests on the
+  transport tool (now validated at 2.5 mm AND at 0.2 mm for rect).

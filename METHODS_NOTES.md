@@ -214,10 +214,18 @@ correlates with the predicted key variable **skew(t_pla)/Var(t_pla)** at ρ = 0.
 lattice receives the largest *periodic* correction because it has the broadest, most-
 skewed t_pla (bimodal hit/miss chords, skew ≈ 1.95) — exactly as the bias formula
 predicts; the smooth TPMS receive near-zero correction. The before/after both-
-subtractions table (k_eff: voronoi 2.05 → 1.08; rect 0.89 → 0.96; schwarzp 0.98 → 1.01;
-gyroid 0.96 → 0.98) is the citable methods result: **extracting a small excess kurtosis
-from a dominant Gaussian floor with a skewed path-length distribution requires all-order
-floor subtraction; a low-order expansion biases low-signal stochastic geometries high.**
+subtractions table, under the locked physical-form floor κ_M=b·t+c·t² (k_eff: voronoi
+2.05 → 0.96; rect 0.89 → 0.92; schwarzp 0.98 → 0.98; gyroid 0.96 → 0.94), is the citable
+methods result: **extracting a small excess kurtosis from a dominant Gaussian floor with
+a skewed path-length distribution requires all-order floor subtraction; a low-order
+expansion biases low-signal stochastic geometries high.**
+
+The floor κ_M(t) itself is the **constrained physical form** b·t + c·t² (leading MCS
+accumulation + measured D4 curvature), fit to the t={2,3,4,5,8,16} mm controls to <1%
+(S6 Stage-2 Phase-0b), replacing the earlier free piecewise-linear interpolation — which
+left a floor-MODEL systematic on the small-signal voronoi (k_eff shifting beyond its
+bootstrap CI between the two floor models at 500 MeV). The physical form removes that
+ambiguity and is the locked deconvolution floor for all energies.
 
 ## Reproduce (S4)
 ```sh

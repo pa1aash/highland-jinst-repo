@@ -30,34 +30,84 @@ structure out). The resulting validity boundary is
 \end{equation}
 giving $c_\mathrm{break}=559/260/111/\SI{62}{\micro\metre}$ (rectilinear) and
 $376/183/76/\SI{44}{\micro\metre}$ (gyroid) at $p=100/200/500/\SI{1000}{MeV}$
-(Fig.~\ref{fig:boundary}). \emph{For cells finer than $c_\mathrm{break}(p)$ the
-homogeneous approximation is recovered} (wandering averages the structure);
-\emph{for cells coarser than $c_\mathrm{break}(p)$ it fails} and the porosity
-imprints an $N_\mathrm{eff}$-governed kurtosis. The geometry-induced excess
-$\Delta\kappa_4$ accordingly \emph{grows} with cell size, saturating at the
-straight-chord value for coarse cells and vanishing as cells shrink below the
-wandering scale (rectilinear at \SI{100}{MeV}: $\Delta\kappa_4 =
-8.1\times10^{-9}$ at a \SI{3}{mm} cell, falling to $3.3\times10^{-9}$ at
-\SI{0.03}{mm}).
+(Fig.~\ref{fig:boundary}). This is the boundary for the \emph{line-integral}
+approximation to the path-length variance: below $c_\mathrm{break}$ the
+straight-chord $\mathrm{Var}(t)$ is accurate; above it, lateral wandering reduces
+the effective $\mathrm{Var}(t)$ and the scale mixture must be evaluated on the
+wandering chord variance. It is \emph{not} the cell below which the homogeneous
+(Gaussian) model is recovered --- at $c_\mathrm{break}$ the geometry-induced excess
+kurtosis is still $\sim\!90\%$ of its maximum. The excess $\Delta\kappa_4$
+\emph{grows} with cell size, saturating at the straight-chord value for coarse
+cells (rectilinear at \SI{100}{MeV}: $\Delta\kappa_4 = 8.1\times10^{-9}$ at
+\SI{3}{mm}, $3.3\times10^{-9}$ at \SI{0.03}{mm}).
 
-\paragraph{Foam- and print-scale relevance (momentum-gated).}
-Because $c_\mathrm{break}$ decreases with momentum, a porous structure of feature
-size $d$ sits on the failing (coarse) side for proton momenta \emph{above}
-$p^\ast(d)$, where $c_\mathrm{break}(p^\ast)=d$. For detector carbon-foam pores
-and printed cells (Fig.~\ref{fig:boundary}, $10\%$ threshold, rectilinear):
-$d=\SI{500}{\micro\metre}$ fails above $\sim\!\SI{111}{MeV}$,
-$\SI{250}{\micro\metre}$ above $\sim\!\SI{209}{MeV}$, and
-$\SI{100}{\micro\metre}$ above $\sim\!\SI{567}{MeV}$ (gyroid: lower, the TPMS
-breaks at $\sim\!1.5\times$ finer cells). The onset $p^\ast(d)$ shifts with the
-chosen departure threshold but stays within the feasible momentum range across
-$5\!-\!20\%$, so the \emph{existence} of a foam-scale failure regime is robust;
-at therapy energies ($\sim\!100\!-\!\SI{200}{MeV}$) the \emph{finest} foams remain
-safely averaged.
+\paragraph{The homogeneous-shape boundary $c_\mathrm{homog}$ is far finer.}
+What governs whether the homogeneous (Gaussian) \emph{shape} approximation holds is
+the geometry-induced excess kurtosis itself,
+$\gamma_2 = 3\,\mathrm{Var}(t_\mathrm{act})/\langle t\rangle^2$. Computed with the
+same transport tool, $\gamma_2$ stays pinned at its geometry maximum
+($\gamma_2\!\approx\!2.2$ rectilinear, $1.2$ gyroid at $f=0.4$) for every cell down
+to the lateral-wandering scale $y_\mathrm{rms}$ (tens of \si{\micro\metre}), and only
+then falls toward zero. Defining $c_\mathrm{homog}(p)$ as the cell where $\gamma_2$
+crosses a stated small threshold ($\gamma_2=0.1$) places it at the
+\si{\micro\metre} scale --- two-to-three orders of magnitude below $c_\mathrm{break}$
+and below every 3D-printable and detector-foam feature size. This broad failure is
+physical, not a transport-step or sample-size artifact: at fine cells $\gamma_2$ is
+stable to $<\!5\%$ across a factor of three in step size and a factor of two in
+sample count.
 
-\paragraph{Geant4 confirmation of the boundary.}
-The boundary is not extrapolated: full Geant4 transport (voxelised geometry,
-validated step regime, locked acceptance window) directly brackets the break at
-\SI{100}{MeV}. Measured on the floor-free observable
+\paragraph{Foam- and print-scale relevance (broad failure).}
+Because $c_\mathrm{homog}$ lies far below the
+$\sim\!100\!-\!\SI{500}{\micro\metre}$ pore scale of detector carbon foams and
+printed lattices, such structures sit on the failing side of the \emph{shape}
+boundary at essentially all practical proton momenta: the porosity imprints a
+substantial excess kurtosis ($\gamma_2\!\sim\!1\!-\!2.2$) that the homogeneous model
+cannot reproduce. The momentum gating of this failure reported in earlier drafts ---
+a pore-size-dependent onset $p^\ast(d)$ with $c_\mathrm{break}(p^\ast)=d$ --- was
+defined on the line-integral boundary $c_\mathrm{break}$ and therefore understated
+it: $c_\mathrm{break}$ marks where the straight-chord model loses $10\%$ of
+$\mathrm{Var}(t)$, not where the Gaussian shape returns. On the shape boundary, the
+homogeneous approximation is recovered only for sub-micron cells or for momenta of
+order tens of \si{MeV}, both outside the practical detector regime. The failure is
+specific to the distribution \emph{shape}: the \emph{width} is geometry-invariant
+($\kappa_2^\mathrm{struct}/\kappa_2^\mathrm{solid@f\!L}=1.00$ to $<\!8\%$); it is the
+Gaussian tail, not the RMS, that the homogeneous model misses.
+
+\paragraph{Geant4 confirmation at the printable and foam scales.}
+The shape failure is measured, not extrapolated. At the printable \SI{2.5}{mm} cell,
+full Geant4 gives the geometry excess kurtosis directly at 200 and \SI{500}{MeV} ---
+$\gamma_2 = \Delta\kappa_4/\kappa_2^2 \approx 2.2$ (rectilinear), $1.2$ (gyroid),
+momentum-independent and matching the transport tool to $\le\!9\%$. At a \SI{0.2}{mm}
+foam-scale cell (\SI{200}{MeV}, rectilinear, voxel resolution chosen to keep the
+Geant4 step above the multiple-scattering floor), Geant4 measures $\gamma_2 = 1.97$
+--- a substantial homogeneous-shape failure deep in the foam band --- with a
+wandering/straight chord-variance ratio of $0.85$, matching the transport prediction
+($0.87$) to $\sim\!1.5\%$. At foam scales no voxel resolution simultaneously resolves
+the smooth-TPMS geometry and keeps the step above the multiple-scattering floor, so
+the gyroid foam-scale point is geometry-resolution-limited; the rectilinear lattice
+provides the clean in-band check, and the precise $c_\mathrm{homog}$ rests on the
+transport tool, now Geant4-validated at \SI{2.5}{mm} and at \SI{0.2}{mm}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.82\linewidth]{fig_homog_boundary.pdf}
+  \caption{The homogeneous-approximation \emph{shape} boundary at \SI{200}{MeV}. The
+  geometry excess kurtosis $\gamma_2$ (transport tool; rectilinear, gyroid) stays at
+  its geometry maximum for every cell coarser than the lateral-wandering scale
+  ($\sim$tens of \si{\micro\metre}) and falls to zero only at the \si{\micro\metre}
+  scale ($c_\mathrm{homog}$, where $\gamma_2\!\to\!0.1$), far below the line-integral
+  boundary $c_\mathrm{break}$ (dotted) and below the entire detector-foam and
+  printable band ($\sim\!100\!-\!\SI{500}{\micro\metre}$, shaded), which therefore
+  sits wholly on the failing side. Squares: full Geant4 at the \SI{2.5}{mm} printable
+  cell (both topologies) and the \SI{0.2}{mm} foam-scale cell (rectilinear),
+  confirming substantial $\gamma_2$ in-band.}
+  \label{fig:boundary}
+\end{figure}
+
+\paragraph{Geant4 confirmation of $c_\mathrm{break}$.}
+The line-integral boundary is likewise not extrapolated: full Geant4 transport
+(voxelised geometry, validated step regime, locked acceptance window) directly
+brackets the break at \SI{100}{MeV}. Measured on the floor-free observable
 $\mathrm{Var}(t_\mathrm{act})/\mathrm{Var}(t_\mathrm{str})$ --- the proton's own
 solid path length scored in Geant4 --- the break ratio reproduces the transport
 prediction to $\le\!1.3\%$ at every cell, and the onset (ratio $=0.90$) falls at
@@ -69,12 +119,30 @@ nozzle-dependent (Sec.~\ref{sec:discussion}); the \emph{existence and location} 
 the boundary are robust and Geant4-confirmed.
 
 \subsection{The scale-mixture model predicts the failing regime (SC2)}
-On the failing (coarse) side of the boundary the homogeneous model is wrong, but
-the geometry-induced kurtosis is not unpredictable: it follows the line-integral
-scale mixture exactly. For cells above $c_\mathrm{break}$, full Geant4
-$\Delta\kappa_4$ agrees with the line-integral prediction to within
-$0.97\!-\!0.99$ at the fixed, cell-independent $N_\mathrm{eff}$ --- a
-threshold-independent, empirical confirmation of the shape law (Result~2). The
-scale-mixture model is thus the quantitative tool for precisely the regime where
-the homogeneous approximation breaks down, and this validates SC2 directly,
-independently of the collapse plot.
+On the failing side of the boundary the homogeneous model is wrong, but the
+geometry-induced kurtosis is not unpredictable: it follows the line-integral scale
+mixture, $\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)\propto N_\mathrm{eff}^{-1}$. A
+campaign across five topologies and infills, at two momenta, collapses onto the
+single parameter-free law: the fitted log--log exponent is
+$-0.98\,[-1.05,-0.91]$ ($-0.95$ at \SI{200}{MeV}, $-1.00$ at \SI{500}{MeV};
+ordinary-least-squares with bootstrap-propagated, Birge-inflated errors), bracketing
+$-1$ and excluding $-1/2$ and $-2$, and the $200$- and \SI{500}{MeV} points fall on
+one line --- the law is \emph{energy-universal}
+(Fig.~\ref{fig:neff_collapse}). With the Geant4-effective scattering power calibrated
+from the solid controls, the absolute prefactor transfers to the structured targets
+at $k\!\approx\!1$, a check distinct from the (parameter-free) exponent. The
+scale-mixture model is thus the quantitative tool for precisely the regime where the
+homogeneous shape approximation breaks down, validating SC2 directly.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.82\linewidth]{fig_neff_collapse_2energy.pdf}
+  \caption{The $N_\mathrm{eff}^{-1}$ collapse of the geometry-induced excess fourth
+  cumulant. Plotting $C=\Delta\kappa_4/[3a_\mathrm{eff}^2 f(1-f)L^2]$ against
+  $N_\mathrm{eff}$ folds out the known $(a,f,L)$ prefactor; all five topologies at both
+  \SI{200}{} and \SI{500}{MeV} (markers) fall on the parameter-free line
+  $C=N_\mathrm{eff}^{-1}$ (dashed), with fitted exponent $-0.98\,[-1.05,-0.91]$. The
+  collapse is energy-universal; diamond (open) is the $N_\mathrm{eff}\!\to\!\infty$
+  consistency corner, excluded from the fit.}
+  \label{fig:neff_collapse}
+\end{figure}

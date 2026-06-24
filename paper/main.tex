@@ -16,6 +16,7 @@
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
+\graphicspath{{../figs/}}
 \usepackage{booktabs}
 \usepackage{siunitx}
 \usepackage{xcolor}
@@ -41,34 +42,42 @@ validity of the homogeneous (Highland) approximation}
             country={TBD}}
 
 \begin{abstract}
-% Lead framing: BOUNDARY-PRIMARY, foam-failure ABOVE p*(d), momentum-gated
-% (S5-reframe, corrected direction; see DECISION_LOG.md + DIRECTION_AUDIT.md).
+% Lead framing: BOUNDARY-PRIMARY; broad-failure, KURTOSIS-scoped (width holds),
+% recovery-scale-honest. S6 Stage-2: energy-universal SC2 (200+500 MeV) + c_homog via
+% gamma2, Geant4-validated at foam scale (0.2 mm, rect; gyroid geometry-resolution-
+% limited). See homog_boundary.md, transport_vs_g4.md, DECISION_LOG.md.
 For thin two-phase targets in the small-angle regime, the projected
 multiple-Coulomb-scattering kink-angle distribution of a structured component
-depends on its geometry only through the distribution of beam-direction
-material line-integrals --- a Gaussian scale mixture over traversed mass. We
-derive a closed-form effective-cell count $N_\mathrm{eff} = L/(2\,\ell_\mathrm{int})$
-governing the geometry-induced excess fourth cumulant, validate it against full
-Geant4 transport across five lattice/foam topologies, and establish and
-Geant4-confirm a validity boundary
-$c_\mathrm{break}(p)\approx 5\!-\!7\,y_\mathrm{rms}(p)\propto 1/(\beta c p)$ for
-the homogeneous-density (Highland) approximation, set by the lateral-scattering
-scale. Structures \emph{coarser} than $c_\mathrm{break}$ --- 3D-printed lattices
-and detector carbon foams ($\sim\!100\!-\!\SI{500}{\micro\metre}$ pores) above a
-pore-size-dependent momentum ($\sim\!\SI{500}{\micro\metre}$ pores from
-$\sim\!\SI{111}{MeV}$, $\sim\!\SI{100}{\micro\metre}$ pores from
-$\sim\!\SI{567}{MeV}$) --- fall on the \emph{failing} side: the porosity imprints
-a measurable, $N_\mathrm{eff}$-governed excess kurtosis that the homogeneous
-(Gaussian) model cannot reproduce and that the line-integral scale mixture
-predicts, validated against full Geant4 to within $3\%$. Structures \emph{finer}
-than $c_\mathrm{break}$ --- sub-printable features, or fine foams at therapy
-energies --- are averaged out by multiple-Coulomb wandering, recovering the
-homogeneous limit. Full Geant4 directly confirms the boundary at \SI{100}{MeV}
-(the break ratio matches the transport prediction to $\le\!1.3\%$, onset at
-rectilinear $\sim\!\SI{560}{\micro\metre}$, gyroid $\sim\!\SI{380}{\micro\metre}$).
-Thus for foam- and print-scale low-mass detectors at moderate-to-high momentum,
-porosity is a non-negligible correction to the angular distribution rather than a
-smearable detail.
+depends on its geometry only through the distribution of beam-direction material
+line-integrals --- a Gaussian scale mixture over traversed mass. The distribution
+\emph{width} is therefore geometry-blind (Highland-invariant; we confirm
+$\kappa_2^\mathrm{struct}/\kappa_2^\mathrm{solid@f\!L}=1.00$ to $<\!8\%$), but its
+\emph{shape} is not: the porosity imprints an excess fourth cumulant
+$\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$ that scales as $N_\mathrm{eff}^{-1}$ with an
+effective cell count $N_\mathrm{eff}=f(1-f)L^2/\mathrm{Var}(t)$. We confirm this law
+against full Geant4 transport across five lattice/foam topologies, energy-universally
+(fitted exponent $-0.98\,[-1.05,-0.91]$ at 200 and \SI{500}{MeV}). We then distinguish
+\emph{two} boundaries. The straight-chord (line-integral) approximation for
+$\mathrm{Var}(t)$ holds below
+$c_\mathrm{break}(p)\approx 5\!-\!7\,y_\mathrm{rms}(p)\propto 1/(\beta c p)$, set by the
+lateral-scattering scale and Geant4-confirmed at \SI{100}{MeV} (break ratio
+$\le\!1.3\%$; onset rectilinear $\sim\!\SI{560}{\micro\metre}$, gyroid
+$\sim\!\SI{380}{\micro\metre}$). But the boundary for the angular-distribution
+\emph{shape} --- the cell below which the excess kurtosis $\gamma_2\!\to\!0$ and the
+Gaussian (homogeneous) model is recovered --- is far finer:
+$c_\mathrm{homog}\!\sim\!\si{\micro\metre}$, two-to-three orders of magnitude below
+$c_\mathrm{break}$ and below every 3D-printable and detector-foam scale. Consequently,
+for 3D-printed lattices and detector carbon foams
+($\sim\!100\!-\!\SI{500}{\micro\metre}$ pores) the structure imprints a substantial,
+$N_\mathrm{eff}$-governed excess kurtosis ($\gamma_2\!\sim\!1\!-\!2.2$, Geant4-measured
+at the printable \SI{2.5}{mm} cell across topologies and confirmed at a \SI{0.2}{mm}
+foam-scale cell for the rectilinear lattice) that the homogeneous model cannot
+reproduce and the line-integral scale mixture predicts --- across \emph{all} practical
+proton momenta ($\gtrsim\!\SI{100}{MeV}$). The Gaussian-shape approximation returns
+only for cells below $\sim\!\si{\micro\metre}$ or momenta of order tens of \si{MeV},
+both outside the practical detector regime. Thus any scattering-sensitive measurement
+through printed lattices or detector foam carries a structure-induced non-Gaussian
+angular tail that the homogeneous model misses --- a correction, not a smearable detail.
 \textit{[Draft; finalized in S11.]}
 \end{abstract}
 

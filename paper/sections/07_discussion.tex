@@ -7,21 +7,26 @@
 % future-work outlook. (ROADMAP_SOURCE S7, S10.)
 % --- S5-reframe (corrected direction): threshold caveat + printability dropped ---
 
-\subsection{Threshold dependence of the boundary and the safe-averaging regime}
-The validity boundary of Sec.~\ref{sec:break} is defined at a $10\%$ departure of
-the chord variance; its absolute location moves with that (arbitrary) tolerance.
-The onset momentum $p^\ast(d)$ at which a feature of size $d$ enters the failing
-regime shifts accordingly --- for a \SI{500}{\micro\metre} pore (rectilinear),
-$p^\ast \approx 202/111/\!<\!\SI{100}{MeV}$ at $5/10/20\%$ --- but stays within
-the feasible momentum range at every tolerance, so the existence of a foam-scale
-failure regime is robust to the threshold choice even though its precise edge is
-not. The complementary statement is the safe-averaging design rule: structures
-finer than $c_\mathrm{break}(p)$ --- including fine carbon foams probed at therapy
-energies ($\sim\!100\!-\!\SI{200}{MeV}$), where multiple-Coulomb wandering exceeds
-the pore size --- are averaged back to the homogeneous limit, and the porosity may
-be neglected. The boundary thus partitions, rather than condemns: it identifies
-\emph{which} foam/print scales need geometry-aware analysis at \emph{which}
-momenta.
+\subsection{The two boundaries and the recovery regime}
+The line-integral boundary $c_\mathrm{break}$ of Sec.~\ref{sec:break} is defined at a
+$10\%$ departure of the chord variance; its absolute location moves with that
+(arbitrary) tolerance (for a \SI{500}{\micro\metre} rectilinear feature the onset is
+$p^\ast\approx202/111/\!<\!\SI{100}{MeV}$ at $5/10/20\%$). But $c_\mathrm{break}$
+governs only whether the \emph{straight-chord} approximation to $\mathrm{Var}(t)$ is
+accurate --- not where the homogeneous (Gaussian) \emph{shape} is recovered. That
+recovery is set by $c_\mathrm{homog}$, the cell where the excess kurtosis
+$\gamma_2\!\to\!0$, which lies two-to-three orders of magnitude finer, at the
+\si{\micro\metre} scale, below every detector-foam and printable feature. The
+practical consequence is therefore not a momentum-gated partition of foam scales but
+a broad failure: across the whole practical range ($\gtrsim\!\SI{100}{MeV}$), porous
+components of $\sim\!100\!-\!\SI{500}{\micro\metre}$ pore size carry a
+geometry-induced non-Gaussian tail ($\gamma_2\!\sim\!1\!-\!2.2$) that the homogeneous
+model cannot reproduce. The homogeneous limit returns only for sub-micron cells, or
+for momenta of order tens of \si{MeV} where the lateral wandering finally exceeds the
+pore size --- both outside the operating regime of foam- and print-based low-mass
+detectors. This concerns the distribution \emph{shape} only: the width remains
+geometry-invariant, so $\kappa_2$/width-based measurements are unaffected; it is the
+tail (fourth cumulant) that requires geometry-aware analysis.
 
 \subsection{A note on print-resolution scales}
 At the lowest momenta the coarsest case (sharp-strut rectilinear lattices at
@@ -31,5 +36,6 @@ printed test piece. We do not rely on this: the coincidence holds only for one
 topology at the lowest momentum and only for departure thresholds
 $\le\!10\%$ (it does not survive a $20\%$ cut), and it is sensitive to the
 achievable print resolution. It is noted as a potential direct experimental handle,
-not as a load-bearing claim; the physics result is the momentum-gated foam-scale
-boundary of Sec.~\ref{sec:break}, which is independent of any printer.
+not as a load-bearing claim; the physics result is the homogeneous-shape boundary of
+Sec.~\ref{sec:break} ($c_\mathrm{homog}\!\ll\!c_\mathrm{break}$), which is independent
+of any printer.
