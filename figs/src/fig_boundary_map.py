@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""fig_boundary_map.py -- fig 5: the validity-boundary MAP. cell_break(p) (line-integral,
-Geant4-confirmed) and cell_homog(p) (homogeneous-SHAPE / kurtosis recovery, transport-derived)
-vs proton momentum, with the carbon-foam + print pore band (~100-500 um) entirely on the
-FAILING side, the recovery scale (sub-um) shown, and the E5 MSC band on cell_homog drawn
-(the scale-mixture closure degrades k_eff 0.8->0.4 toward fine cells, so the precise um
-boundary is MSC-limited). Reads e0_break.json (cell_break) + homog_boundary.json (cell_homog).
+"""fig_boundary_map.py -- MONEY FIGURE #2: the validity-boundary map (radically restrained).
+Exactly two boundaries -- c_break (line-integral; gyroid..rect band, Geant4-confirmed point)
+and c_homog (homogeneous-shape; transport-derived soft band) -- plus the foam pore band and the
+recovery region. Two short region labels only; ALL prose lives in the caption. Science
+unchanged. Reads e0_break.json + homog_boundary.json.
 """
 from __future__ import annotations
 import numpy as np
@@ -12,58 +11,42 @@ import figstyle as fs
 
 fs.set_style()
 import matplotlib.pyplot as plt
-from matplotlib.lines import Line2D
 
 B = fs.load("e0_break.json")
 H = fs.load("homog_boundary.json")
-P = np.array(B["momenta_MeV"], float)                      # 100..1000
-cb = {t: np.array([B["cell_break_mm"][t][str(int(p))] for p in P]) * 1e3  # -> um
-      for t in ("rectilinear", "gyroid")}
-# cell_homog (gamma2 -> 0.1), transport-derived, sub-um and threshold/MSC-sensitive
-ch_rect = np.array([H["cell_homog"]["rectilinear"][str(int(p))]["0.1"] for p in P]) * 1e3
+P = np.array(B["momenta_MeV"], float)
+cb = {t: np.array([B["cell_break_mm"][t][str(int(p))] for p in P]) * 1e3 for t in ("rectilinear", "gyroid")}
+ch = np.array([H["cell_homog"]["rectilinear"][str(int(p))]["0.1"] for p in P]) * 1e3
 
-fig, ax = plt.subplots(figsize=(7.0, 5.2))
+fig, ax = plt.subplots(figsize=(fs.SINGLE, fs.SINGLE * 1.02))
 
-# foam + print pore band (~100-500 um) -- entirely on the FAILING side of the kurtosis bdy
-ax.axhspan(100, 500, color="#f2c14e", alpha=0.30, zorder=0)
-ax.text(115, 220, "detector-foam + 3D-print\npore band ($\\sim$100-500 $\\mu$m)",
-        fontsize=8, color="#7a5c00")
+# foam + print pore band (the failing region the reader cares about)
+ax.axhspan(100, 500, color=fs.FOAM, alpha=0.55, lw=0, zorder=1)
 
-# cell_break(p) curves (line-integral boundary; Geant4-confirmed at 100 MeV)
-for t in ("rectilinear", "gyroid"):
-    ax.plot(P, cb[t], "-o", color=fs.COLORS[t], lw=1.8, ms=5, label=f"$c_\\mathrm{{break}}$ {t}")
-ax.plot(100, cb["rectilinear"][0], "*", color="k", ms=15, zorder=6)
-ax.plot(100, cb["gyroid"][0], "*", color="k", ms=15, zorder=6)
-ax.text(102, cb["rectilinear"][0]*1.15, "Geant4-confirmed\n(100 MeV, $\\leq$1.3%)",
-        fontsize=7.5, color="0.2")
+# c_break: a thin band between the two topologies + a single guide curve
+ax.fill_between(P, cb["gyroid"], cb["rectilinear"], color=fs.HERO, alpha=0.10, lw=0, zorder=2)
+ax.plot(P, cb["rectilinear"], "-", color=fs.HERO, lw=1.3, zorder=4)
+ax.plot(P, cb["gyroid"], "-", color=fs.HERO, lw=0.7, alpha=0.55, zorder=4)
+# one emphasised Geant4-confirmed marker
+ax.plot(100, cb["rectilinear"][0], fs.MARKERS["rectilinear"], color=fs.COLORS["rectilinear"],
+        ms=5.5, mec="white", mew=0.6, zorder=6)
 
-# cell_homog(p) -- the homogeneous-SHAPE / kurtosis recovery scale (transport-derived).
-# Draw as a BAND: the precise um value is threshold-sensitive AND MSC-limited (k_eff 0.8->0.4),
-# so the recovery scale carries a ~order-of-magnitude transport-tool uncertainty.
-ch_lo, ch_hi = ch_rect * 0.3, ch_rect * 5.0                # MSC + threshold band (illustrative)
-ax.fill_between(P, np.maximum(ch_lo, 2e-3), ch_hi, color="#1f77b4", alpha=0.18, zorder=1)
-ax.plot(P, ch_rect, ":", color="#1f77b4", lw=1.4, label=r"$c_\mathrm{homog}$ ($\gamma_2\to0$, transport)")
-ax.text(330, 0.04, "$c_\\mathrm{homog}\\sim\\mu$m and below\n(transport-derived;"
-        "\nMSC + threshold band)", fontsize=7.5, color="#10456e", ha="left")
+# c_homog: soft transport-derived band (threshold + MSC uncertainty), no text on it
+ax.fill_between(P, ch * 0.25, ch * 5.0, color=fs.PHYS["WentzelVI"], alpha=0.16, lw=0, zorder=2)
+ax.plot(P, ch, ":", color=fs.PHYS["WentzelVI"], lw=1.2, zorder=4)
 
-# regime labels
-ax.text(600, 1500, "homogeneous KURTOSIS FAILS (broad)\n"
-        "— foams + printed cells live here, all momenta", fontsize=8.5, color="#7a1f1f",
-        ha="center", style="italic")
-ax.text(600, 7e-3, "homogeneous recovers ($\\gamma_2\\to0$): $\\sim\\mu$m cells / tens of MeV",
-        fontsize=8.5, color="#1a5e1a", ha="center", style="italic")
+# two short region labels only, in whitespace
+ax.text(150, 1500, r"homogeneous \emph{shape} fails", fontsize=7, color="#7a2a22", zorder=7)
+ax.text(150, 6e-3, "homogeneous recovers", fontsize=7, color="#2a5a3a", zorder=7)
+# minimal direct labels for the two boundaries
+ax.text(560, cb["rectilinear"][-1] * 1.25, r"$c_\mathrm{break}$", fontsize=7.5, color=fs.HERO, ha="left")
+ax.text(560, ch[-1] * 2.2, r"$c_\mathrm{homog}$", fontsize=7.5, color=fs.PHYS["WentzelVI"], ha="left")
+ax.text(540, 135, "foam / print band", fontsize=6.4, color=fs.FOAM_EDGE, va="center", ha="center")
 
 ax.set_xscale("log"); ax.set_yscale("log")
-ax.set_xlim(90, 1100); ax.set_ylim(2e-3, 4e3)
-ax.set_xticks([100, 200, 500, 1000]); ax.set_xticklabels([100, 200, 500, 1000])
-ax.set_xlabel("proton momentum-energy $E$ [MeV]")
-ax.set_ylabel("cell size [$\\mu$m]")
-ax.set_title("Validity boundaries: foams/printed cells fail the homogeneous kurtosis at all\n"
-             "practical momenta; recovery only at $\\sim\\mu$m cells (precise scale MSC-limited)",
-             fontsize=9)
-hand = [Line2D([], [], color=fs.COLORS["rectilinear"], marker="o", label="$c_\\mathrm{break}$ rectilinear"),
-        Line2D([], [], color=fs.COLORS["gyroid"], marker="o", label="$c_\\mathrm{break}$ gyroid"),
-        Line2D([], [], color="#1f77b4", ls=":", label="$c_\\mathrm{homog}$ (transport)"),
-        Line2D([], [], color="k", marker="*", ls="", ms=12, label="Geant4-confirmed break")]
-ax.legend(handles=hand, fontsize=8, loc="lower left")
+ax.set_xlim(92, 1100); ax.set_ylim(2e-3, 4e3)
+ax.set_xticks([100, 200, 500, 1000]); ax.set_xticklabels(["100", "200", "500", "1000"])
+ax.set_xlabel(r"proton energy $E$ [\si{MeV}]")
+ax.set_ylabel(r"cell size [\si{\micro\metre}]")
+fs.despine(ax)
 fs.save(fig, "fig_boundary_map")

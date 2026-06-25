@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""fig_homog_boundary.py -- fig 6 (fig:boundary): geometry excess kurtosis gamma2(cell) at
-200 MeV, rectilinear + gyroid (transport), with the detector-foam + print band shaded on the
-FAILING side, the full-Geant4 anchors at the printable 2.5 mm cell and the 0.2 mm foam-scale
-cell, the sub-um c_homog crossing labelled transport-derived, AND the E5 MSC robustness of the
-qualitative failure: the Geant4 foam-scale gamma2 under WentzelVI (1.97) vs Urban (0.90) -- both
->> the homogeneous gamma2 = 0. Reads homog_boundary.json, foam_spotcheck.json, e5_msc_systematic.json.
+"""fig_homog_boundary.py -- the geometry excess kurtosis gamma2(cell) at 200 MeV (rect+gyroid,
+transport), foam band shaded, full-Geant4 anchors at 2.5 mm + 0.2 mm, and the MSC robustness of
+the qualitative failure shown as paired WentzelVI/Urban markers at the 0.2 mm foam cell (both
+>> homogeneous gamma2 = 0). Restrained; prose -> caption. Reads homog_boundary.json,
+foam_spotcheck.json, e5_msc_systematic.json.
 """
 from __future__ import annotations
 import numpy as np
@@ -18,49 +17,44 @@ H = fs.load("homog_boundary.json")
 F = fs.load("foam_spotcheck.json")
 E5 = fs.load("e5_msc_systematic.json")
 P = 200
-cols = {"rectilinear": fs.COLORS["rectilinear"], "gyroid": fs.COLORS["gyroid"]}
 
-fig, ax = plt.subplots(figsize=(7.2, 5.0))
-ax.axvspan(*fs.FOAM_BAND, color="#f2c14e", alpha=0.28, zorder=0)
-ax.text(0.155, 0.12, "detector-foam\n+ print band", fontsize=8, ha="center", color="#7a5c00")
-ax.axhline(0, color="0.6", lw=0.8, ls="-", zorder=1)
+fig, ax = plt.subplots(figsize=(fs.SINGLE, fs.SINGLE * fs.GOLDEN))
+ax.axvspan(*fs.FOAM_BAND, color=fs.FOAM, alpha=0.55, lw=0, zorder=0)
+ax.axhline(0, color=fs.MUTE, lw=0.6, zorder=1)
 
-for name, c in cols.items():
-    cur = H["gamma2_curves"][name][str(P)]
+for t in ("rectilinear", "gyroid"):
+    cur = H["gamma2_curves"][t][str(P)]
     cells = np.array(sorted(float(k) for k in cur))
-    g2 = np.array([cur[f"{x:g}"] for x in cells])
-    ax.plot(cells, g2, "-", color=c, lw=1.9, label=f"{name} (transport)")
+    ax.plot(cells, [cur[f"{x:g}"] for x in cells], "-", color=fs.COLORS[t], lw=1.4, zorder=3)
 
-# full-Geant4 anchors (200 MeV): printable 2.5 mm + foam-scale 0.2 mm (rect)
-g4_rect_02 = F["by_topo"]["rectilinear"]["by_res"]["8"]["gamma2"]
-anchors = {"rectilinear": {2.5: 2.19, 0.2: g4_rect_02}, "gyroid": {2.5: 1.16}}
-for name, pts in anchors.items():
+# full-Geant4 anchors (WentzelVI): 2.5 mm both, 0.2 mm rect
+g4 = {"rectilinear": {2.5: 2.19, 0.2: F["by_topo"]["rectilinear"]["by_res"]["8"]["gamma2"]},
+      "gyroid": {2.5: 1.16}}
+for t, pts in g4.items():
     for cell, g in pts.items():
-        ax.plot(cell, g, "s", color=cols[name], ms=10, mec="k", mew=1.0, zorder=6)
+        ax.plot(cell, g, fs.MARKERS[t], color=fs.COLORS[t], ms=5.0, mec="white", mew=0.6, zorder=5)
 
-# E5 MSC robustness at the 0.2 mm foam cell: WentzelVI 1.97 vs Urban 0.90 (both >> 0)
-g_wvi = E5["foam"]["locked_gamma2_g4"]      # 1.965
-g_urb = E5["foam"]["measured_gamma2_alt"]   # 0.904
-ax.plot(0.2, g_urb, "D", color="#7a1f1f", ms=9, mec="k", mew=0.8, zorder=7)
-ax.annotate("", xy=(0.2, g_urb), xytext=(0.2, g_wvi),
-            arrowprops=dict(arrowstyle="<->", color="0.3", lw=1.0))
-ax.text(0.235, 1.45, "MSC band\n(WentzelVI 1.97\n$\\to$ Urban 0.90;\nboth $\\gg$ 0)",
-        fontsize=7.3, color="0.2")
+# MSC band at the 0.2 mm foam cell: WentzelVI vs Urban (both >> 0), as paired markers + connector
+g_w, g_u = E5["foam"]["locked_gamma2_g4"], E5["foam"]["measured_gamma2_alt"]
+ax.plot([0.2, 0.2], [g_u, g_w], "-", color=fs.MUTE, lw=0.7, zorder=4)
+ax.plot(0.2, g_u, "D", color=fs.PHYS["Urban"], ms=4.2, mec="white", mew=0.5, zorder=6)
+ax.text(0.235, 1.35, r"MSC band:" + "\n" + r"WVI $1.97\!\to\!$ Urban $0.90$",
+        fontsize=6.0, color=fs.MUTE, va="center")
 
-ax.text(0.0065, 0.30, "homogeneous recovers\n($c_\\mathrm{homog}\\sim\\mu$m,\ntransport-derived,\noff-plot left)",
-        fontsize=7.5, color="#1a5e1a", style="italic", ha="left")
-ax.text(1.25, 2.34, "fails (resolves chords)", fontsize=8, color="#7a1f1f", style="italic")
+ax.text(0.011, 0.30, "homogeneous\nrecovers ($\\sim\\mu$m)", fontsize=6.4, color="#2a5a3a", va="center")
+ax.text(1.15, 2.35, "fails", fontsize=6.6, color="#7a2a22", ha="center")
+ax.text(0.13, -0.06, "foam / print", fontsize=6.2, color=fs.FOAM_EDGE, ha="center", va="top")
 
 ax.set_xscale("log")
-ax.set_xlabel("cell size [mm]")
-ax.set_ylabel(r"geometry excess kurtosis $\gamma_2 = \Delta\kappa_4/\kappa_2^2$")
-ax.set_title("Homogeneous-shape boundary (200 MeV): foams fail ($\\gamma_2\\!\\approx\\!$max),\n"
-             "recovery only at $\\sim\\mu$m; the qualitative failure is MSC-robust (Geant4, both lists)",
-             fontsize=9)
-ax.set_ylim(-0.15, 2.6)
-hand = [Line2D([], [], color=cols["rectilinear"], lw=1.9, label="rectilinear (transport)"),
-        Line2D([], [], color=cols["gyroid"], lw=1.9, label="gyroid (transport)"),
-        Line2D([], [], color="k", marker="s", ls="", ms=9, label="full Geant4 (WentzelVI)"),
-        Line2D([], [], color="#7a1f1f", marker="D", ls="", ms=8, label="Geant4 Urban (0.2 mm)")]
-ax.legend(handles=hand, fontsize=8, loc="lower right")
+ax.set_xlim(4.5e-3, 3.2); ax.set_ylim(-0.18, 2.6)
+ax.set_xlabel(r"cell size [\si{mm}]")
+ax.set_ylabel(r"$\gamma_2=\Delta\kappa_4/\kappa_2^2$")
+fs.despine(ax)
+hk = [Line2D([], [], color=fs.COLORS["rectilinear"], lw=1.4, marker=fs.MARKERS["rectilinear"],
+             ms=4, mec="white", mew=0.5, label="rectilinear"),
+      Line2D([], [], color=fs.COLORS["gyroid"], lw=1.4, marker=fs.MARKERS["gyroid"],
+             ms=4, mec="white", mew=0.5, label="gyroid"),
+      Line2D([], [], color=fs.PHYS["Urban"], ls="", marker="D", ms=4, label="Geant4 Urban")]
+ax.legend(handles=hk, loc="center left", fontsize=6.2, handletextpad=0.5,
+          labelspacing=0.3, borderaxespad=0.4)
 fs.save(fig, "fig_homog_boundary")
