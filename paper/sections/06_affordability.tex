@@ -1,8 +1,38 @@
-% Section stub (S0). Filled in S11.
+% =====================================================================
+% AFFORDABILITY  --  S9 prose SCAFFOLD. All numbers from data/analysis/e3_affordability.md.
+% Framing lock: shape channel is MORE expensive than width; "feasible, not cheap".
+% =====================================================================
 \section{Affordability of a shape channel}
 \label{sec:afford}
 
-% Honest cost accounting: track count to measure geometry-induced shape at fixed
-% areal density vs the $\sim\!10^8$-track width-imaging scale (SC4, E3). Beam
-% results slot here if BL4S lands. (ROADMAP_SOURCE S6.)
-\textit{[Stub.]}
+\subsection*{[scaffold] Protons and beam-time}
+The geometry signal is a small deconvolved fourth cumulant, so its statistical cost is set
+by the signal size. Scaling the \emph{measured} campaign $\Delta\kappa_4$ fractional CI by
+the moment-estimator law (standard error $\propto 1/\sqrt{N}$), a printable-relevant config
+(rectilinear or gyroid, $N_\mathrm{eff}\sim\!2\!-\!4$) resolves the deconvolved
+$\Delta\kappa_4$ to $10\%$ in $\sim\!3\!-\!9\times10^6$ protons, and the hardest
+high-$N_\mathrm{eff}$ stochastic case to $10\%$ in $\sim\!1.7\times10^8$.
+% SOURCE: data/analysis/e3_affordability.md (rect f40: N@10% = 2.95e6; gyroid f40: 9.33e6;
+%   voronoi f30: 1.68e8). The banned 470M-track folklore figure is NOT used.
+At a verified single-proton rate of $\SI{1}{MHz}$ --- the sustained acquisition rate of a
+phase-II proton-CT scanner at $\sim\!\SI{200}{MeV}$ through a silicon-strip tracker, where a
+full CT scan completes in $\le\!\SI{6}{min}$~\cite{johnson2017} --- this is
+$\lesssim\!\SI{10}{s}$ of beam for the printable configs and a few minutes for the hardest
+stochastic case.
+% SOURCE: e3_affordability.md flux anchor (johnson2017, >1 MHz). NOW cited + in references.bib.
+
+\subsection*{[scaffold] Cost relative to the width channel}
+The shape channel is more expensive than the established width (Highland) channel. To reach
+the same fractional precision on its respective observable, the fourth-moment channel costs
+$\sim\!10^3\!-\!10^4\times$ more protons than the width channel for the printable configs
+(rising to $\sim\!10^6\times$ for the hardest high-$N_\mathrm{eff}$ stochastic case): the
+penalty is the product of a moment-order factor ($\sim\!30\!-\!70\times$, fourth vs second
+moment) and a small-signal / deconvolution factor (the geometry $\Delta\kappa_4$ is a small
+excess on a large intrinsic floor).
+% SOURCE: e3_affordability.md (cost-ratio table + decomposition)
+The claim is therefore feasibility, not cheapness: the shape channel is resolvable in
+seconds-to-minutes of proton-CT-class beam precisely because the width channel is so cheap
+to begin with. We report no beam measurement here
+(Sec.~\ref{sec:discussion}, limitations).
+% INTEGRITY: simulation-only; no measured beam-time. [USER INPUT NEEDED: a target facility /
+%  test-beam line, if the user wants the affordability tied to a concrete proposal.]

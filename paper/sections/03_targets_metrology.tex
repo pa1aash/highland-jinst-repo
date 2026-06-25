@@ -1,7 +1,64 @@
-% Section stub (S0). Filled in S11.
+% =====================================================================
+% TARGETS & METROLOGY  --  S9 prose SCAFFOLD (methods, part 1). Numbers sourced inline.
+% =====================================================================
 \section{Targets and metrology}
 \label{sec:targets}
 
-% Five topologies; infill variants; equal-areal-density solid control; mass to
-% effective $f$; strut/wall metrology; print-realism inputs. (ROADMAP_SOURCE S3.)
-\textit{[Stub.]}
+\subsection*{[scaffold] Topologies and infills}
+We study five two-phase (PLA / void) topologies spanning periodic and stochastic
+geometry: a rectilinear strut lattice; the gyroid, Schwarz-P and diamond triply-periodic
+minimal surfaces (TPMS); and a stochastic Voronoi foam (Fig.~\ref{fig:geometry}). Each is
+realised at four nominal solid fractions $f\in\{0.20,0.30,0.40,0.50\}$ at a campaign unit
+cell of \SI{2.5}{mm} over a target depth $L=\SI{10}{mm}$.
+% SOURCE: sim/campaign.py (TOPOS, INFILLS, CELL=2.5, DEPTH=10); STATE.md (E1/S4)
+PLA ($\mathrm{C_3H_4O_2}$, $\rho=\SI{1.24}{g/cm^3}$) is the solid phase.
+% SOURCE: STATE.md / VALIDATION.md (X0 from GetRadlen below)
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{fig_geometry.pdf}
+  \caption{[draft caption --- see figs/CAPTIONS.md] The five two-phase (PLA/void) topologies
+  --- rectilinear strut, Schwarz-P, gyroid and diamond TPMS, and stochastic Voronoi foam ---
+  as transverse slices of the as-built $f=0.40$ voxel geometry at the \SI{2.5}{mm} cell, and
+  the porous-target scattering concept (a proton acquires a geometry-dependent material
+  line-integral $t$, producing a Gaussian scale-mixture kink-angle distribution).}
+  \label{fig:geometry}
+\end{figure}
+
+\subsection*{[scaffold] As-built geometry and the effective cell count}
+Geometry enters the scale-mixture law only through the distribution of beam-direction
+material line-integrals $t$, summarised by its variance $\mathrm{Var}(t)$ and the derived
+effective cell count
+\begin{equation}
+  N_\mathrm{eff} \;=\; \frac{f(1-f)\,L^2}{\mathrm{Var}(t)} ,
+  \label{eq:neff}
+\end{equation}
+% SOURCE: theory.tex (B7); analysis/lib/theory.py
+which we compute by ray-tracing the \emph{as-built} field (the same voxel block the
+Geant4 transport sees for the stochastic Voronoi; the analytic field for the periodic
+topologies), so that $N_\mathrm{eff}$ reflects the realised, not nominal, geometry.
+% SOURCE: analysis/e2_analysis.py (geom_asbuilt; raytrace.stats_from_chi)
+A central geometric finding is a periodic-vs-stochastic dichotomy: for the periodic
+lattices $N_\mathrm{eff}$ is set by topology and is essentially \emph{cell-independent}
+(at fixed depth), whereas for the stochastic Voronoi $N_\mathrm{eff}\propto 1/\text{cell}$.
+% SOURCE: STATE.md (E1/S4 finding: "periodic N_eff cell-independent, stochastic prop 1/cell")
+
+\subsection*{[scaffold] The equal-areal-density control}
+Every structured target is paired with a homogeneous solid control matched to its
+\emph{mean traversed material} $\langle t\rangle = f\,L$, not to a fixed slab thickness:
+a lattice at infill $f$ is compared against a $t=f\,L$ PLA slab. This areal-density match
+is what isolates the geometry-induced contribution; an unmatched (fixed-thickness) control
+yields an unphysical (even negative) $\Delta\kappa_4$ for $f\neq0.40$.
+% SOURCE: data/analysis/CAMPAIGN_SIZING.md (areal-matched baseline finding); sim/campaign.py
+%   (SOLID_THICKS = {2,3,4,5} mm = f*L for f in {0.2,0.3,0.4,0.5})
+
+\subsection*{[scaffold] Print-realism inputs}
+To assess sensitivity to additive-manufacturing artifacts (Sec.~\ref{sec:sim},
+print-realism systematic), the as-built voxel field is perturbed with four realistic
+fused-deposition-modelling effects: local infill-density variation, surface roughness /
+layer lines, strut/wall dimensional tolerance (over- and under-extrusion), and internal
+microporosity in the nominally solid phase.
+% SOURCE: data/analysis/e4_print_realism.md (artifact definitions); analysis/e4_print_realism.py
+% [USER INPUT NEEDED: any measured print-metrology inputs (achievable wall tolerance,
+%  measured microporosity) if the user wants the artifact magnitudes tied to a specific
+%  printer rather than the literature-typical ranges used here.]

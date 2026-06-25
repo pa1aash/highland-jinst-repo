@@ -1,8 +1,89 @@
-% Section stub (S0). Filled in S11.
+% =====================================================================
+% SIMULATION FRAMEWORK & PHYSICS-MODEL SYSTEMATICS -- S9 prose SCAFFOLD (methods, part 2).
+% Every constant sourced inline from VALIDATION.md / STATE.md / theory.py.
+% =====================================================================
 \section{Simulation framework and physics-model systematics}
 \label{sec:sim}
 
-% Geant4 app: FTFP_BERT + EmStandard_opt4 + WentzelVI + single scattering;
-% tightened cuts; small max step; scoring chain. MSC-model systematic (E5).
-% (ROADMAP_SOURCE S2.4, S3.)
-\textit{[Stub.]}
+\subsection*{[scaffold] Geant4 transport and the locked physics list}
+The reference transport is full Geant4 (v11.3.2). The physics list is
+\texttt{FTFP\_BERT} with the electromagnetic physics replaced by
+\texttt{G4EmStandardPhysics\_option4}, which configures WentzelVI multiple scattering
+together with single Coulomb scattering (\texttt{G4eCoulombScatteringModel}) for
+protons --- the tail-trustworthy MSC / single-scattering split this study is locked to ---
+plus a step limiter. The production range cut is \SI{0.05}{mm} and the in-target maximum
+step is \SI{0.1}{mm}.
+% SOURCE: sim/src/PhysicsList.cc; STATE.md "Physics LOCKED"; VALIDATION.md
+The PLA radiation length is taken from \texttt{G4Material::GetRadlen()},
+$X_0=\SI{315.42}{mm}$ (consistent with the literature $\sim$32 cm); no literature value
+enters the Highland reference.
+% SOURCE: STATE.md / VALIDATION.md (X0 = 315.42 mm)
+
+\subsection*{[scaffold] Geometry realisation and scoring}
+The detector geometry is selectable as a homogeneous slab, a tessellated STL unit cell,
+or a binary voxel field; the campaign uses the voxel path (geometry-consistency validated
+against the ray-tracer to $<\!1\%$ in $f$ and $\mathrm{Var}(t)$).
+% SOURCE: STATE.md (S5.5 GEOMETRY CONSISTENCY PASS); data/analysis/geom_consistency.md
+Per traversing proton we score the two projected kink angles and the realised solid
+path length $t_\mathrm{pla}$ (the geometry probe).
+% SOURCE: sim/src/RunAction.cc (ntuple: thetax, thetay, tpla)
+
+\subsection*{[scaffold] Acceptance window and the all-order floor deconvolution}
+Because the projected MCS distribution has a heavy single-scattering tail, the raw fourth
+moment is acceptance-dependent; all fourth-cumulant quantities are computed within a
+\emph{fixed absolute} angular window per energy, $W(E)=5\,\sigma_\mathrm{core}(\SI{16}{mm})$
+(e.g.\ $W=\SI{16.22}{mrad}$ at \SI{500}{MeV}), applied identically to the structured target
+and its control so the acceptance cancels in the subtraction.
+% SOURCE: analysis/e2_analysis.py (W dict); STATE.md "Locked analysis parameters"
+The geometry signal is the deconvolved
+$\Delta\kappa_4 = \kappa_4(\text{struct},W) - \langle\kappa_M(t_\mathrm{pla})\rangle$,
+where the intrinsic solid-floor kurtosis $\kappa_M(t)$ is averaged over the \emph{measured}
+per-proton path-length distribution $t_\mathrm{pla}$. This all-order subtraction is a
+methods contribution: a small kurtosis signal sitting on a large, skewed floor is biased
+high by any low-order (mean-thickness) expansion, an effect that scales with the path
+skewness and inversely with the signal. We adopt a constrained physical-form floor
+$\kappa_M(t)=b\,t+c\,t^2$ through the origin (fit to solid controls at
+$t\in\{2,3,4,5,8,16\}$ mm to $<\!1\%$), which removes an interpolation-artifact
+systematic.
+% SOURCE: data/analysis/e2_methods_lock.md; analysis/e2_analysis.py (build_floor);
+%   STATE.md Phase-0b (physical-form floor). The "biased high" mechanism + rho=0.80 keying
+%   is Fig.~\ref{fig:floor} (fig_floor_correction).
+The correction acts where it should: it restores the stochastic-Voronoi closure from
+$\overline{k_\mathrm{eff}}=2.05$ to $0.96$ while leaving the periodic lattices essentially
+unchanged, and the per-config correction is keyed to the floor-bias/signal variable
+$\mathrm{skew}(t_\mathrm{pla})/\mathrm{Var}(t_\mathrm{pla})$ (correlation $\rho=0.80$), not to
+the path skewness alone ($\rho=0.17$), so it is physically motivated rather than over-fitted
+(Fig.~\ref{fig:floor}).
+% SOURCE: data/analysis/e2_methods_lock.{md,json} (k_eff 2.05->0.96; rho_delta_keyvar=0.80,
+%   rho_delta_skew=0.17)
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{fig_floor_correction.pdf}
+  \caption{[draft caption --- see figs/CAPTIONS.md] The all-order floor subtraction. (Left)
+  the scale-mixture closure $k_\mathrm{eff}$ before (2nd-order baseline) and after the
+  all-order $\langle\kappa_M(t_\mathrm{pla})\rangle$ subtraction: the stochastic Voronoi is
+  restored from $\overline{k_\mathrm{eff}}=2.05$ to $0.96$ while the periodic lattices barely
+  move. (Right) the correction is keyed to the floor-bias/signal variable ($\rho=0.80$), not
+  to skewness alone ($\rho=0.17$).}
+  \label{fig:floor}
+\end{figure}
+
+\subsection*{[scaffold] The transport-aware ray-tracer}
+To reach cell scales below the Geant4 step regime, we use a transport-aware ray-tracer ---
+a small-angle MCS trajectory integrated through the analytic material field --- that
+returns the wandering path-length variance $\mathrm{Var}(t_\mathrm{act})$ and hence
+$\gamma_2$. It passes a solid-limit MCS-covariance unit test ($<\!0.16\%$) and agrees with
+full Geant4 on $\mathrm{Var}(t_\mathrm{act})$ to $\le\!1.1\%$ and on $\Delta\kappa_4$
+within the bootstrap CI at all validation cells (Sec.~\ref{sec:results}).
+% SOURCE: data/analysis/transport_vs_g4.md; transport_raytrace_unittest.md
+
+\subsection*{[scaffold] Multiple-scattering-model systematic}
+The locked physics list rests on the WentzelVI + single-Coulomb split. As a model
+systematic we re-run a subset of the campaign on byte-identical geometry under an
+alternative MSC model (\texttt{G4EmStandardPhysics\_option3}, UrbanMsc-based), a
+deliberately large, conservative perturbation: it lowers the effective scattering power by
+$\sim\!16\%$ and the intrinsic floor by $\sim\!3\times$. The effect on the collapse and the
+boundary is reported in Sec.~\ref{sec:results} / Sec.~\ref{sec:discussion}.
+% SOURCE: sim/src/PhysicsList.cc (MCS_EM_PHYSICS env switch; locked default unchanged);
+%   data/analysis/e5_msc_systematic.md (a_eff -16%, floor ~0.35x)

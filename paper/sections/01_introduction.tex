@@ -1,9 +1,101 @@
-% Section stub (S0). Filled in S11.
+% =====================================================================
+% INTRODUCTION  --  S9 prose SCAFFOLD (user substance; numbers sourced inline;
+% novelty/primacy sentence GATED on vu2021angular — see [BLOCKED] below).
+% Inline "% SOURCE:" comments are for the user's checking; strip before final.
+% =====================================================================
 \section{Introduction}
 \label{sec:intro}
 
-% Geometry-induced vs interaction-induced non-Gaussianity; the gap across the
-% MCS-theory, beam-telescope-metrology, AM/foam-support, Geant4-fidelity, and
-% stochastic-media-transport communities; the foam/printed-support motivation.
-% (ROADMAP_SOURCE S2, S8.)
-\textit{[Stub.]}
+% --- Motivation: lean concrete (user-preferred hook = medical physics) ---
+\subsection*{[scaffold] Motivation}
+Multiple Coulomb scattering (MCS) of charged particles is, to leading order, a
+Gaussian process: the central-limit theorem renders the projected kink-angle
+distribution Gaussian in its core, and the standard Highland parametrisation captures
+its width through the traversed material thickness in radiation lengths.
+% SOURCE (textbook): highland1975, lynchdahl1991, pdg2024 (already cited)
+Two-phase porous components --- 3D-printed lattices and detector carbon foams used as
+low-mass mechanical supports, and printed range modulators / phantoms at therapy
+energies --- are routinely treated, for scattering purposes, as a homogeneous slab of
+their mean areal density.
+% SOURCE (application context): hohlmann2013, weber2025, kose2024, atlasibl2018,
+%   feher2022, its3_2022 (already cited). [USER INPUT NEEDED: the single sharpest
+%   motivating use case --- e.g. a specific printed range modulator or a named foam
+%   support --- if the user wants a more concrete hook than this illustrative list.]
+This work asks when that homogenisation is valid for the angular-distribution
+\emph{shape}, not merely its width. We frame the result as a \emph{methods}
+contribution illustrated by these applications; we do not report measured detector
+performance.
+% INTEGRITY: do NOT state any measured detector result --- none exists (simulation-only).
+
+% --- The gap this addresses ---
+\subsection*{[scaffold] Geometry-induced vs interaction-induced non-Gaussianity}
+The MCS distribution is known to be non-Gaussian in its \emph{tails} from the heavy
+single-scattering (Rutherford) component, an interaction-level effect present already
+in a homogeneous medium.
+% SOURCE: moliere1948, fruhwirth2001, pdg2024 (cited).
+A distinct, \emph{geometry-induced} non-Gaussianity arises when a structured target's
+pore scale is large enough that individual protons traverse different amounts of
+material: the spread in beam-direction material line-integral imprints an excess in
+the fourth cumulant that a mean-density (homogeneous) model cannot reproduce. The
+central question is the cell scale at which this geometric excess appears, how it
+scales with the structure, and where the homogeneous shape is recovered.
+
+% --- What we establish (DESCRIPTIVE; primacy sentence GATED) ---
+\subsection*{[scaffold] Contribution}
+We establish, with full Geant4 transport as the reference, that (i) the distribution
+\emph{width} is geometry-blind --- the second cumulant of a structured target equals
+that of its equal-mean-material solid control to within a few percent
+% SOURCE: data/analysis/e2_results_combined.json (kappa2_struct/kappa2_solid@fL = 1.00,
+%   max dev 7.9%; Result 1)
+--- while the \emph{shape} is not: the geometry imprints an excess fourth cumulant
+$\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$ that scales as $N_\mathrm{eff}^{-1}$ in an
+effective cell count $N_\mathrm{eff}=f(1-f)L^2/\mathrm{Var}(t)$
+% SOURCE: data/analysis/e2_results.md (SC2); theory.py / theory.tex (derivation)
+; and (ii) the cell below which the homogeneous (Gaussian) shape is recovered lies far
+finer than the printable / foam pore scale, so such components carry a geometry-induced
+non-Gaussian angular tail across the practical proton-momentum range.
+% SOURCE: data/analysis/homog_boundary.md; foam-scale Geant4 anchor = foam_spotcheck.json
+
+% >>> NOVELTY / PRIMACY SENTENCE --- GATED, DO NOT WRITE UNTIL CONFIRMED <<<
+% [BLOCKED --- confirm vu2021angular (Vu \& Kiedrowski 2021, Trans. ANS 125, 427) has been
+%  read and does NOT reach the 4th-moment / N_eff scaling, before asserting any
+%  "first to" / primacy on the MCS-angular-kurtosis N_eff^-1 scaling law. The closest
+%  prior art computes the angular-deflection distribution in binary Markovian (purely
+%  stochastic) media; its full text is unread (S7B prior_art.md). Write the primacy
+%  sentence here only after the user confirms.]
+
+% --- Related work (SAFE-GROUNDS distinctions; these do NOT assert primacy) ---
+\subsection*{[scaffold] Related work}
+The scattering-based imaging of detector material budget operates in the \emph{width}
+channel: the RMS scattering angle of a beam through a structured module yields its
+fractional radiation length (e.g.\ the ATLAS ITk and CMS Phase-2 measurements via
+positron MCS~\cite{koch2024,cmstracker2024,poley2021,jansen2018,arling2022}).
+Our Result~1 (the width is geometry-blind to within a few percent;
+Fig.~\ref{fig:width_invariance}) is precisely what separates the fourth-moment channel
+proposed here from that established width channel (Fig.~\ref{fig:width_invariance} vs
+Fig.~\ref{fig:neff_collapse}).
+The transport of charged particles through binary stochastic (Markovian) media has been
+developed in the nuclear-engineering literature, including the transit-length (chord)
+distribution~\cite{kiedrowski2024,larmier2018cls,larmier2018pbs,adams1989} and the
+angular-deflection distribution for condensed-history electron
+transport~\cite{vu2021angular}.
+% DISTINGUISH (safe grounds, NOT a primacy claim): that framework is defined for
+%   purely stochastic (Markovian) media and so cannot express the periodic-vs-stochastic
+%   cell-independence dichotomy central here (Sec.~\ref{sec:results}); kiedrowski2024
+%   supplies the path-length distribution that our N_eff law consumes, not the
+%   kurtosis-scaling result. [The primacy/precedence wording is BLOCKED above pending
+%   the user's confirmed reading of vu2021angular.]
+That framework is defined for purely stochastic (Markovian) media and therefore does not
+address the periodic-vs-stochastic cell-independence dichotomy central here; the
+transit-length result supplies the path-length distribution our $N_\mathrm{eff}$ law
+consumes.
+Effective-medium / homogenisation-breakdown criteria for stochastic media exist for
+\emph{scalar} radiative and neutron transport (opacity / reaction rate)~%
+\cite{gao2024,levermore1986}, a different transported quantity than the MCS angular
+distribution. Proton computed tomography handles non-Gaussian scattering and energy-loss
+distributions through \emph{continuous} heterogeneous material (skew and kurtosis dominated
+by nuclear tails)~\cite{krah2020}, distinct from the porosity-induced geometric excess
+studied here.
+
+% [USER INPUT NEEDED: a 1--2 sentence statement of the paper's claimed contribution in the
+%  user's own words, consistent with the gated primacy sentence above once unblocked.]
