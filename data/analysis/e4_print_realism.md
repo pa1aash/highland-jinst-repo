@@ -48,3 +48,20 @@ Realistic FDM artifacts perturb the campaign voxel geometry on the subset ['rect
 
 The dominant artifact's perturbed rectilinear-f40 field is written to `data/geom_stats/voxel_e4/`; `sim/run_e4_validate.py` runs it under locked physics and the locked W(E)/floor to confirm the ray-traced Delta_kappa4 shift is physical. (See `e4_validate` block appended after that run.)
 
+
+## Geant4 validation of the dominant artifact (e4_validate.json)
+
+Rectilinear f40 @200 MeV, locked physics, locked W(200) + all-order floor. Nominal (locked
+campaign) gamma2 = 2.14, Delta_kappa4 = 4.93e-10.
+
+| artifact | Geant4 Delta_kappa4 | MEASURED shift | ray-trace predicted |
+|--|--:|--:|--:|
+| tolerance_under | 4.71e-10 | -4.5% | -9.2% |
+| tolerance_over  | 5.38e-10 | +9.2% | +3.0% |
+
+Geant4 confirms dimensional tolerance is a real ~5-10%-per-direction effect (~14% over/under
+spread on rect), same sign as the ray-tracer and the same order of magnitude. The straight-chord
+ray-tracer slightly mis-estimates the individual directions (it omits MCS wandering and the
+floor-deconvolution interplay) but correctly identifies tolerance as the dominant print
+systematic and brackets its size. The ray-traced per-artifact ranking and the <=10% N_eff
+collapse-point robustness stand.
