@@ -461,7 +461,14 @@ def main():
     ap.add_argument("--out-tag", default=None,
                     help="suffix for output files: e2_results_<tag>.{json,md} "
                     "(default writes the canonical e2_results.{json,md})")
+    ap.add_argument("--runs-dir", default=None,
+                    help="override data/runs as the source of .root runs (E5 MSC "
+                    "systematic reads data/runs_e5/<variant>); VOX geometry is shared")
     args = ap.parse_args()
+    if args.runs_dir:
+        global RUNS
+        RUNS = args.runs_dir if os.path.isabs(args.runs_dir) \
+            else os.path.join(ROOT, args.runs_dir)
     sfx = f"_{args.out_tag}" if args.out_tag else ""
     rows, qc = analyze(args.energies, args.nevt_min)
     if not rows:

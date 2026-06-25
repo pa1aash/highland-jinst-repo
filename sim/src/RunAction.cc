@@ -59,9 +59,21 @@ void RunAction::WriteMetadataSidecar(const G4Run* run) const {
   const G4double x0_mm = det->GetTargetX0() / mm;
   const G4int nevt = run->GetNumberOfEvent();
 
+  // E5 provenance: record the EM-physics / MSC configuration (env-driven).
+  auto envstr = [](const char* k, const char* dflt) {
+    const char* v = std::getenv(k);
+    return std::string((v && *v) ? v : dflt);
+  };
+  const std::string em_phys = envstr("MCS_EM_PHYSICS", "option4");
+  const std::string msc_theta = envstr("MCS_MSC_THETALIMIT_DEG", "");
+  const std::string msc_rf = envstr("MCS_MSC_MUHAD_RANGEFAC", "");
+
   const std::string path = std::string(am->GetFileName()) + ".meta.json";
   std::ofstream f(path);
   f << "{\n"
+    << "  \"em_physics\": \"" << em_phys << "\",\n"
+    << "  \"msc_thetalimit_deg\": \"" << msc_theta << "\",\n"
+    << "  \"msc_muhad_rangefac\": \"" << msc_rf << "\",\n"
     << "  \"material\": \"" << det->GetMaterialName() << "\",\n"
     << "  \"thickness_mm\": " << thickness_mm << ",\n"
     << "  \"density_g_cm3\": " << det->GetTargetDensity() << ",\n"
