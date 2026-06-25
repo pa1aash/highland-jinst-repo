@@ -190,6 +190,36 @@
   note    = {arXiv:2407.13721; width-only MCS metrology as of 2024}
 }
 
+% koch2024: material budget of a STRUCTURED detector module from the RMS (width) of the
+% positron MCS angle at the CERN PS --- the width channel our Result 1 shows is geometry-blind.
+% The must-cite foil that makes the width-vs-kurtosis distinction concrete (S7B prior-art).
+@article{koch2024,
+  author  = {Koch, Simon Florian and Moser, Brian and Lindner, Anton{\'\i}n and
+             Dao, Valerio and others},
+  title   = {Measuring the {ATLAS} {ITk} pixel detector material via multiple
+             scattering of positrons at the {CERN} {PS}},
+  journal = {European Physical Journal C},
+  volume  = {85},
+  number  = {4},
+  pages   = {381},
+  year    = {2025},
+  doi     = {10.1140/epjc/s10052-025-14092-2}
+}
+
+% krah2020: scattering-based proton CT --- uses the proton MCS angular signal (non-Gaussian,
+% skew + kurtosis from NUCLEAR tails in CONTINUOUS material) for imaging. Cite-and-distinguish:
+% the pCT kurtosis is nuclear-tail-driven, not the porosity-induced geometric N_eff scaling.
+@article{krah2020,
+  author  = {Krah, N. and Qui{\~n}ones, C. T. and L{\'e}tang, J. M. and Rit, S.},
+  title   = {Scattering proton {CT}},
+  journal = {Physics in Medicine \& Biology},
+  volume  = {65},
+  number  = {22},
+  pages   = {225015},
+  year    = {2020},
+  doi     = {10.1088/1361-6560/abbd18}
+}
+
 % =====================================================================
 % BLOCK 3 --- Additive manufacturing & porous low-mass structures in detectors
 % =====================================================================
@@ -323,7 +353,7 @@
 % =====================================================================
 
 @article{kiedrowski2024,
-  author       = {Kiedrowski, Brian C. and Vu, Eric H.},
+  author       = {Kiedrowski, Brian C. and Vu, Emily H.},
   title        = {Transit-length distribution for particle transport in binary
                   {Markovian} mixed media},
   journal      = {arXiv preprint},
@@ -331,7 +361,24 @@
   eprint       = {2412.19359},
   archivePrefix= {arXiv},
   primaryClass = {physics.comp-ph},
-  note         = {arXiv:2412.19359 --- the must-cite p(t) precedent}
+  note         = {arXiv:2412.19359 --- the must-cite p(t) precedent (the Var(t) INPUT)}
+}
+
+% vu2021angular: the CLOSEST neighbour (S7B prior-art audit) --- the angular-deflection
+% distribution of charged particles in binary stochastic media. Companion to kiedrowski2024.
+% Cite-and-distinguish in S9: electron condensed-history, Markovian (stochastic-only, so no
+% periodic dichotomy), distribution/low-moment level vs our proton-MCS N_eff^-1 kurtosis law.
+% S9 HARD GATE: obtain + read the full text (Trans. ANS 125, 427) to confirm it does NOT reach
+% the 4th-moment / N_eff scaling before the kurtosis-novelty claim hardens.
+@article{vu2021angular,
+  author  = {Vu, Emily H. and Kiedrowski, Brian C.},
+  title   = {Angular deflection distribution for condensed history electron
+             transport in binary {Markovian} media},
+  journal = {Transactions of the American Nuclear Society},
+  volume  = {125},
+  pages   = {427--429},
+  year    = {2021},
+  doi     = {10.13182/t130-36565}
 }
 
 @article{larmier2018cls,
@@ -370,6 +417,23 @@
   pages   = {253--266},
   year    = {1989},
   doi     = {10.1016/0022-4073(89)90072-1}
+}
+
+% gao2024: a recent effective-medium / homogenization BREAKDOWN criterion for scalar
+% (radiative) transport in binary stochastic media (a critical particle size l_p/L>0.1) ---
+% the conceptual analog of our c_break/c_homog, but for a DIFFERENT transported quantity
+% (opacity/intensity, not the MCS angular kurtosis). Cite-and-distinguish (S7B).
+@article{gao2024,
+  author  = {Gao, Cong-Zhang and Cai, Ying and Yin, Jian-Wei and Fan, Zheng-Feng
+             and others},
+  title   = {Benchmark simulations of radiative transfer in participating binary
+             stochastic mixtures in two dimensions},
+  journal = {Matter and Radiation at Extremes},
+  volume  = {9},
+  number  = {6},
+  pages   = {067802},
+  year    = {2024},
+  doi     = {10.1063/5.0208236}
 }
 
 % su1996: the CLOSEST charged-particle prior --- Fermi-Eyges pencil-beam

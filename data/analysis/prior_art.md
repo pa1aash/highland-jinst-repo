@@ -99,7 +99,7 @@ kurtosis effective cell count".
   the shape/kurtosis).
 - **Proton-CT non-Gaussian scattering:** pCT explicitly handles non-Gaussian WEPL/angle
   distributions (skew + positive kurtosis) and the most-likely-path through *heterogeneous*
-  material; e.g. "Scattering proton CT" (Collins-Fekete et al. 2020, *Phys. Med. Biol.*,
+  material; e.g. "Scattering proton CT" (Krah et al. 2020, *Phys. Med. Biol.* 65, 225015,
   PMID 32998114) uses the scattering signal itself. → RELATED-BUT-DISTINCT — the pCT kurtosis is
   **nuclear-tail-driven in continuous material**, not the porosity-induced N_eff scaling; worth a
   cite-and-distinguish so a referee sees we know the pCT scattering literature.
@@ -119,7 +119,7 @@ kurtosis effective cell count".
    Olson 2017 (reduced-order binary-stochastic transport, higher-order statistics) or Gao et al.
    2024 (critical l_p/L for radiative transfer). Establishes that effective-medium-validity
    criteria exist for *scalar* stochastic transport but not for the MCS angle.
-5. *Optional:* Collins-Fekete et al. 2020 "Scattering proton CT" (PMID 32998114) — pCT scattering
+5. *Optional:* Krah et al. 2020 "Scattering proton CT" (10.1088/1361-6560/abbd18) — pCT scattering
    signal, to cite-and-distinguish the nuclear-tail vs geometry-induced kurtosis.
 
 ## Bib correction noted (do not edit manuscript this session)

@@ -22,6 +22,7 @@ L = 10.0
 colors = {"rectilinear": "#d62728", "schwarzp": "#2ca02c", "gyroid": "#1f77b4",
           "diamond": "#9467bd", "voronoi": "#ff7f0e"}
 emark = {200: "s", 500: "o"}
+fs_voro = colors["voronoi"]
 
 
 def Cval(r):
@@ -42,13 +43,27 @@ for r in rows:
 
 xs = np.array([r["N_eff"] for r in rows if r["dk4"] > 0 and np.isfinite(r["N_eff"])])
 xx = np.logspace(np.log10(xs.min() * 0.8), np.log10(xs.max() * 1.2), 50)
-ax.plot(xx, 1.0 / xx, "k--", lw=1.2, label=r"theory  $C = N_\mathrm{eff}^{-1}$ (no free param)")
+ax.plot(xx, 1.0 / xx, "k--", lw=1.3,
+        label=r"$C = N_\mathrm{eff}^{-1}$  (DERIVED, no free parameter)")
 fit = J.get("exponent_fit")
 if fit:
     xf = np.array([xs.min(), xs.max()])
-    ax.plot(xf, np.exp(fit["intercept"]) * xf ** fit["slope"], "k-", lw=1.6,
-            label=(f"combined OLS slope = {fit['slope']:.2f} "
+    ax.plot(xf, np.exp(fit["intercept"]) * xf ** fit["slope"], "k-", lw=1.7,
+            label=(f"OLS fit (primary) slope = {fit['slope']:.2f} "
                    f"[{fit['slope_lo']:.2f}, {fit['slope_hi']:.2f}]"))
+    if "slope_wls" in fit:
+        ax.plot(xf, np.exp(fit["intercept_wls"] if "intercept_wls" in fit else fit["intercept"])
+                * xf ** fit["slope_wls"], color="0.45", lw=1.2, ls="-.",
+                label=(f"WLS (secondary) slope = {fit['slope_wls']:.2f}  "
+                       "(low-$N_\\mathrm{eff}$-weighted)"))
+# annotate the periodic-vs-stochastic dichotomy + the disclosed voronoi elevation
+ax.annotate("periodic lattices:\n$N_\\mathrm{eff}$ cell-independent\n(topology-fixed, $\\sim$2-5)",
+            xy=(2.4, 0.5), xytext=(2.1, 0.16), fontsize=7.5, color="0.25", ha="left",
+            arrowprops=dict(arrowstyle="->", color="0.5", lw=0.8))
+ax.annotate("stochastic voronoi:\n$N_\\mathrm{eff}\\propto1/\\mathrm{cell}$ (high);\n"
+            "k$_\\mathrm{eff}$ sits $\\sim$8-16% high (disclosed)",
+            xy=(13, 1/13*1.12), xytext=(5.0, 0.022), fontsize=7.5, color=fs_voro, ha="left",
+            arrowprops=dict(arrowstyle="->", color=fs_voro, lw=0.8))
 
 topo_leg = [Line2D([], [], marker="o", ls="", color=c, label=t) for t, c in colors.items()]
 en_leg = [Line2D([], [], marker=m, ls="", color="grey", label=f"{e} MeV") for e, m in emark.items()]
