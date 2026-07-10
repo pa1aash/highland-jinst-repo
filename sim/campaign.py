@@ -16,7 +16,7 @@ Tiered budget: pass --nevt per run; escalate specific configs by re-running with
 larger --nevt (the driver re-runs only configs below the new target).
 """
 from __future__ import annotations
-import argparse, json, os, subprocess, sys, time
+import argparse, hashlib, json, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -38,6 +38,12 @@ MAXSTEP, CUT = 0.1, 0.05
 # Delta_kappa4 for f != 0.40 -- caught in Phase-0c calibration). One control per
 # infill: f={0.2,0.3,0.4,0.5} -> t={2,3,4,5} mm.
 SOLID_THICKS = sorted({round(f * DEPTH) for f in INFILLS})   # {2,3,4,5} mm
+
+
+def seed_for(tag, base=12345):
+    """Deterministic per-config master RNG seed (emitted via /random/setSeeds so
+    every run is reproducible and the seed is recorded in the meta sidecar)."""
+    return (base + int(hashlib.sha256(tag.encode()).hexdigest()[:8], 16)) % (2 ** 31 - 1)
 
 
 def tag_lattice(topo, infill, E):
@@ -79,7 +85,8 @@ def write_macro(kind, **kw):
           f"/gun/energy {kw['E']} MeV"]
     if kind == "lattice":
         L.append(f"/mcs/gun/spotXY {CELL} mm")
-    L += [f"/analysis/setFileName {kw['out']}",
+    L += [f"/random/setSeeds {kw['seed']} 0",
+          f"/analysis/setFileName {kw['out']}",
           f"/run/printProgress {max(1, kw['nevt']//4)}",
           f"/run/beamOn {kw['nevt']}"]
     return "\n".join(L) + "\n"
@@ -132,6 +139,12 @@ def main():
     args = ap.parse_args()
     nevt = int(float(args.nevt))
     os.makedirs(RUNS, exist_ok=True)
+    # Record the code version in every run's meta sidecar (read by RunAction).
+    try:
+        os.environ.setdefault("MCS_GIT_COMMIT", subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip())
+    except Exception:
+        pass
 
     todo = jobs(args)
     if args.only:
@@ -160,17 +173,18 @@ def main():
     for kind, topo, infill, E, tag in planned:
         if done(tag, nevt):
             skipped += 1; continue
+        sd = seed_for(tag)
         if kind == "lattice":
             ensure_voxel(topo, infill)
             mac = write_macro("lattice", vox=voxel_path(topo, infill), topo=topo,
-                              infill=infill, E=E, out="__OUT__", nevt=nevt)
-            extra = f"{topo}\t{infill}\t{E}\tnevt={nevt}"
+                              infill=infill, E=E, out="__OUT__", nevt=nevt, seed=sd)
+            extra = f"{topo}\t{infill}\t{E}\tnevt={nevt}\tseed={sd}"
         elif kind == "empty":
-            mac = write_macro("empty", thick=16, E=E, out="__OUT__", nevt=nevt)
-            extra = f"empty\t-\t{E}\tnevt={nevt}"
+            mac = write_macro("empty", thick=16, E=E, out="__OUT__", nevt=nevt, seed=sd)
+            extra = f"empty\t-\t{E}\tnevt={nevt}\tseed={sd}"
         else:
-            mac = write_macro("solid", thick=infill, E=E, out="__OUT__", nevt=nevt)
-            extra = f"solid\t-\t{E}\tnevt={nevt}"
+            mac = write_macro("solid", thick=infill, E=E, out="__OUT__", nevt=nevt, seed=sd)
+            extra = f"solid\t-\t{E}\tnevt={nevt}\tseed={sd}"
         rc, wall, stuck = run_one(tag, mac, args.threads, extra)
         ran += 1
         flag = "OK" if rc == 0 else f"RC={rc}"

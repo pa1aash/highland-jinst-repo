@@ -13,6 +13,7 @@
 #include "G4RunManager.hh"
 #include "G4SystemOfUnits.hh"
 #include "G4ios.hh"
+#include "Randomize.hh"
 
 RunAction::RunAction() {
   // ROOT ntuple, MT-merged into a single file. One row per traversing primary.
@@ -68,6 +69,12 @@ void RunAction::WriteMetadataSidecar(const G4Run* run) const {
   const std::string msc_theta = envstr("MCS_MSC_THETALIMIT_DEG", "");
   const std::string msc_rf = envstr("MCS_MSC_MUHAD_RANGEFAC", "");
 
+  // Reproducibility provenance: the actual master RNG seed used (set via the
+  // macro's /random/setSeeds; default Geant4 seeding otherwise) and the code
+  // version. git_commit is passed by the campaign wrapper (MCS_GIT_COMMIT).
+  const long seed = G4Random::getTheSeed();
+  const std::string git_commit = envstr("MCS_GIT_COMMIT", "");
+
   const std::string path = std::string(am->GetFileName()) + ".meta.json";
   std::ofstream f(path);
   f << "{\n"
@@ -88,6 +95,8 @@ void RunAction::WriteMetadataSidecar(const G4Run* run) const {
     << "  \"depth_mm\": " << det->GetTargetDepth() / mm << ",\n"
     << "  \"ntile\": " << det->GetNTile() << ",\n"
     << "  \"reflective\": " << (det->GetReflective() ? 1 : 0) << ",\n"
+    << "  \"seed\": " << seed << ",\n"
+    << "  \"git_commit\": \"" << git_commit << "\",\n"
     << "  \"n_events\": " << nevt << "\n"
     << "}\n";
   f.close();
