@@ -1,108 +1,90 @@
-\documentclass[preprint,12pt]{elsarticle}
+\documentclass[a4paper,11pt]{article}
+\pdfoutput=1
 
 % ---------------------------------------------------------------------------
-% Multiple Coulomb scattering in porous / additively-manufactured low-mass
-% structures: a Geant4 study and a closed-form criterion for the validity of
-% the homogeneous (Highland) approximation.
-%
-% Manuscript skeleton (S0). Sections are stubs filled in later sessions (S11).
-% Template: elsarticle (NIM A native, JINST-portable). Venue: JINST primary.
+% Multiple Coulomb scattering in lattice and foam structures.
+% Primary venue: JINST (SISSA/IOP). This wrapper uses the official jinstpub.sty
+% (v1.1638) + JHEP.bst, both from jinst.sissa.it. The NIM A fallback wrapper is
+% main_nima.tex (elsarticle); both share the same sections/ sources.
 % ---------------------------------------------------------------------------
 
-% Full dependency stack, verified to compile together (S1; see TEXDEPS.md).
-% Load order matters: lmodern before microtype (microtype font expansion needs
-% scalable Type-1 fonts; default CM bitmaps cause a fatal pdfTeX error);
-% hyperref loaded last.
-\usepackage{lmodern}
-\usepackage{amsmath,amssymb}
-\usepackage{graphicx}
-\graphicspath{{../figs/}}
+\usepackage{xcolor}
+\usepackage{jinstpub}     % loads newtx fonts, amsmath, graphicx, natbib, hyperref
 \usepackage{booktabs}
 \usepackage{siunitx}
-\usepackage{xcolor}
 \usepackage{microtype}
-\usepackage{subcaption}
-\usepackage{lineno}
-\usepackage{url}
-\usepackage{hyperref}
+\usepackage{float}       % [H] for the appendix notation table (must not drift into the references)
+\usepackage{longtable}   % multi-page per-configuration appendix table
 
-\journal{Journal of Instrumentation (JINST)}
+\graphicspath{{../figs/}}
+
+% Last-resort interword stretch so long inline-math tokens never spill into the
+% margin (preferred over overfull hboxes).
+\emergencystretch=4em
+
+\title{\boldmath Multiple Coulomb scattering in lattice and foam detector
+structures beyond the homogeneous-slab approximation}
+% Title set per user directive (colon-free).
+
+% [AUTHOR BLOCK --- user input needed before submission: affiliation(s) and
+%  second author's e-mail. Both authors share the placeholder affiliation until
+%  the real one(s) are provided.]
+\author[a]{P.~Gang}
+\author[a]{and R.~Mendiratta}
+\affiliation[a]{TBD institution,\\ TBD address, TBD country}
+\emailAdd{palaashgang@gmail.com} % [USER: confirm corresponding e-mail]
+% \emailAdd{...} % [USER: Raunav Mendiratta's e-mail, if it should appear]
+
+\abstract{Low-mass detector structures such as 3D-printed lattices and reticulated
+carbon foams are routinely modelled, for multiple-Coulomb-scattering purposes, as
+homogeneous slabs of matched areal density. We show this approximation is only
+half-valid. In the thin-target small-angle regime the projected kink-angle distribution
+is a Gaussian scale mixture over the material line integral, so its width depends only on
+the mean traversed mass and is independent of topology, confirmed with Geant4 to better
+than $8\%$; width-based material-budget methods are therefore geometry-safe. The
+distribution shape is not protected. Porosity imprints an excess fourth cumulant
+$\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$, which Geant4 confirms to $1\%$ and which follows
+the parameter-free $N_\mathrm{eff}^{-1}$ scaling in the effective cell count set by the
+structure's chord autocovariance (fitted exponent $-0.92$). The Gaussian shape returns
+only below micron-scale cells, so printable and foam structures carry an excess kurtosis
+$\gamma_2\approx1\!-\!2.2$ at all practical proton momenta, and a homogeneous-model track fit
+through them keeps the width but gains a $1.3\!-\!1.7\times$ excess of large-angle kinks and
+up to $2.35\times$ the track loss. The excess fourth cumulant is a charged-particle analogue
+of X-ray dark-field contrast.}
+
+\keywords{Detector modelling and simulations I (interaction of radiation with matter,
+interaction of photons with matter, interaction of hadrons with matter, etc);
+Particle tracking detectors; Detector design and construction technologies and
+materials}
+
+% \arxivnumber{XXXX.XXXXX} % [fill in after arXiv submission]
 
 \begin{document}
-
-\begin{frontmatter}
-
-\title{Multiple Coulomb scattering in porous and additively-manufactured
-low-mass structures: a Geant4 study and a closed-form criterion for the
-validity of the homogeneous (Highland) approximation}
-
-\author[inst1]{Palaash Gang}
-\author[inst1]{et al.}
-\affiliation[inst1]{organization={TBD},
-            country={TBD}}
-
-\begin{abstract}
-% Lead framing: BOUNDARY-PRIMARY; broad-failure, KURTOSIS-scoped (width holds),
-% recovery-scale-honest. S6 Stage-2: energy-universal SC2 (200+500 MeV) + c_homog via
-% gamma2, Geant4-validated at foam scale (0.2 mm, rect; gyroid geometry-resolution-
-% limited). See homog_boundary.md, transport_vs_g4.md, DECISION_LOG.md.
-For thin two-phase targets in the small-angle regime, the projected
-multiple-Coulomb-scattering kink-angle distribution of a structured component
-depends on its geometry only through the distribution of beam-direction material
-line-integrals --- a Gaussian scale mixture over traversed mass. The distribution
-\emph{width} is therefore geometry-blind (Highland-invariant; we confirm
-$\kappa_2^\mathrm{struct}/\kappa_2^\mathrm{solid@f\!L}=1.00$ to $<\!8\%$), but its
-\emph{shape} is not: the porosity imprints an excess fourth cumulant
-$\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$ that scales as $N_\mathrm{eff}^{-1}$ with an
-effective cell count $N_\mathrm{eff}=f(1-f)L^2/\mathrm{Var}(t)$. We confirm this law
-against full Geant4 transport across five lattice/foam topologies, energy-universally
-(fitted exponent $-0.98\,[-1.05,-0.91]$ at 200 and \SI{500}{MeV}). We then distinguish
-\emph{two} boundaries. The straight-chord (line-integral) approximation for
-$\mathrm{Var}(t)$ holds below
-$c_\mathrm{break}(p)\approx 5\!-\!7\,y_\mathrm{rms}(p)\propto 1/(\beta c p)$, set by the
-lateral-scattering scale and Geant4-confirmed at \SI{100}{MeV} (break ratio
-$\le\!1.3\%$; onset rectilinear $\sim\!\SI{560}{\micro\metre}$, gyroid
-$\sim\!\SI{380}{\micro\metre}$). But the boundary for the angular-distribution
-\emph{shape} --- the cell below which the excess kurtosis $\gamma_2\!\to\!0$ and the
-Gaussian (homogeneous) model is recovered --- is far finer:
-$c_\mathrm{homog}\!\sim\!\si{\micro\metre}$, two-to-three orders of magnitude below
-$c_\mathrm{break}$ and below every 3D-printable and detector-foam scale. Consequently,
-for 3D-printed lattices and detector carbon foams
-($\sim\!100\!-\!\SI{500}{\micro\metre}$ pores) the structure imprints a substantial,
-$N_\mathrm{eff}$-governed excess kurtosis ($\gamma_2\!\sim\!1\!-\!2.2$, Geant4-measured
-at the printable \SI{2.5}{mm} cell across topologies and confirmed at a \SI{0.2}{mm}
-foam-scale cell for the rectilinear lattice) that the homogeneous model cannot
-reproduce and the line-integral scale mixture predicts --- across \emph{all} practical
-proton momenta ($\gtrsim\!\SI{100}{MeV}$). The Gaussian-shape approximation returns
-only for cells below $\sim\!\si{\micro\metre}$ or momenta of order tens of \si{MeV},
-both outside the practical detector regime. Thus any scattering-sensitive measurement
-through printed lattices or detector foam carries a structure-induced non-Gaussian
-angular tail that the homogeneous model misses --- a correction, not a smearable detail.
-\textit{[Draft; finalized in S11.]}
-\end{abstract}
-
-\begin{keyword}
-multiple Coulomb scattering \sep Highland formula \sep additive manufacturing
-\sep low-mass structures \sep Geant4 \sep scale mixture \sep material budget
-\end{keyword}
-
-\end{frontmatter}
-
-\linenumbers
+\maketitle
+\flushbottom
 
 \input{sections/01_introduction}
 \input{sections/02_theory}
 \input{sections/03_targets_metrology}
 \input{sections/04_simulation}
 \input{sections/05_results}
-\input{sections/06_affordability}
+\input{sections/impact}
+\input{sections/channel}
 \input{sections/07_discussion}
 \input{sections/08_conclusions}
 
-\section*{Acknowledgements}
-% Placeholder.
+% \acknowledgments
+% [ACKNOWLEDGEMENTS: user input needed --- uncomment \acknowledgments above and add
+%  the text (funding, computing resources, colleagues).]
+% [OPTIONAL, gated on user approval --- code availability statement, e.g.:
+%  "The simulation, analysis, and figure code supporting this study is available
+%   at <repository URL>."]
 
-\bibliographystyle{elsarticle-num}
+\appendix
+\input{sections/appendix_notation}
+\input{sections/appendix_configs}
+
+\bibliographystyle{JHEP}
 \bibliography{references}
 
 \end{document}

@@ -1,4 +1,7 @@
 {
+  "em_physics": "option4",
+  "msc_thetalimit_deg": "",
+  "msc_muhad_rangefac": "",
   "material": "PLA",
   "thickness_mm": 4,
   "density_g_cm3": 1.24,
@@ -10,8 +13,11 @@
   "topology": "",
   "infill": 0,
   "cell_mm": 2.5,
+  "tilt_deg": 0,
   "depth_mm": 4,
   "ntile": 3,
   "reflective": 0,
+  "seed": 1335220254,
+  "git_commit": "",
   "n_events": 10000000
 }

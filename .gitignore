@@ -109,3 +109,8 @@ data/runs/CAMPAIGN_LOG.tsv
 data/analysis/e2_results.json
 figs/fig_neff_collapse_campaign.pdf
 data/runs/CAMPAIGN_QC.md
+
+# Built fallback manuscript + regenerable packaging + figure previews
+paper/main_nima.pdf
+SUBMISSION/
+figs/preview/

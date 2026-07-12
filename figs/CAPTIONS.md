@@ -1,7 +1,8 @@
-# figs/CAPTIONS.md — S8 draft captions (final numbers, corrected broad-failure direction)
+# figs/CAPTIONS.md — S8 draft captions (SUPERSEDED)
 
-Draft captions for the S8 publication figure set. Wire into the manuscript in S9–S11.
-Filenames are the `.pdf` in `figs/`; source scripts in `figs/src/` (shared style `figstyle.py`).
+SUPERSEDED (2026-07-11): the authoritative captions now live in the manuscript sections
+(`paper/sections/*.tex`), and the per-figure change history in `docs/FIGURE_CHANGELOG.md`.
+Kept for the S8 record only.
 
 ---
 
@@ -32,12 +33,14 @@ adjacent to Fig. 4 it makes the width-blind / kurtosis-sensitive contrast immedi
 **Fig. 4 — The kurtosis collapse (`fig_neff_collapse_2energy.pdf`, Result 2 / SC2).**
 The geometry-induced collapse variable $C=\Delta\kappa_4/[3a_\mathrm{eff}^2 f(1-f)L^2]$ vs the
 as-built $N_\mathrm{eff}=f(1-f)L^2/\mathrm{Var}(t)$ for the 200+500 MeV campaign. Points fall on
-the **derived** (parameter-free) line $C=N_\mathrm{eff}^{-1}$; the OLS fit (primary) gives a
-slope $-0.98\,[-1.05,-0.91]$, the WLS (secondary, low-$N_\mathrm{eff}$-weighted) is shown for
-contrast. Bootstrap $\Delta\kappa_4$ CIs ($\sim$10–30%) are drawn; the periodic lattices have
-cell-independent (topology-fixed) $N_\mathrm{eff}\sim$2–5 while the stochastic Voronoi spans high
-$N_\mathrm{eff}$ with a disclosed $\sim$8–16% $k_\mathrm{eff}$ elevation; diamond is the
-$\gamma_2\to0$ ($N_\mathrm{eff}\to\infty$) consistency corner (faint, excluded from the slope).
+the **derived** (parameter-free) line $C=N_\mathrm{eff}^{-1}$; the seeded-campaign OLS fit gives
+slope $-0.916\,[-0.953,-0.880]$ (WLS $-0.924$, in agreement), with the parameter-free $-1$
+recovered in closure (mean $C\,N_\mathrm{eff}=1.01$; law closes to $k_\mathrm{eff}=1.00\pm0.01$
+on the measured path variance). Bootstrap $\Delta\kappa_4$ CIs ($\sim$10–30%) are drawn; the
+periodic lattices have cell-independent (topology-fixed) $N_\mathrm{eff}\sim$2–5 while the
+stochastic Voronoi spans high $N_\mathrm{eff}$, its $f=0.50$ pair pulled to $C\,N_\mathrm{eff}=
+1.22/1.26$ (straight-chord idealisation); diamond and the four window-clipped thin Voronoi
+points are faint, excluded from the slope.
 
 **Fig. 5 — Validity-boundary map (`fig_boundary_map.pdf`).**
 The line-integral boundary $c_\mathrm{break}(p)$ (Geant4-confirmed at 100 MeV to $\le$1.3%;

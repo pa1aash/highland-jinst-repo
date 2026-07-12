@@ -50,3 +50,19 @@ periodic / 3e6 voronoi) are **3–10× under** these — adequate for width inva
 per-config consistency, under-powered for the tight collapse-exponent CI (expected).
 Full-stat re-derivation + the never-run 1000 MeV campaign are the first post-sign-off
 compute increment (M3 also extends this).
+
+## P7-era seeded replication: foam-scale spotcheck (2026-07-11)
+
+Foam voxel fields regenerated (`geom/make_foam_voxels.py`; deterministic: rect res8
+chord-realised f = 0.3653 and straight-chord gamma2 = 2.3006 match the committed record
+exactly) and the 0.2 mm / 200 MeV spotcheck re-run at 1e7 protons per point
+(`data/analysis/foam_spotcheck.json`, seeded).
+
+| Quantity (rect res8) | Committed (transport_vs_g4.md) | Replicated | Verdict |
+|---|---|---|---|
+| gamma2 (Geant4) | 1.965 +/- 0.068 | 1.923 +/- 0.071 | PASS (0.6 sigma) |
+| wandering/straight ratio | 0.854 (vs transport 0.868) | 0.836 +/- 0.031 | PASS (0.6 sigma; 1.0 sigma from transport) |
+
+Gyroid res4->res8 remains voxel-unstable (0.627 -> 0.829), consistent with the committed
+"geometry-resolution-limited, needs res16+" status; the paper quotes only the rectilinear
+point. Manuscript digits stay on the committed record (no change).

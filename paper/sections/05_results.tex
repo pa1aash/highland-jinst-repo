@@ -1,36 +1,55 @@
 % =====================================================================
-% RESULTS  --  S9 prose SCAFFOLD. Every number sourced inline (% SOURCE) for the user's
-% checking; strip before final. Framing locks: width-blind / kurtosis-sensitive contrast
-% first; OLS-primary + both estimators; confirmation-not-measurement; broad-failure
-% kurtosis-scoped + recovery-honest + rect-anchored.
+% RESULTS. Every number sourced inline (% SOURCE) for the user's checking; the
+% comments are stripped from the submission tarball. Framing locks: width-blind /
+% kurtosis-sensitive contrast first; OLS-primary + both estimators;
+% confirmation-not-measurement; recovery-scoped foam-failure statements.
 % =====================================================================
 \section{Results}
 \label{sec:results}
 
+Throughout this section we write $\kappa_2^\mathrm{struct}$ for the second cumulant of
+the structured target and $\kappa_2^\mathrm{solid}$ for that of its solid control at
+matched areal density $\langle t\rangle=fL$ (Section~\ref{sec:targets}).
+
 % ---------------------------------------------------------------------
 \subsection{Validation of the engine and the transport tool}
 \label{sec:validation}
-The homogeneous-slab width reproduces the Highland reference: the tail-robust core width
-relative to $\theta_0$ at the headline \SI{16}{mm} slab is
-$-3.07/-3.65/-3.31\%$ at $200/500/\SI{1000}{MeV}$, a few-percent, step-converged physical
-offset (verified maximum-step-independent), not a step or cut artifact
-(Fig.~\ref{fig:validation}a).
+The homogeneous-slab width reproduces the Highland reference. The tail-robust core width
+relative to $\theta_0$ at the headline \SI{16}{mm} slab is $-3.07\%$ at \SI{200}{MeV},
+$-3.65\%$ at \SI{500}{MeV}, and $-3.31\%$ at \SI{1000}{MeV}: a few-percent, step-converged
+physical offset, verified to be independent of the maximum step, not a step or cut
+artifact.
 % SOURCE: VALIDATION.md s4 (headline residuals); STATE.md
 The transport-aware ray-tracer reproduces full Geant4 $\Delta\kappa_4$ at the validation
-cells (rectilinear and gyroid, $2.5/1.0/\SI{0.5}{mm}$, \SI{200}{MeV}) within the Geant4
-bootstrap CI, with $\mathrm{Var}(t_\mathrm{act})$ agreeing to $\le\!1.1\%$
-(Fig.~\ref{fig:validation}b).
-% SOURCE: data/analysis/transport_vs_g4.md (max |dVar|=1.1%, dk4_TA in CI all 6 cells)
+cells (rectilinear and gyroid; $2.5$, $1.0$ and \SI{0.5}{mm} cells; \SI{200}{MeV}) within
+the Geant4 bootstrap confidence intervals, with the wandering path-length variance
+$\mathrm{Var}(t_\mathrm{act})$ agreeing to $\le\!1.1\%$ (Figure~\ref{fig:validation}). At the
+\SI{0.2}{mm} foam-scale cell, inside the foam and print pore band, the rectilinear check
+gives a wandering/straight chord-variance ratio of $0.854$ against a transport prediction
+of $0.868$.
+% SOURCE: data/analysis/transport_vs_g4.md (max |dVar|=1.1%, dk4_TA in CI all 6 cells;
+%   committed record: gamma2 1.965+/-0.068, ratio 0.854 vs 0.868). Fresh seeded
+%   replication 2026-07-11 (foam_spotcheck.json): gamma2 1.923+/-0.071, ratio
+%   0.836+/-0.031 -- consistent within CI; quoted digits stay on the committed record.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.95\linewidth]{fig_validation.pdf}
-  \caption{[draft caption --- see figs/CAPTIONS.md] (a) Highland width validation: the core
-  width relative to $\theta_0$ at the \SI{16}{mm} slab is a few-percent physical offset at
-  all energies. (b) The transport-aware ray-tracer reproduces full Geant4 $\Delta\kappa_4$
-  (rectilinear, gyroid; $2.5/1.0/\SI{0.5}{mm}$; Geant4 95\% CIs shown) along $y=x$, with the
-  \SI{0.2}{mm} rectilinear foam-scale in-band check (break ratio $0.854$ vs transport
-  $0.868$, $\gamma_2^\mathrm{G4}=1.97$) marked.}
+  \includegraphics[width=\linewidth]{fig_validation.pdf}
+  \caption{Engine and transport-tool validation. (a) Solid-slab Highland check:
+  the tail-robust core-width residual $\sigma_\mathrm{core}/\theta_0-1$ against
+  control-slab thickness $t$, for \SI{200}{}, \SI{500}{} and \SI{1000}{MeV} (marker
+  fill encodes energy). The offset is a flat few percent at every thickness and
+  energy, step-converged (verified independent of the maximum step), not a
+  thickness- or step-dependent artefact; the \SI{16}{mm} headline values are
+  annotated. (b) Transport-aware ray-tracer against full Geant4 for the
+  geometry-induced $\Delta\kappa_4$ at the validation cells (rectilinear and gyroid;
+  \SI{2.5}{}, \SI{1.0}{}, \SI{0.5}{mm}; \SI{200}{MeV}), each point labelled by its
+  cell size in millimetres; error bars are Geant4 bootstrap 95\% confidence
+  intervals and the line is $y=x$. Inset: at the finer \SI{0.2}{mm} foam-scale cell,
+  below this range, the floor-free wandering/straight chord-variance ratio
+  $\mathrm{Var}(t_\mathrm{act})/\mathrm{Var}(t_\mathrm{str})$ (rectilinear), Geant4
+  ($0.854$, with its bootstrap uncertainty) against the transport prediction
+  (line, $0.868$).}
   \label{fig:validation}
 \end{figure}
 
@@ -38,171 +57,269 @@ bootstrap CI, with $\mathrm{Var}(t_\mathrm{act})$ agreeing to $\le\!1.1\%$
 \subsection{The width is geometry-blind (Result~1)}
 \label{sec:width}
 The second cumulant of a structured target equals that of its equal-mean-material solid
-control. Across all five topologies, four infills and both energies,
-$\kappa_2^\mathrm{struct}/\kappa_2^\mathrm{solid@fL}=1.00$ with a maximum deviation of
-$7.9\%$ (Fig.~\ref{fig:width_invariance}).
-% SOURCE: data/analysis/e2_results_combined.json (f_width/f_designed = kappa2 ratio:
-%   min 0.957, max 1.079, max dev 7.9%, resolved non-diamond configs)
+control. Across all five topologies, four infills, and three energies (the \SI{1000}{MeV}
+campaign covers the three periodic families),
+$\kappa_2^\mathrm{struct}/\kappa_2^\mathrm{solid}=1.00$ with a maximum deviation of
+$7.9\%$ (Figure~\ref{fig:width_invariance}).
+% SOURCE: data/analysis/e2_results_combined.json + e2_results_m3_1000.json (width ratios:
+%   200/500 min 0.957 max 1.079 -> max dev 7.9%; 1000 MeV periodic 0.958-1.003)
+The percent-level spread within the envelope is not statistical (the sampling error
+on the ratio is below $0.1\%$ at the campaign statistics) and is not a width-law
+violation: it tracks the realised mean line-integral of the as-built voxel field.
+The largest deviation, the Voronoi $f=0.30$ ratio of $1.080$, equals the as-built
+$\langle t\rangle/(fL)=1.079$ measured from the same run's path lengths, and the
+rectilinear ratios follow their under-rendered strut fill in the same way with a
+residual at the percent level. The width is blind to the geometry given the
+realised mean material; the envelope reflects as-built-versus-nominal fill of the
+voxelised targets.
+% SOURCE: data/analysis/pt_hist.json (mean_t_over_fL: voronoi_f30 1.0787 vs width
+%   ratio 1.080; rectilinear f20 0.972 vs 0.955-0.960)
 The distribution width therefore carries no geometry information beyond the mean traversed
-mass --- the channel exploited by material-budget MCS imaging
-(Sec.~\ref{sec:intro})\,---\,and it is the distribution \emph{shape}, not the width, that
-acquires the geometry signature established below.
+mass, the channel exploited by material-budget MCS imaging (Section~\ref{sec:intro}). It is the
+distribution shape, not the width, that acquires the geometry signature established
+below.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.7\linewidth]{fig_width_invariance.pdf}
-  \caption{[draft caption] Result~1: the scattering width is geometry-blind.
-  $\kappa_2^\mathrm{struct}/\kappa_2^\mathrm{solid@fL}$ is $1.00$ to a maximum deviation of
-  $7.9\%$ across all topologies, infills and both energies (shaded $\pm8\%$ band).}
+  \includegraphics[width=\linewidth]{fig_width_invariance.pdf}
+  \caption{Width invariance (Result~1). The ratio
+  $\kappa_2^\mathrm{struct}/\kappa_2^\mathrm{solid}$ for every campaign configuration
+  of all five topologies,
+  grouped by topology and, within each group, ordered by fill fraction
+  $f=0.20$--$0.50$; marker fill encodes energy. The shaded band is $\pm8\%$ about
+  unity; the largest deviation is $7.9\%$ (Voronoi $f=0.30$), which follows the
+  as-built fill of that realisation (see text). Statistical uncertainties are far
+  smaller than the markers.}
   \label{fig:width_invariance}
 \end{figure}
 
 % ---------------------------------------------------------------------
-\subsection{The scale-mixture shape law and the $N_\mathrm{eff}$ collapse (SC2)}
+\subsection{The scale-mixture shape law and the $N_\mathrm{eff}$ collapse}
 \label{sec:collapse}
 The geometry-induced kurtosis follows the line-integral scale mixture,
 $\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)\propto N_\mathrm{eff}^{-1}$. A campaign across five
-topologies and infills at two momenta collapses onto the single parameter-free law
+topologies and infills at \SI{200}{} and \SI{500}{MeV}, extended to \SI{1000}{MeV} for the
+periodic families, collapses onto the single parameter-free law
 $C\equiv\Delta\kappa_4/[3a_\mathrm{eff}^2 f(1-f)L^2]=N_\mathrm{eff}^{-1}$
-(Fig.~\ref{fig:neff_collapse}). The fitted log--log exponent (ordinary least squares, the
-primary estimator; bootstrap-propagated, Birge-inflated CI) is
-$-0.983\,[-1.052,-0.914]$ combined, $-0.951\,[-1.040,-0.866]$ at \SI{200}{MeV} and
-$-1.001\,[-1.095,-0.908]$ at \SI{500}{MeV}; all bracket $-1$ and exclude $-1/2$ and $-2$.
-% SOURCE: e2_results_combined.json / e2_results_200.json / e2_results.json exponent_fit
-The weighted least squares estimator runs shallower
-($-0.920\,[-0.976,-0.867]$ combined) because it over-weights the near-degenerate
-low-$N_\mathrm{eff}$ cluster; we report it as a secondary estimator.
-% SOURCE: e2_results_combined.json (slope_wls); STATE.md (OLS-primary decision)
-The \SI{200}{} and \SI{500}{MeV} points fall on one line --- the law is energy-universal.
+(Figure~\ref{fig:neff_collapse}). Two questions are separable here: whether the angular law $\Delta\kappa_4=3a^2\,\mathrm{Var}(t)$
+holds, and how well the single scalar $N_\mathrm{eff}$ derived from the straight-chord
+autocovariance summarises the collapse. The first is affirmative and precise: evaluated on
+each target's measured per-proton path-length variance $\mathrm{Var}(t_\mathrm{pla})$,
+the closure ratio $k_\mathrm{eff}=\Delta\kappa_4/[3a_\mathrm{eff}^2\,\mathrm{Var}(t_\mathrm{pla})]$
+is $1.00\pm0.01$ across the twenty-eight fitted configurations at both energies (periodic
+$0.999$, stochastic $1.009$); the scale-mixture identity is confirmed to the percent level.
+% SOURCE: e2_results_combined.json rows (k_eff on Var(tpla): mean 1.00+/-0.01, n=28;
+%   periodic 0.999, voronoi-fitted 1.009)
+The second is the collapse onto $N_\mathrm{eff}$. The fitted log--log exponent, with ordinary
+least squares as the primary estimator and a bootstrap-propagated, Birge-inflated confidence
+interval (the fit uncertainty scaled by the root reduced chi-square where it
+exceeds unity~\cite{birge1932}), is $-0.916\,[-0.953,-0.880]$ for the pooled 200+500 campaign;
+the weighted least squares estimator agrees ($-0.924\,[-0.959,-0.886]$), the previous
+estimator-dependence having closed with the seeded campaign. The parameter-free $-1$ is
+recovered in closure rather than in the free slope: the pooled $C\,N_\mathrm{eff}$ has
+geometric mean $1.01$, and a fit with the slope fixed at $-1$ returns intercept $0.00\pm0.01$.
+% SOURCE: e2_results_combined.json / e2_results_200.json / e2_results.json (exponent_fit,
+%   slope + slope_wls); C*N_eff geomean 1.007; forced-(-1) intercept 0.00
+The few-percent shallowness of the free slope is carried by the stochastic foam, whose
+realised path variance exceeds its straight-chord estimate at high fill (below), not by the
+periodic lattices: refitting the periodic families alone gives $-0.97$, $-0.89$ and $-1.02$
+at $200$, $500$ and \SI{1000}{MeV}, straddling $-1$, and the \SI{1000}{MeV} campaign, the one
+energy with no stochastic target, brackets $-1$ directly ($-1.016\,[-1.119,-0.914]$;
+Table~\ref{tab:collapse}). Every per-energy fit excludes $-1/2$ and $-2$.
+% SOURCE: e2_results_m3_1000.json (1000 MeV full-floor -1.016); periodic-only refits
+%   -0.958/-0.907/-1.016 at 200/500/1000 (blind refit A, geometry-cluster bootstrap)
+The \SI{200}{}, \SI{500}{}, and \SI{1000}{MeV} points fall on one line: the law is
+energy-universal across a factor of five in kinetic energy.
 With the Geant4-effective scattering power calibrated from the solid controls
-($a_\mathrm{eff}/a_\mathrm{Highland}=0.843$ at \SI{500}{MeV}), the absolute prefactor
-transfers to the structured targets at $k\approx0.99$, a check distinct from --- and weaker
-than --- the parameter-free exponent.
+($a_\mathrm{eff}/a_\mathrm{Highland}=0.843$ at \SI{500}{MeV}; $a_\mathrm{eff}$ is the
+windowed-$\kappa_2$ slope over the $t=2\!-\!\SI{16}{mm}$ controls, a variance
+calibration distinct by construction from the tail-robust core-width residuals of
+Section~\ref{sec:validation}), the absolute prefactor
+transfers to the structured targets with a pooled closure ratio
+$k_\mathrm{eff}\approx0.99$.
 % SOURCE: e2_results.json (a_eff/a=0.843; prefactor_k 0.977-0.987 across energies)
 
 % --- the dichotomy (geometric, drives the N_eff span) ---
 The span in $N_\mathrm{eff}$ realised by the campaign reflects the periodic-vs-stochastic
-dichotomy of Sec.~\ref{sec:targets}: the periodic lattices cluster at low, cell-independent
-$N_\mathrm{eff}\sim\!2\!-\!5$ (rectilinear and Schwarz-P near $2$, gyroid $\sim\!4$), while
-the stochastic Voronoi reaches high $N_\mathrm{eff}\sim\!9\!-\!17$. The high-$N_\mathrm{eff}$
-end is the small-signal corner: the deconvolved $\Delta\kappa_4$ there carries wide
-(\,$\sim\!15\!-\!30\%$\,) bootstrap CIs and the Voronoi $k_\mathrm{eff}$ sits $\sim\!8\!-\!16\%$
-above the line (disclosed, within errors); the exponent is anchored by the well-resolved
-low-to-mid-$N_\mathrm{eff}$ configs, and we make no sub-scaling claim within the
-high-$N_\mathrm{eff}$ cluster. Diamond is the $N_\mathrm{eff}\!\to\!\infty$
-($\gamma_2\!\to\!0$) consistency corner (signal $\approx0$), excluded from the fit.
-% SOURCE: STATE.md (N_eff dichotomy E1/S4; voronoi elevation, diamond corner);
-%   data/analysis/e2_results.md
-The collapse is thus a \emph{confirmation} of the central-limit-theorem-derived $-1$
-exponent, not a precision measurement of it (Sec.~\ref{sec:discussion}).
+dichotomy of Section~\ref{sec:targets}. The periodic lattices cluster at low, cell-independent
+$N_\mathrm{eff}\sim\!2\!-\!5$, with rectilinear and Schwarz-P near $2$ and the gyroid near
+$4$, while the stochastic Voronoi reaches high $N_\mathrm{eff}\sim\!9\!-\!17$. Scaling the
+periodic cell by a factor of ten, from \SI{0.5}{} to \SI{5}{mm}, confirms this
+cell-independence directly: $N_\mathrm{eff}$ does not move, and the collapse point $C$
+stays constant to $\le\!4\%$ at fixed $N_\mathrm{eff}$. It is $N_\mathrm{eff}$, not the
+cell size, that is the control parameter of the law.
+% SOURCE: analysis/m3_collapse.py -> results/M3/collapse_wide.json (D6 scale invariance, 3e6)
+The high-$N_\mathrm{eff}$ end is the small-signal corner: the deconvolved
+$\Delta\kappa_4$ there carries bootstrap confidence intervals of order
+$15\!-\!30\%$, and it is where the straight-chord $N_\mathrm{eff}$ and the realised
+geometry part company. The fitted Voronoi points run from $C\,N_\mathrm{eff}\approx0.96$ at
+$f=0.40$ to the $f=0.50$ pair at $1.22$ and $1.26$ (200 and \SI{500}{MeV};
+Figure~\ref{fig:neff_collapse}, lower panel): the straight-chord count under-predicts the
+realised path variance of the stochastic medium by up to a quarter at high fill, which lifts
+the high-$N_\mathrm{eff}$ end of the plot and shallows the free slope. This is bookkeeping in
+the summary variable, not the angular law: on the measured per-proton path variance
+$\mathrm{Var}(t_\mathrm{pla})$ the fitted Voronoi closure is
+$k_\mathrm{eff}=1.01\pm0.01$, and the four thin-target Voronoi points excluded from the fit
+close low ($k_\mathrm{eff}\approx0.84$) for the independent reason that the fixed acceptance
+window clips their heavy mixture tail.
+% SOURCE: e2_results_combined.json rows (voronoi fitted C*N_eff 0.96/1.22/1.26; k_eff on
+%   Var(tpla) fitted 1.009+/-0.013, thin 0.844); thin cut = window clipping (blind agent A/B)
+The exponent is anchored by the well-resolved low-to-mid-$N_\mathrm{eff}$
+configurations, and we make no sub-scaling claim within the high-$N_\mathrm{eff}$
+cluster. Diamond is the $N_\mathrm{eff}\!\to\!\infty$
+($\gamma_2\!\to\!0$) consistency corner with signal $\approx0$, excluded from the fit.
+% SOURCE: STATE.md (N_eff dichotomy E1/S4; diamond corner)
+The collapse is thus a confirmation of the central-limit-theorem-derived $-1$
+exponent through the closure of an exactly-holding law, not a precision measurement of the
+free slope (Section~\ref{sec:discussion}).
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.82\linewidth]{fig_neff_collapse_2energy.pdf}
+  \includegraphics[width=0.78\linewidth]{fig_neff_collapse_3energy.pdf}
   \caption{The $N_\mathrm{eff}^{-1}$ collapse of the geometry-induced excess fourth
-  cumulant. Plotting $C=\Delta\kappa_4/[3a_\mathrm{eff}^2 f(1-f)L^2]$ against
-  $N_\mathrm{eff}$ folds out the known $(a,f,L)$ prefactor; all topologies at both
-  \SI{200}{} and \SI{500}{MeV} fall on the parameter-free \emph{derived} line
-  $C=N_\mathrm{eff}^{-1}$. OLS (primary) exponent $-0.983\,[-1.052,-0.914]$; WLS
-  (secondary, low-$N_\mathrm{eff}$-weighted) $-0.920$. Bootstrap CIs shown; the stochastic
-  Voronoi elevation is visible (not smoothed); diamond (faint) is the
-  $N_\mathrm{eff}\!\to\!\infty$ consistency corner, excluded from the fit.}
+  cumulant: $C=\Delta\kappa_4/[3a_\mathrm{eff}^2 f(1-f)L^2]$ against $N_\mathrm{eff}$ for
+  all topologies at \SI{200}{} and \SI{500}{MeV} and the periodic families at
+  \SI{1000}{MeV}, with marker fill encoding energy and error bars the bootstrap 95\%
+  confidence intervals. Points at the same $N_\mathrm{eff}$ are offset by $\pm5\%$
+  in $x$ to separate the energies ($N_\mathrm{eff}$ itself is energy-independent).
+  The black line is the derived, parameter-free
+  $C=N_\mathrm{eff}^{-1}$; the grey dashed line is the pooled (200+500) OLS fit,
+  slope $-0.916$. Drawn faint and excluded from the fit: diamond (the consistency corner; its
+  $f\geq0.4$ points at $N_\mathrm{eff}\approx45$ lie beyond the plotted range) and the
+  four thin-target Voronoi points ($f=0.20,0.30$ at both energies), whose heavy mixture tail
+  the fixed acceptance window clips. The lower panel shows the same points as
+  $C\,N_\mathrm{eff}$ (unity when the law holds) with the pooled-fit 95\% CI band.}
   \label{fig:neff_collapse}
 \end{figure}
 
+\begin{table}[t]
+  \centering
+  \caption{The $N_\mathrm{eff}^{-1}$ collapse exponent per energy from the seeded campaign.
+  OLS is the primary estimator with a Birge-inflated bootstrap 95\% CI. Every energy excludes
+  $-1/2$ and $-2$. The \SI{200}{} and \SI{500}{MeV} free fits run a few percent shallow of
+  $-1$, an effect the stochastic Voronoi targets carry (their realised path variance exceeds
+  the straight-chord estimate at high fill); the \SI{1000}{MeV} campaign covers the periodic
+  families only, so its $N_\mathrm{eff}$ span is the periodic cluster and its fit brackets
+  $-1$. The four thin-target Voronoi points (window-clipped mixture tail) are excluded from
+  every fit and shown faint in Figure~\ref{fig:neff_collapse}.}
+  \label{tab:collapse}
+  \small
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    Energy [MeV] & OLS exponent & 95\% CI & $n_\mathrm{pts}$ & $R^2$ & $N_\mathrm{eff}$ range \\
+    \midrule
+    200            & $-0.921$ & $[-0.968,-0.873]$ & 14 & 0.992 & 2.1--12.6 \\
+    500            & $-0.911$ & $[-0.970,-0.853]$ & 14 & 0.988 & 2.1--12.6 \\
+    1000           & $-1.016$ & $[-1.119,-0.914]$ & 12 & 0.989 & 2.1--5.6 \\
+    200+500 pooled & $-0.916$ & $[-0.953,-0.880]$ & 28 & 0.990 & 2.1--12.6 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 % ---------------------------------------------------------------------
-\subsection{The homogeneous-approximation validity boundary}
+\subsection{The validity boundaries of the homogeneous approximation}
 \label{sec:break}
 The homogeneous (Highland) approximation treats a porous component as a uniform slab of its
 mean areal density, predicting a purely Gaussian kink-angle core ($\Delta\kappa_4 = 0$). It
-is accurate only while multiple-Coulomb wandering carries the proton across \emph{many}
+is accurate only while multiple-Coulomb wandering carries the proton across many
 internal cells over the target depth, so that every trajectory accumulates the same mean
 material and the line-integral fluctuations average out. It fails once the cell is coarse
 enough that the proton resolves individual chords: the spread in traversed mass then
 survives and imprints the geometry-induced excess kurtosis
 $\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$. We locate the crossover with the transport-aware
 ray-tracer and define the line-integral break as the cell where the wandering chord
-variance has fallen $10\%$ below the straight-chord value. The resulting boundary is
+variance has fallen $10\%$ below the straight-chord value (sweep at $f=0.40$). The
+resulting boundary is
 \begin{equation}
-  c_\mathrm{break}(p)\;\approx\;5\!-\!7\;y_\mathrm{rms}(p),\qquad
-  y_\mathrm{rms}(p)=\tfrac{L}{\sqrt{3}}\,\theta_0(p)\;\propto\;\frac{1}{\beta c p},
+  c_\mathrm{break}\;\approx\;5\!-\!7\;y_\mathrm{rms},\qquad
+  y_\mathrm{rms}=\sqrt{a L^3/3}=\tfrac{L}{\sqrt{3}}\,\theta_0(L)\;\propto\;\frac{1}{\beta c p},
   \label{eq:cbreak}
 \end{equation}
-giving $c_\mathrm{break}=559/260/111/\SI{62}{\micro\metre}$ (rectilinear) and
-$376/183/76/\SI{44}{\micro\metre}$ (gyroid) at $p=100/200/500/\SI{1000}{MeV}$
-(Fig.~\ref{fig:boundary_map}).
+where $y_\mathrm{rms}$ is the RMS lateral multiple-scattering displacement
+accumulated over the full target depth $L$ traversed as solid ($\theta_0(L)$
+is the solid-PLA width at thickness $L$, the conservative wander scale), and the
+multiplier is set by the
+topology ($\approx\!7$ for the sharp-strut rectilinear lattice, $\approx\!5$ for the
+smooth gyroid). This gives $c_\mathrm{break}=559/260/111/\SI{62}{\micro\metre}$
+(rectilinear) and $376/183/76/\SI{44}{\micro\metre}$ (gyroid) at kinetic energies
+$E=100/200/500/\SI{1000}{MeV}$ (Figure~\ref{fig:boundary}b).
+% SOURCE: analysis/break_map.py (y_rms_solid = sqrt(A(p) L^3/3), full-depth solid);
+%   data/analysis/e0_break.json (cell_break_mm / y_rms_solid_mm; ratios 7.2-7.4, 4.9-5.1)
 % SOURCE: data/analysis/e0_break.json (cell_break_mm); STATE.md
 This is the boundary for the line-integral approximation to the path-length variance, not
-the cell below which the homogeneous (Gaussian) \emph{shape} is recovered: at
+the cell below which the homogeneous (Gaussian) shape is recovered: at
 $c_\mathrm{break}$ the geometry-induced excess kurtosis is still $\sim\!90\%$ of its maximum.
 
-\paragraph{The homogeneous-shape boundary $c_\mathrm{homog}$ is far finer.}
-What governs whether the homogeneous \emph{shape} holds is the excess kurtosis itself,
-$\gamma_2 = 3\,\mathrm{Var}(t_\mathrm{act})/\langle t\rangle^2$. Computed with the same
+\paragraph{The homogeneous-shape boundary $c_\mathrm{homog}$ is far finer}
+What governs whether the homogeneous shape holds is the geometry excess kurtosis
+itself, $\gamma_2 = \Delta\kappa_4/\kappa_2^2 = 3\,\mathrm{Var}(t_\mathrm{act})/\langle
+t\rangle^2$ (the intrinsic single-scattering part is subtracted throughout). Computed with the same
 transport tool, $\gamma_2$ stays pinned at its geometry maximum
 ($\gamma_2\!\approx\!2.2$ rectilinear, $1.2$ gyroid at $f=0.4$) for every cell down to the
-lateral-wandering scale $y_\mathrm{rms}$ (tens of \si{\micro\metre}), and only then falls
+lateral-wandering scale $y_\mathrm{rms}$ of tens of \si{\micro\metre}, and only then falls
 toward zero. Defining $c_\mathrm{homog}(p)$ where $\gamma_2$ crosses a stated small
-threshold ($\gamma_2=0.1$) places it at the \si{\micro\metre} scale --- two-to-three orders
-of magnitude below $c_\mathrm{break}$ and below every printable and detector-foam feature
-(Fig.~\ref{fig:boundary}, Fig.~\ref{fig:boundary_map}). This broad failure is physical, not a
+threshold ($\gamma_2=0.1$; the band drawn in Figure~\ref{fig:boundary}b spans the
+defining threshold from $1$ to $0.1$) places it at or below the \si{\micro\metre}
+scale, two-to-three
+orders of magnitude below $c_\mathrm{break}$ and below every printable and detector-foam
+feature (Figure~\ref{fig:boundary}); the crossing is only weakly bracketed by the feasible
+transport sweep, and the conclusion is robust to the exact threshold. This broad failure is physical, not a
 transport-step or sample-size artifact: at fine cells $\gamma_2$ is stable to $<\!5\%$
 across a factor of three in step size and a factor of two in sample count.
 % SOURCE: data/analysis/homog_boundary.md (C2 cell_homog ~um; C3 numerical-floor check)
-The failure is specific to the distribution \emph{shape}; the width remains geometry-blind
+The failure is specific to the distribution shape; the width remains geometry-blind
 (Result~1), so $\kappa_2$/width-based measurements are unaffected.
 
-\paragraph{Geant4 confirmation at the printable and foam scales (rect-anchored).}
+\paragraph{Geant4 confirmation at the printable and foam scales}
 The shape failure is measured, not extrapolated, at scales Geant4 can resolve. At the
 printable \SI{2.5}{mm} cell, full Geant4 gives $\gamma_2 = \Delta\kappa_4/\kappa_2^2 \approx
 2.2$ (rectilinear) and $1.2$ (gyroid) at both \SI{200}{} and \SI{500}{MeV},
 momentum-independent and matching the transport tool to $\le\!9\%$.
 % SOURCE: data/analysis/homog_boundary.md (C1)
 At a \SI{0.2}{mm} foam-scale cell (\SI{200}{MeV}, rectilinear, voxel resolution chosen to
-keep the Geant4 step above the multiple-scattering floor), Geant4 measures $\gamma_2 = 1.97$
---- a substantial homogeneous-shape failure deep in the foam band --- with a
-wandering/straight chord-variance ratio of $0.85$ matching the transport prediction
-($0.87$) to $\sim\!1.5\%$.
-% SOURCE: data/analysis/foam_spotcheck.json; transport_vs_g4.md (foam section)
+keep the Geant4 step above the multiple-scattering floor), Geant4 measures $\gamma_2 = 1.97$,
+a substantial homogeneous-shape failure deep inside the foam and print pore band, with the
+wandering/straight chord-variance ratio matching the transport prediction to $1.6\%$
+(Section~\ref{sec:validation}).
+% SOURCE: transport_vs_g4.md (foam section; committed record gamma2 1.965, ratio 0.854 vs
+%   0.868 = 1.6%; quoted once, in the validation subsection). foam_spotcheck.json now holds
+%   the 2026-07-11 seeded replication (gamma2 1.923+/-0.071, ratio 0.836+/-0.031, within CI).
 For the smooth TPMS no voxel resolution simultaneously resolves the geometry and keeps the
 step above the multiple-scattering floor, so the gyroid foam-scale point is
-geometry-resolution-limited (consistent with, but not converged to, the transport value);
-the rectilinear strut lattice provides the clean in-band confirmation, and the precise
-$c_\mathrm{homog}$ rests on the transport tool, Geant4-validated at \SI{2.5}{mm} (both
-topologies) and at \SI{0.2}{mm} (rectilinear).
+geometry-resolution-limited (consistent with, but not converged to, the transport value).
+The rectilinear strut lattice provides the clean confirmation inside the pore band, and the
+precise $c_\mathrm{homog}$ rests on the transport tool, Geant4-validated at \SI{2.5}{mm}
+(both topologies) and at \SI{0.2}{mm} (rectilinear).
 % INTEGRITY / framing lock: RECT-ANCHORED foam-scale claim; gyroid is model-predicted with
-%   the tool validated in-band. Do NOT state a flat "foams fail" without this qualification.
+%   the tool validated at the 0.2 mm rectilinear cell. Do NOT state a flat "foams fail"
+%   without this qualification.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.82\linewidth]{fig_boundary_map.pdf}
-  \caption{[draft caption --- see figs/CAPTIONS.md] The line-integral boundary
-  $c_\mathrm{break}(p)$ (Geant4-confirmed at \SI{100}{MeV}) and the far finer
-  homogeneous-shape boundary $c_\mathrm{homog}(p)\!\sim\!\si{\micro\metre}$
-  (transport-derived) vs proton energy. The detector-foam + print pore band
-  ($\sim\!100\!-\!\SI{500}{\micro\metre}$) lies entirely on the failing side at all
-  practical momenta; the homogeneous shape recovers only for $\sim\!\si{\micro\metre}$
-  cells / tens of \si{MeV}. The shaded $c_\mathrm{homog}$ band shows the MSC limitation on
-  its precise location (Sec.~\ref{sec:discussion}).}
-  \label{fig:boundary_map}
-\end{figure}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=0.82\linewidth]{fig_homog_boundary.pdf}
-  \caption{The homogeneous-approximation \emph{shape} boundary at \SI{200}{MeV}. The
-  geometry excess kurtosis $\gamma_2$ (transport tool; rectilinear, gyroid) stays at its
-  geometry maximum for every cell coarser than the lateral-wandering scale and falls to zero
-  only at the \si{\micro\metre} scale ($c_\mathrm{homog}$), far below the line-integral
-  boundary $c_\mathrm{break}$ and below the entire detector-foam and printable band (shaded),
-  which therefore sits wholly on the failing side. Squares: full Geant4 at the \SI{2.5}{mm}
-  printable cell (both topologies) and the \SI{0.2}{mm} foam-scale cell (rectilinear). The
-  qualitative failure is MSC-robust: the Geant4 foam-scale $\gamma_2$ is $1.97$ (WentzelVI)
-  vs $0.90$ (Urban), both far above the homogeneous $\gamma_2=0$.}
+  \includegraphics[width=\linewidth]{fig_boundary.pdf}
+  \caption{The validity boundaries of the homogeneous approximation. Both panels
+  place cell size on the vertical axis, on independent ranges set by each panel's
+  data (the axes are not co-registered). (a) Geometry excess kurtosis
+  $\gamma_2$ against cell size
+  (transport tool, \SI{200}{MeV}; the sweep reaches \SI{5}{\micro\metre}), with
+  full-Geant4 anchors (open markers) at the \SI{2.5}{mm} printable cell (both
+  topologies, agreement $\leq9\%$) and the \SI{0.2}{mm} foam-scale cell
+  (rectilinear); $\gamma_2=0$ (the left axis) is the homogeneous prediction.
+  (b) The two boundaries against proton kinetic energy:
+  $c_\mathrm{break}\approx5\!-\!7\,y_\mathrm{rms}$, below which the straight-chord
+  $\mathrm{Var}(t)$ needs the transport correction (open markers: the \SI{100}{MeV}
+  Geant4-confirmed onsets), and the far finer homogeneous-shape boundary
+  $c_\mathrm{homog}$ (grey band: $\gamma_2$ threshold $1\rightarrow0.1$,
+  transport-derived, rectilinear; the gyroid $\gamma_2=0.1$ crossing is likewise
+  sub-micron). The $100\!-\!\SI{500}{\micro\metre}$ foam and print pore band
+  (shading, both panels) lies at least two orders of magnitude above
+  $c_\mathrm{homog}$ at every energy, so practical structures are non-Gaussian at
+  all practical proton energies. WentzelVI physics throughout; the foam-scale
+  MSC-model systematic is shown in Figure~\ref{fig:systematics}b.}
   \label{fig:boundary}
 \end{figure}
 
-\paragraph{Geant4 confirmation of $c_\mathrm{break}$.}
+\paragraph{Geant4 confirmation of $c_\mathrm{break}$}
 The line-integral boundary is likewise not extrapolated: at \SI{100}{MeV} full Geant4
 brackets the break directly. On the floor-free observable
 $\mathrm{Var}(t_\mathrm{act})/\mathrm{Var}(t_\mathrm{str})$ the break ratio reproduces the
@@ -210,5 +327,105 @@ transport prediction to $\le\!1.3\%$ at every cell, the onset (ratio $=0.90$) fa
 predicted cell for both topologies (rectilinear $\sim\!\SI{0.56}{mm}$, gyroid
 $\sim\!\SI{0.38}{mm}$), and the observable is step-regime stable.
 % SOURCE: data/analysis/transport_vs_g4.md (100 MeV confirmation, <=1.3%, step-stable)
-The absolute boundary is threshold-dependent (Sec.~\ref{sec:discussion}); its existence and
+The absolute boundary is threshold-dependent (Section~\ref{sec:discussion}); its existence and
 location are robust and Geant4-confirmed.
+
+\subsection{Orientation dependence}
+\label{sec:orientation}
+The results above are for normal incidence; a structured target in a real detector is tilted by some incidence angle $\alpha$.
+Because the geometry enters only through the beam-direction line-integral, orientation acts
+entirely through $N_\mathrm{eff}(\alpha)$: the effective cell count computed from chords along
+the tilted beam direction. The fill fraction is orientation-invariant, and
+$N_\mathrm{eff}(\alpha)$ increases off-normal for every topology, so
+normal incidence is the worst case (minimum $N_\mathrm{eff}$, maximum excess
+kurtosis). The magnitude of the effect is a topology signature
+(Figure~\ref{fig:rocking}a): at the $f=0.30$ scan configuration the anisotropic
+rectilinear lattice rises modestly
+($N_\mathrm{eff}=2.1\rightarrow4.0$ over $0$--$\SI{10}{\degree}$, plateauing near $4.4$
+beyond $\sim\!\SI{12}{\degree}$), while the quasi-isotropic
+gyroid rises steeply ($4.3\rightarrow32$ by \SI{10}{\degree}), its excess kurtosis nearly
+vanishing off-normal.
+% SOURCE: analysis/m2_tilt.py -> results/M2/neff_theta.json (tilted-chord N_eff)
+The collapse holds under tilt: across the Geant4 tilt scan the
+deconvolved $\Delta\kappa_4(\alpha)$ tracks $N_\mathrm{eff}(\alpha)^{-1}$. While
+$N_\mathrm{eff}$ itself grows by a factor of $2$ (rectilinear) to $7$ (gyroid) over the
+scan, the collapse prefactor $C\,N_\mathrm{eff}$ stays at the campaign closure value:
+rectilinear $0.94$--$0.99$ across $0$--$\SI{10}{\degree}$ (bootstrap 95\% intervals
+$\pm0.05$--$0.10$) and gyroid $1.06$ and $1.14$ at $0$ and \SI{5}{\degree}; the gyroid
+\SI{10}{\degree} point, where the excess kurtosis has nearly vanished, is $0.88$ with
+interval $[0.14,1.65]$ (Figure~\ref{fig:rocking}b). Orientation therefore enters the law only through
+$N_\mathrm{eff}(\alpha)$; quoted $\gamma_2$ values are for normal incidence, the maximal
+case. Geant4 tilt points are shown for $\alpha\!\le\!\SI{10}{\degree}$, where the tilted
+rays remain inside the simulated voxel block; the $N_\mathrm{eff}(\alpha)$ curve to
+\SI{30}{\degree} is transport-predicted. The structure in the gyroid curve above
+$\sim\!\SI{12}{\degree}$ is chord-lattice commensurability: near
+$\tan\alpha\approx1/4$ a tilted chord averages over an integer number of cell phases,
+sharply raising $N_\mathrm{eff}$. It is converged against the integrator's ray density
+but not probed with Geant4.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_rocking.pdf}
+  \caption{Orientation dependence at the $f=0.30$ scan configuration.
+  (a) $N_\mathrm{eff}(\alpha)$ for the rectilinear and
+  gyroid lattices from the tilted-chord prediction; on-curve ticks mark the angles at
+  which Geant4 was run, and the shaded region ($\alpha>\SI{10}{\degree}$) is
+  transport prediction only. The gyroid peak sits exactly at the chord-lattice
+  commensurability condition $\tan\alpha=1/4$ (Section~\ref{sec:orientation}).
+  (b) The collapse prefactor $C\,N_\mathrm{eff}(\alpha)$ from the Geant4
+  tilt scan with bootstrap 95\% errors; the dashed line is unity.}
+  \label{fig:rocking}
+\end{figure}
+
+\subsection{Material transfer}
+\label{sec:material}
+The theory predicts that changing the ligament material rescales only the scattering power
+$a$; the geometry ($f$, $N_\mathrm{eff}$) is untouched. We confirm this with amorphous carbon
+at the detector-foam ligament density ($\rho=\SI{1.7}{g/cm^3}$, $X_0=\SI{251}{mm}$ from
+\texttt{GetRadlen}, $a_\mathrm{eff}$ larger than PLA by $\sim\!24\%$). The
+width-invariance result is material-independent: $\kappa_2$ of a carbon lattice equals its
+carbon-solid control at matched $\langle t\rangle=fL$ to a few percent (ratio $1.005$, range
+$[0.94,1.08]$ over gyroid and Voronoi at $f=0.05,0.30$). And the geometry $\Delta\kappa_4$
+collapses onto the same $C=N_\mathrm{eff}^{-1}$ line with only the carbon $a_\mathrm{eff}$
+substituted: the periodic-gyroid closure is $C\,N_\mathrm{eff}=0.97$ and $1.11$ at
+$f=0.05$ and $0.30$, consistent with the PLA campaign value of $\approx\!0.99$, while the
+stochastic-Voronoi points sit low ($0.31$ and $0.66$), the floor-dominated small-signal
+behaviour already excluded from quantitative use (Section~\ref{sec:discussion}). The width
+invariance and the periodic-lattice collapse therefore transfer directly from printed
+polymer to detector carbon foam; the stochastic-Voronoi points remain qualitative only,
+consistent with the floor-dominated small-signal behaviour excluded from quantitative use
+(Section~\ref{sec:discussion}).
+% SOURCE: analysis/m4_carbon.py -> results/M4/carbon.json
+
+\subsection{Beam systematics}
+\label{sec:beamsys}
+The fourth-cumulant signal must survive realistic beam imperfections. Two matter, and both
+are absorbed by the matched-control subtraction that defines $\Delta\kappa_4$
+(Section~\ref{sec:sim}). Gaussian beam optics (finite spot size, angular divergence, hit
+resolution) convolve every measured angle with a Gaussian, which carries no fourth cumulant
+($\kappa_4^\mathrm{Gauss}=0$); since cumulants add, the geometry $\kappa_4$ is invariant up to
+a small fixed-window leakage. Applying an independent Gaussian smearing of width $1$--$\SI{3}{mrad}$ to
+the anchored rectilinear sample and its matched solid control moves
+$\Delta\kappa_4=\kappa_4^\mathrm{struct}-\kappa_4^\mathrm{control}$ by $\le\!1.9\%$, less than $0.35$ of its bootstrap standard error. Momentum spread $\delta p/p$ does add a
+fourth cumulant (the Highland angle scales as $1/(\beta c p)$, so a spread in $p$ is itself a
+scale mixture over the angle, the momentum-mixing mechanism of Ref.~\cite{yu2025momentum}),
+but it is common-mode: the same beam illuminates the structured target and its control, so it
+cancels in the difference. A per-event momentum scale of $\delta p/p=2\%$--$5\%$ shifts
+$\Delta\kappa_4$ by $\le\!2.7\%$, less than $0.5$ of that error. The target-out / matched-solid subtraction
+therefore removes the beam and telescope contributions to the fourth cumulant, as the
+silicon target-out check of Section~\ref{sec:impact} independently confirms (the $\sim\!12\%$
+telescope $\kappa_4$ subtracts cleanly).
+% SOURCE: analysis/n4_beam.py -> results/N4/beam_sys.json; M1 target-out (results/M1)
+
+\paragraph{Analytic wandering model}
+An analytic multiple-scattering-blurred
+chord-autocovariance model (the straight-chord line-integral variance weighted by a
+transverse decorrelation factor $R=[1+2\sigma_\delta^2/\ell_\perp^2]^{-2}$, with $\sigma_\delta$
+the multiple-scattering relative transverse displacement between two depths) reproduces the
+transport-computed wandering suppression $\mathrm{Var}(t_\mathrm{act})/\mathrm{Var}(t_\mathrm{str})$
+to a median $\sim\!10\%$ for the smooth gyroid across the break region, but exceeds $15\%$ for
+the sharp rectilinear lattice and deep in the strong-wandering regime ($c\!\lesssim\!0.2$~mm,
+below any fabricable cell). It is reported as mechanistic support only; the boundary
+$c_\mathrm{break}$ rests on the transport tool and its direct \SI{100}{MeV} Geant4 confirmation
+(Section~\ref{sec:break}), not on this model.
+% SOURCE: analysis/n2_wandering.py -> results/N2/wandering.json (C3: keep empirical c_break)

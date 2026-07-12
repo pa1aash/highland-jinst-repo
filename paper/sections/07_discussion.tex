@@ -1,90 +1,120 @@
 % =====================================================================
-% DISCUSSION  --  S9 prose SCAFFOLD. Framing locks: confirmation-not-measurement;
-% slope (load-bearing) vs prefactor (calibration-dependent); qualitative-foam-failure
-% MSC-robust vs precise-c_homog MSC-limited; voronoi demoted to qualitative; honest +
-% complete limitations subsection. Numbers sourced inline.
+% DISCUSSION. Framing locks: confirmation-not-measurement; slope (load-bearing) vs
+% prefactor (calibration-dependent); qualitative-foam-failure MSC-robust vs
+% precise-c_homog MSC-limited; voronoi demoted to qualitative; complete limitations
+% subsection. Numbers sourced inline.
 % =====================================================================
 \section{Discussion}
 \label{sec:discussion}
 
-\subsection*{[scaffold] Confirmation, not measurement: the slope and the prefactor}
-The $N_\mathrm{eff}^{-1}$ collapse should be read as a \emph{confirmation} of the
-central-limit-theorem-derived exponent, not as a precision measurement of it. Two distinct
-pieces of evidence carry different weight. The exponent is parameter-free and load-bearing:
-it follows from the scale-mixture structure with no fitted scattering physics, and the
-campaign brackets $-1$ at both energies and under both physics lists (below). The prefactor
-$k$ is a weaker, calibration-dependent transferability check: it uses the Geant4-effective
-scattering power calibrated from the solid controls
-($a_\mathrm{eff}/a_\mathrm{Highland}=0.843$), so $k\approx0.99$ confirms that the
-solid-calibrated power carries over to the structured targets' kurtosis, rather than being a
-free-standing absolute prediction.
-% SOURCE: e2_results.md (slope vs prefactor framing); e2_results_combined.json
-This split is exactly what the model-systematic confirms: under the alternative MSC
-(Urban/option3) the prefactor shifts to $k\approx0.80$ while the periodic exponent stays at
-$-1.00$ --- the calibration moves, the law does not.
+\subsection{Confirmation, not measurement: the slope and the prefactor}
+The $N_\mathrm{eff}^{-1}$ collapse should be read as a confirmation of the
+central-limit-theorem-derived exponent through the closure of an exactly-holding law, not as
+a precision measurement of a free slope. The load-bearing statement is the angular law
+itself: on each target's measured per-proton path variance the closure
+$k_\mathrm{eff}=\Delta\kappa_4/[3a_\mathrm{eff}^2\,\mathrm{Var}(t_\mathrm{pla})]=1.00\pm0.01$
+across the campaign, and the parameter-free $-1$ is recovered when the collapse is expressed
+in $C\,N_\mathrm{eff}$ (geometric mean $1.01$; a slope fixed at $-1$ returns intercept
+$0.00\pm0.01$). The free-fit exponent $-0.92$ is the weaker, summary-dependent statement: it
+measures how faithfully the single straight-chord scalar $N_\mathrm{eff}$ orders the collapse
+across topologies, and its few-percent shallowness relative to $-1$ is carried by the
+stochastic foam, whose realised path variance exceeds the straight-chord estimate at high
+fill, rather than by the angular law. Within the periodic families, where the straight-chord
+count is accurate, the exponent is consistent with $-1$
+(Figure~\ref{fig:neff_collapse}; below).
+% SOURCE: e2_results_combined.json (k_eff on Var(tpla) 1.00+/-0.01; C*N_eff geomean 1.01;
+%   forced-(-1) intercept 0.00; free slope -0.916); blind adjudication A/B/C (2026-07-11)
+A second, calibration-dependent check is the transfer of the solid-calibrated scattering
+power to the structured targets' kurtosis: with
+$a_\mathrm{eff}/a_\mathrm{Highland}=0.843$, the pooled prefactor closure is
+$k_\mathrm{eff}\approx0.99$. The model-systematic separates these cleanly: under the
+alternative MSC (Urban/option3) the prefactor closure shifts to $\approx0.80$ while the
+periodic exponent stays near $-1$. The calibration moves, the law does not.
 % SOURCE: data/analysis/e5_msc_systematic.md (prefactor 0.98->0.80; periodic exponent
-%   -1.030 at 200, -1.002 at 500 under Urban)
+%   near -1 under Urban, model-systematic subset)
 
-\subsection*{[scaffold] Physics-model and print-realism systematics}
-\paragraph{MSC model (E5).} The collapse exponent is robust to the MSC model: the
-periodic-lattice exponent is $-1.00$ at both energies under both the locked WentzelVI and
-the alternative Urban physics. The absolute $\Delta\kappa_4$ carries a model band of
-$-40$ to $-70\%$ (the expected rescaling with the $\sim\!16\%$ lower effective scattering
-power), reported as a systematic on the amplitude, not the exponent
-(Fig.~\ref{fig:systematics}c).
-% SOURCE: e5_msc_systematic.md (E5a: periodic exponent robust; abs dk4 -40..-70%)
-The qualitative foam-shape failure is likewise MSC-robust and Geant4-anchored: at the
-\SI{0.2}{mm} rectilinear foam cell the measured $\gamma_2$ is $1.97$ under WentzelVI and
-$0.90$ under Urban --- both far above the homogeneous $\gamma_2=0$. The \emph{precise}
+\subsection{Physics-model and print-realism systematics}
+\label{sec:systematics}
+\paragraph{MSC model}
+The collapse exponent is robust to the MSC model. Across 200, 500 and \SI{1000}{MeV} the
+periodic-lattice refit stays within a few percent of the derived $-1$
+(Figure~\ref{fig:systematics}a), and on byte-identical geometry it moves by less than $0.05$
+between the locked WentzelVI and the alternative Urban physics; the model changes the
+absolute scattering power, not the scaling. The absolute
+$\Delta\kappa_4$ carries a model band of
+$-40$ to $-70\%$: the $(a_\mathrm{eff}^\mathrm{alt}/a_\mathrm{eff})^2=(0.84)^2
+\approx-30\%$ rescaling of the geometric term, compounded by the $\sim\!3\times$
+lower Urban intrinsic floor entering the all-order deconvolution ($-40$ to $-49\%$
+on the periodic configurations; $-59$ to $-69\%$ on the floor-dominated Voronoi
+points). It is a systematic on the amplitude, not the exponent.
+% SOURCE: e5_msc_systematic.md (E5a: periodic refits -0.993/-1.030/-1.046/-1.002;
+%   a_alt/a_locked 0.837/0.840; per-config shifts -40..-49 periodic, -59/-69 voronoi)
+The qualitative foam-shape failure is likewise robust to the MSC model and anchored by
+Geant4: at the \SI{0.2}{mm} rectilinear foam cell the measured $\gamma_2$ is $1.97$ under
+WentzelVI and $0.90$ under Urban, both far above the homogeneous $\gamma_2=0$
+(Figure~\ref{fig:systematics}b). The precise
 magnitude and the precise $c_\mathrm{homog}$ carry an MSC systematic that the fine-cell
 regime does not let us bound cleanly: the transport scale-mixture closure degrades toward
 fine cells under Urban ($k_\mathrm{eff}\approx0.8$ at the \SI{2.5}{mm} printable cell to
 $\approx0.4$ at the \SI{0.2}{mm} foam cell), so $c_\mathrm{homog}$ is reported as
-$\sim\!\si{\micro\metre}$ (transport-derived, sub-foam under both physics lists) with this
+$\sim\!\si{\micro\metre}$, transport-derived and sub-foam under both physics lists, with this
 stated limitation, not as a clean number.
 % SOURCE: e5_msc_systematic.md (E5b: foam gamma2 1.97->0.90; k_eff 0.8->0.4); STATE.md
 
-\paragraph{The stochastic-Voronoi signal is a qualitative exemplar only.} The Voronoi family
+\paragraph{The stochastic-Voronoi signal}
+The Voronoi family
 is retained as the stochastic exemplar of the $N_\mathrm{eff}\propto1/\text{cell}$ behaviour,
-but its \emph{quantitative} closure is not MSC-stable and we do not let it carry quantitative
-load: its geometry $\Delta\kappa_4$ is only $\sim\!6\%$ of the raw fourth cumulant (the rest
+but its quantitative closure is not stable under the MSC-model variation and we do not
+let it carry quantitative
+load. Its geometry $\Delta\kappa_4$ is only $\sim\!6\%$ of the raw fourth cumulant (the rest
 is the intrinsic floor), so the deconvolved signal rests on a struct-minus-floor difference
 at the level of the floor-model accuracy, and its closure $k_\mathrm{eff}$ swings from
-$\approx\!1$ (WentzelVI) to $\approx\!0.5$ (Urban). We record this honestly as a
-confounded-not-proven finding --- the diagnostic shows the stochastic quantitative signal is
-unreliable under model variation, not that the effect is absent --- and anchor the
-quantitative collapse on the periodic lattices.
+$\approx\!1$ (WentzelVI) to $\approx\!0.5$ (Urban). The diagnostic shows that the stochastic
+quantitative signal is not stable under the physics-model variation; it does not show that
+the effect is absent. We therefore anchor the
+quantitative collapse on the periodic lattices. The stochastic geometry is nonetheless
+validated, by the floor-free observable
+$\mathrm{Var}(t_\mathrm{act})/\mathrm{Var}(t_\mathrm{str})$ (Section~\ref{sec:break}): it needs no
+floor subtraction, reproduces the transport prediction to $\le\!1.3\%$ for the Voronoi family,
+and is our primary stochastic-topology validation. It is the angular-space
+$\Delta\kappa_4$ magnitude that is qualitative, not the geometry effect itself.
 % SOURCE: data/analysis/e5a_rawk4_check.md (voronoi geom ~6% of kappa4; k_eff 1.0->0.5;
 %   "voronoi proven unreliable, not floor-artifact-proven")
 
-\paragraph{Print-realism (E4).} Under realistic fused-deposition artifacts the dominant
-systematic is dimensional tolerance (over/under-extrusion), shifting $\Delta\kappa_4$ by up
-to $\sim\!10\!-\!18\%$ (Geant4-confirmed on the rectilinear lattice); surface roughness and
+\paragraph{Print realism}
+Under realistic fused-deposition artifacts the dominant
+systematic is dimensional tolerance (over- and under-extrusion), shifting $\Delta\kappa_4$ by
+up to $\sim\!10\!-\!18\%$, Geant4-confirmed on the rectilinear lattice; surface roughness and
 microporosity are sub-dominant ($\sim\!5\!-\!9\%$). Because $f$ and $\mathrm{Var}(t)$
 co-move under a tolerance offset, the collapse coordinate $N_\mathrm{eff}$ shifts by
-$\le\!10\%$ --- the points move along the $N_\mathrm{eff}^{-1}$ line, not off it, and the
-parameter-free exponent is not threatened (Fig.~\ref{fig:systematics}b).
+$\le\!10\%$: the points move along the $N_\mathrm{eff}^{-1}$ line, not off it, and the
+parameter-free exponent is not threatened (Figure~\ref{fig:systematics}c).
 % SOURCE: data/analysis/e4_print_realism.md; e4_validate.json (Geant4 -4.5/+9.2% on rect)
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.98\linewidth]{fig_systematics.pdf}
-  \caption{[draft caption --- see figs/CAPTIONS.md] The systematics budget. (a) E3
-  affordability: deconvolved-$\Delta\kappa_4$ CI vs protons (and beam-time at the verified
-  pCT \SI{1}{MHz} flux); printable configs reach $10\%$ in $<\!\SI{10}{s}$. (b) E4
-  print-realism: per-artifact $\Delta\kappa_4$ shift (dimensional tolerance dominant); the
-  $N_\mathrm{eff}$ collapse coordinate shifts $\le\!10\%$. (c) E5 MSC: the periodic-only
-  collapse exponent is $-1.00$ at both energies under both physics lists, and the foam-scale
-  $\gamma_2$ is $1.97\!\to\!0.90$ under WentzelVI$\to$Urban (both $\gg\!0$).}
+  \includegraphics[width=\linewidth]{fig_systematics.pdf}
+  \caption{The systematics budget. (a) The periodic-only collapse exponent at
+  \SI{200}{}, \SI{500}{} and \SI{1000}{MeV} from the seeded campaign under the locked
+  WentzelVI physics; the line is the derived $-1$ and the band is the pooled
+  (200+500) all-topology fit CI. Where the straight-chord $N_\mathrm{eff}$ is
+  accurate (the periodic families) the exponent stays within a few percent of $-1$;
+  the shallower all-topology fit is the stochastic contribution.
+  (b) Foam-scale $\gamma_2$ at the \SI{0.2}{mm} rectilinear cell under both MSC
+  models (WentzelVI solid, Urban dashed edge). (c) Print realism: per-artifact shift of $\Delta\kappa_4$; dots are the
+  Geant4-anchored rectilinear $f=0.40$ values, whiskers the min--max over the three
+  $f=0.40$ configurations (rectilinear, gyroid, Voronoi), and the dimensional-tolerance
+  row (red, two-sided) dominates across configurations; the shaded band marks
+  $\pm10\%$ for reference.}
   \label{fig:systematics}
 \end{figure}
 
 \subsection{The two boundaries and the recovery regime}
-The line-integral boundary $c_\mathrm{break}$ of Sec.~\ref{sec:break} is defined at a $10\%$
+The line-integral boundary $c_\mathrm{break}$ of Section~\ref{sec:break} is defined at a $10\%$
 departure of the chord variance; its absolute location moves with that (arbitrary)
-tolerance. But $c_\mathrm{break}$ governs only whether the \emph{straight-chord}
-approximation to $\mathrm{Var}(t)$ is accurate --- not where the homogeneous (Gaussian)
-\emph{shape} is recovered. That recovery is set by $c_\mathrm{homog}$, the cell where the
+tolerance. But $c_\mathrm{break}$ governs only whether the straight-chord
+approximation to $\mathrm{Var}(t)$ is accurate, not where the homogeneous (Gaussian)
+shape is recovered. That recovery is set by $c_\mathrm{homog}$, the cell where the
 excess kurtosis $\gamma_2\!\to\!0$, which lies two-to-three orders of magnitude finer, at the
 \si{\micro\metre} scale, below every detector-foam and printable feature. The practical
 consequence is therefore not a momentum-gated partition of foam scales but a broad failure:
@@ -92,9 +122,9 @@ across the practical range ($\gtrsim\!\SI{100}{MeV}$), porous components of
 $\sim\!100\!-\!\SI{500}{\micro\metre}$ pore size carry a geometry-induced non-Gaussian tail
 ($\gamma_2\!\sim\!1\!-\!2.2$) that the homogeneous model cannot reproduce. The homogeneous
 limit returns only for sub-micron cells, or for momenta of order tens of \si{MeV} where the
-lateral wandering finally exceeds the pore size --- both outside the operating regime of
-foam- and print-based low-mass detectors. This concerns the distribution \emph{shape} only:
-the width remains geometry-invariant (Result~1), so $\kappa_2$/width-based measurements are
+lateral wandering finally exceeds the pore size, both outside the operating regime of
+foam- and print-based low-mass detectors. This concerns the distribution shape only:
+the width remains geometry-blind (Result~1), so $\kappa_2$/width-based measurements are
 unaffected; it is the fourth cumulant that requires geometry-aware analysis.
 
 \subsection{A note on print-resolution scales}
@@ -110,42 +140,60 @@ the physics result is the homogeneous-shape boundary
 % =====================================================================
 \subsection{Limitations}
 \label{sec:limitations}
-We state the limitations explicitly.
-\begin{itemize}
-  \item \textbf{Shape, not width.} The result is a failure of the homogeneous
-  \emph{shape} (fourth cumulant); the width (second cumulant) is geometry-blind (Result~1),
-  so width / material-budget measurements are unaffected.
-  \item \textbf{Recovery scale.} ``Failure at all practical momenta'' is the honest
-  statement that the homogeneous shape returns only below $\sim\!\si{\micro\metre}$ cells or
-  at $\sim$tens of \si{MeV} --- not that it always fails.
-  \item \textbf{$c_\mathrm{homog}$ is transport-derived} and threshold-sensitive (reported
-  as $\sim\!\si{\micro\metre}$), and it carries the MSC band above
-  ($k_\mathrm{eff}$ closure degrading toward fine cells); the qualitative foam failure is
-  Geant4-anchored, the precise scale is not cleanly MSC-bounded.
-  \item \textbf{Foam-scale Geant4 is rect-anchored.} The clean \SI{0.2}{mm} in-band check is
-  the rectilinear lattice; the smooth-TPMS foam-scale point is geometry-resolution-limited by
-  the voxel-vs-step tension, which biases toward \emph{under}-stating the failure.
-  \item \textbf{High-$N_\mathrm{eff}$ corner.} The stochastic high-$N_\mathrm{eff}$ points
-  carry $\sim\!15\!-\!30\%$ $\Delta\kappa_4$ CIs and a disclosed $\sim\!8\!-\!16\%$
-  $k_\mathrm{eff}$ elevation; the exponent is anchored by the periodic
-  low-to-mid-$N_\mathrm{eff}$ configs and no sub-scaling is claimed within the cluster. The
-  Voronoi quantitative closure is not MSC-stable and is used as a qualitative exemplar only.
-  \item \textbf{Diamond} is the $\gamma_2\!\to\!0$ ($N_\mathrm{eff}\!\to\!\infty$)
-  consistency corner (signal $\approx0$), excluded from the fit --- a consistency point, not
-  a measurement.
-  \item \textbf{Energy coverage.} The campaign spans \SI{200}{} and \SI{500}{MeV};
-  \SI{1000}{MeV} was not run. % [USER: state if a third energy is planned.]
-  \item \textbf{Systematics.} The MSC-model band (periodic exponent robust; amplitude
-  $-40$ to $-70\%$; foam $\gamma_2$ $1.97\!\to\!0.90$) and the print-realism band (dominant
-  dimensional tolerance, $\pm\!\sim\!10\!-\!18\%$; collapse coordinate $\le\!10\%$) are
-  reported in full above.
-  \item \textbf{Second-order transport.} The transport tool is a small-angle
-  trajectory-through-static-field model; the second-order
-  trajectory$\leftrightarrow$scattering residual is bounded by the $\sim\!1\%$
-  $\mathrm{Var}(t_\mathrm{act})$ agreement with Geant4.
-  \item \textbf{Simulation-only.} The framework is validated against gold-standard Geant4
-  transport, \emph{not} against a beam measurement; no measured detector performance is
-  reported.
-\end{itemize}
+\emph{Shape, not width.} The result is a failure of the homogeneous
+shape (fourth cumulant); the width (second cumulant) is geometry-blind
+(Result~1), so width and material-budget measurements are unaffected. ``Failure at
+all practical momenta'' likewise means that the homogeneous shape returns only
+below cells of order a micron or at momenta of order tens of \si{MeV}, not that the
+approximation always fails.
+
+\emph{The shape boundary is transport-derived.} $c_\mathrm{homog}$ is
+threshold-sensitive (reported as $\sim\!\si{\micro\metre}$) and carries the MSC
+band above, with the $k_\mathrm{eff}$ closure degrading toward fine cells: the
+qualitative foam failure is Geant4-anchored, but the precise scale is not cleanly
+MSC-bounded. The clean \SI{0.2}{mm} Geant4 check inside the pore band is the
+rectilinear lattice; the smooth-TPMS foam-scale point is geometry-resolution-limited
+by the voxel-versus-step tension, which biases toward under-stating the
+failure.
+
+\emph{As-designed registration at fine cells.} The pinned-$\gamma_2$ prediction for
+periodic lattices at pore-scale cells assumes the as-designed transverse
+registration of cells along the depth, the same property that makes
+$N_\mathrm{eff}$ cell-independent. At $100\!-\!\SI{500}{\micro\metre}$ features,
+absolute print tolerances become order-unity fractional perturbations and will
+partially decohere a printed lattice toward the stochastic (higher-$N_\mathrm{eff}$,
+lower-$\gamma_2$) branch; the print-realism systematic above was evaluated at the
+\SI{2.5}{mm} campaign cell, and the \SI{0.2}{mm} anchor is as-designed. For the
+same reason, extrapolating $\gamma_2$ to depths well beyond the $L=\SI{10}{mm}$
+studied here rests on registration persisting against the lateral wander, which
+grows as $L^{3/2}$.
+
+\emph{The high-$N_\mathrm{eff}$ corner is qualitative.} The stochastic points carry
+$15\!-\!30\%$ $\Delta\kappa_4$ confidence intervals and scatter on both sides of
+the line (Section~\ref{sec:collapse}); the exponent is anchored by the periodic
+configurations and no sub-scaling is claimed within the cluster. The Voronoi
+quantitative closure is not stable under the MSC-model variation and is used as a
+qualitative exemplar only; diamond is the $\gamma_2\!\to\!0$
+($N_\mathrm{eff}\!\to\!\infty$) consistency corner, excluded from the fit.
+
+\emph{Single-seed stochastic fields.} Because the stochastic fields are single seeded
+realisations per fill fraction, all Voronoi geometry statistics ($\mathrm{Var}(t)$,
+$N_\mathrm{eff}$, and the floor-free $\mathrm{Var}(t_\mathrm{act})/\mathrm{Var}(t_\mathrm{str})$)
+are single-realisation; the quoted bootstrap intervals capture per-proton sampling, not
+realisation-to-realisation geometry variance.
+
+\emph{Coverage and systematics.} The campaign spans \SI{200}{}, \SI{500}{}, and
+\SI{1000}{MeV}, with the \SI{1000}{MeV} runs covering the three periodic families
+(Table~\ref{tab:collapse}). The MSC-model band (periodic exponent robust; amplitude
+$-40$ to $-70\%$; foam $\gamma_2$ $1.97\!\to\!0.90$) and the print-realism band
+(dominant dimensional tolerance, $\sim\!10\!-\!18\%$ across the $f=0.40$
+configurations; collapse coordinate $\le\!10\%$) are reported in full above.
+
+\emph{Second-order transport; simulation only.} The transport tool is a small-angle
+trajectory-through-static-field model; the second-order
+trajectory$\leftrightarrow$scattering residual is bounded by the $\sim\!1\%$
+$\mathrm{Var}(t_\mathrm{act})$ agreement with Geant4. Finally, this is a simulation
+study: the framework is validated against full Geant4 transport, not against a beam
+measurement, and no measured detector performance is reported.
 % SOURCE (limitations): STATE.md; data/analysis/{homog_boundary,transport_vs_g4,
 %   e5_msc_systematic,e4_print_realism,e5a_rawk4_check}.md; systematics_budget.md

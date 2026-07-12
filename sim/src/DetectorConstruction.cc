@@ -11,6 +11,7 @@
 #include "G4NistManager.hh"
 #include "G4PVParameterised.hh"
 #include "G4PVPlacement.hh"
+#include "G4RotationMatrix.hh"
 #include "G4SystemOfUnits.hh"
 #include "G4TessellatedSolid.hh"
 #include "G4ThreeVector.hh"
@@ -41,7 +42,28 @@ void DetectorConstruction::DefineMaterials() {
   }
   nist->FindOrBuildMaterial("G4_Galactic");
   nist->FindOrBuildMaterial("G4_AIR");
+  nist->FindOrBuildMaterial("G4_Si");   // M1 telescope planes (optional)
+  // M4: amorphous carbon at the detector-foam ligament density (rho = 1.7 g/cm3).
+  if (!G4Material::GetMaterial("C_amorph", false)) {
+    auto c = new G4Material("C_amorph", 1.7 * g / cm3, 1);
+    c->AddElement(nist->FindOrBuildElement("C"), 1);
+  }
 }
+
+G4double DetectorConstruction::GetPlaneZ(G4int i) const {
+  static const G4double z[kNPlanes] = {-300. * mm, -200. * mm, -100. * mm,
+                                       100. * mm, 200. * mm, 300. * mm};
+  return (i >= 0 && i < kNPlanes) ? z[i] : 0.;
+}
+
+G4RotationMatrix* DetectorConstruction::MakeTiltRot() const {
+  if (std::abs(fTilt) < 1e-9) return nullptr;      // no tilt -> unrotated placement
+  auto rot = new G4RotationMatrix();
+  rot->rotateX(fTilt);                             // tilt the target about the x axis
+  return rot;
+}
+
+G4double DetectorConstruction::GetTiltDeg() const { return fTilt / deg; }
 
 G4Material* DetectorConstruction::ResolveMaterial(const G4String& name) {
   if (name == "PLA") return G4Material::GetMaterial("PLA");
@@ -77,6 +99,20 @@ G4VPhysicalVolume* DetectorConstruction::Construct() {
                 ("unknown /mcs/det/geom: " + fGeomType).c_str());
   }
 
+  // M1 telescope: optionally place 50 um Si scoring planes (else the crossings are
+  // recorded geometrically in vacuum -- massless planes that isolate target physics).
+  if (fTelescope && fPlaneSi) {
+    auto si = G4Material::GetMaterial("G4_Si");
+    auto planeS = new G4Box("SiPlane", 50. * mm, 50. * mm, 0.025 * mm);  // 50 um thick
+    auto planeLV = new G4LogicalVolume(planeS, si, "SiPlane");
+    auto pvis = new G4VisAttributes(G4Colour(0.9, 0.4, 0.2, 0.4));
+    pvis->SetForceSolid(true);
+    planeLV->SetVisAttributes(pvis);
+    for (G4int i = 0; i < kNPlanes; ++i)
+      new G4PVPlacement(nullptr, {0., 0., GetPlaneZ(i)}, planeLV, "SiPlane",
+                        worldLV, false, i, true);
+  }
+
   G4cout << "[DetectorConstruction] geom=" << fGeomType
          << "  material=" << fMaterialName << "  X0=" << fTargetX0 / mm << " mm"
          << "  depth=" << fTargetDepth / mm << " mm"
@@ -97,8 +133,8 @@ G4VPhysicalVolume* DetectorConstruction::BuildSlab(G4LogicalVolume* worldLV,
   auto vis = new G4VisAttributes(G4Colour(0.2, 0.6, 0.9, 0.3));
   vis->SetForceSolid(true);
   tgtLV->SetVisAttributes(vis);
-  fTargetPV = new G4PVPlacement(nullptr, {}, tgtLV, "Target", worldLV, false, 0,
-                                true);
+  fTargetPV = new G4PVPlacement(MakeTiltRot(), {}, tgtLV, "Target", worldLV, false,
+                                0, true);
   return fTargetPV;
 }
 
@@ -121,7 +157,7 @@ G4VPhysicalVolume* DetectorConstruction::BuildSTL(G4LogicalVolume* worldLV,
   auto contSolid = new G4Box("LatContainer", halfXY, halfXY, halfZ);
   auto contLV = new G4LogicalVolume(contSolid, vacuum, "LatContainer");
   contLV->SetVisAttributes(G4VisAttributes::GetInvisible());
-  fTargetPV = new G4PVPlacement(nullptr, {}, contLV, "LatContainer", worldLV,
+  fTargetPV = new G4PVPlacement(MakeTiltRot(), {}, contLV, "LatContainer", worldLV,
                                 false, 0, true);
 
   // One shared tessellated solid from the unit-cell STL (facet memory = 1 cell).
@@ -169,7 +205,7 @@ G4VPhysicalVolume* DetectorConstruction::BuildVoxel(G4LogicalVolume* worldLV,
   auto motherS = new G4Box("VoxMother", 0.5 * bx, 0.5 * by, 0.5 * bz);
   auto motherLV = new G4LogicalVolume(motherS, vacuum, "VoxMother");
   motherLV->SetVisAttributes(G4VisAttributes::GetInvisible());
-  fTargetPV = new G4PVPlacement(nullptr, {}, motherLV, "VoxMother", worldLV,
+  fTargetPV = new G4PVPlacement(MakeTiltRot(), {}, motherLV, "VoxMother", worldLV,
                                 false, 0, true);
 
   const G4double h = 0.5 * param->GetVoxelSize();
@@ -206,4 +242,10 @@ void DetectorConstruction::DefineCommands() {
                               "single transverse cell + specular walls");
   fMessenger->DeclareProperty("topology", fTopology, "provenance tag");
   fMessenger->DeclareProperty("infill", fInfill, "provenance tag");
+  fMessenger->DeclareProperty("telescope", fTelescope,
+                              "M1: enable 6-plane telescope scoring (default off)");
+  fMessenger->DeclareProperty("planeSi", fPlaneSi,
+                              "M1: place 50 um Si planes (else massless recording)");
+  fMessenger->DeclarePropertyWithUnit("tilt", "deg", fTilt,
+                                      "M2: target incidence-angle tilt about x");
 }

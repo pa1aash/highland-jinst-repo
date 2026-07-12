@@ -1,0 +1,85 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+% ---------------------------------------------------------------------------
+% NIM A fallback wrapper (elsarticle). The primary JINST build is main.tex
+% (jinstpub); both share the same sections/ sources and references.bib.
+% Build with `make nima`.
+% ---------------------------------------------------------------------------
+
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{../figs/}}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{float}       % [H] for the appendix notation table
+\usepackage{longtable}   % multi-page per-configuration appendix table
+\usepackage{hyperref}
+
+\emergencystretch=4em
+
+\journal{Nuclear Instruments and Methods in Physics Research A}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Multiple Coulomb scattering in lattice and foam detector structures
+beyond the homogeneous-slab approximation}
+
+% [AUTHOR BLOCK --- user input needed before submission.]
+\author[inst1]{Palaash Gang}
+\author[inst1]{Raunav Mendiratta}
+\affiliation[inst1]{organization={TBD},
+            country={TBD}}
+
+\begin{abstract}
+Low-mass detector structures such as 3D-printed lattices and reticulated
+carbon foams are routinely modelled, for multiple-Coulomb-scattering purposes, as
+homogeneous slabs of matched areal density. We show this approximation is only
+half-valid. In the thin-target small-angle regime the projected kink-angle distribution
+is a Gaussian scale mixture over the material line integral, so its width depends only on
+the mean traversed mass and is independent of topology, confirmed with Geant4 to better
+than $8\%$; width-based material-budget methods are therefore geometry-safe. The
+distribution shape is not protected. Porosity imprints an excess fourth cumulant
+$\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$, which Geant4 confirms to $1\%$ and which follows
+the parameter-free $N_\mathrm{eff}^{-1}$ scaling in the effective cell count set by the
+structure's chord autocovariance (fitted exponent $-0.92$). The Gaussian shape returns
+only below micron-scale cells, so printable and foam structures carry an excess kurtosis
+$\gamma_2\approx1\!-\!2.2$ at all practical proton momenta, and a homogeneous-model track fit
+through them keeps the width but gains a $1.3\!-\!1.7\times$ excess of large-angle kinks and
+up to $2.35\times$ the track loss. The excess fourth cumulant is a charged-particle analogue
+of X-ray dark-field contrast.
+\end{abstract}
+
+\begin{keyword}
+multiple Coulomb scattering \sep Highland formula \sep additive manufacturing
+\sep low-mass structures \sep Geant4 \sep scale mixture \sep material budget
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/01_introduction}
+\input{sections/02_theory}
+\input{sections/03_targets_metrology}
+\input{sections/04_simulation}
+\input{sections/05_results}
+\input{sections/impact}
+\input{sections/channel}
+\input{sections/07_discussion}
+\input{sections/08_conclusions}
+
+% \section*{Acknowledgements}
+% [ACKNOWLEDGEMENTS: user input needed]
+
+\appendix
+\input{sections/appendix_notation}
+\input{sections/appendix_configs}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

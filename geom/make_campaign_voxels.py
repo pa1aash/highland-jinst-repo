@@ -11,7 +11,8 @@ achieved f for the provenance/closure check.
 
 Usage:
   python geom/make_campaign_voxels.py            # build all 20
-  python geom/make_campaign_voxels.py <topo> <infill>   # build one
+  python geom/make_campaign_voxels.py <topo> <infill>          # build one @ 2.5 mm cell
+  python geom/make_campaign_voxels.py <topo> <infill> <cell>   # build one @ a given cell (M3 wide-N_eff)
 """
 from __future__ import annotations
 import os, sys
@@ -64,7 +65,10 @@ def build(name, infill):
 
 
 def main():
+    global CELL
     rows = []
+    if len(sys.argv) >= 4:                       # M3 wide-N_eff: override the cell size
+        CELL = float(sys.argv[3])
     if len(sys.argv) >= 3:
         jobs = [(sys.argv[1], float(sys.argv[2]))]
     else:

@@ -11,6 +11,12 @@ the *manuscript* it produces. The whole study is built from scratch across a
 the checkbox-tracked plan, `ROADMAP_SOURCE.md` for the full reasoning, and
 `STATE.md` for live session state and the numbers as they land.
 
+Provenance note: after Phase 0 some transient figure-input JSONs were
+reconstructed from the committed results tables; the mapping is recorded in
+`DEVIATIONS.md` (D7), and the 200+500 MeV headline campaign was subsequently
+re-run fresh with deterministic seeds (`sim/run_p7_repro.py`) so every figure
+input regenerates from tracked artifacts.
+
 ## The claim (four falsifiable sub-claims)
 
 1. **Width invariance** — RMS kink angle matches Highland for the mean areal

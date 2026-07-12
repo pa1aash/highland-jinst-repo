@@ -4,10 +4,10 @@
 \section{Targets and metrology}
 \label{sec:targets}
 
-\subsection*{[scaffold] Topologies and infills}
+\subsection{Topologies and infills}
 We study five two-phase (PLA / void) topologies spanning periodic and stochastic
 geometry: a rectilinear strut lattice; the gyroid, Schwarz-P and diamond triply-periodic
-minimal surfaces (TPMS); and a stochastic Voronoi foam (Fig.~\ref{fig:geometry}). Each is
+minimal surfaces (TPMS); and a stochastic Voronoi foam (Figure~\ref{fig:geometry}). Each is
 realised at four nominal solid fractions $f\in\{0.20,0.30,0.40,0.50\}$ at a campaign unit
 cell of \SI{2.5}{mm} over a target depth $L=\SI{10}{mm}$.
 % SOURCE: sim/campaign.py (TOPOS, INFILLS, CELL=2.5, DEPTH=10); STATE.md (E1/S4)
@@ -16,16 +16,42 @@ PLA ($\mathrm{C_3H_4O_2}$, $\rho=\SI{1.24}{g/cm^3}$) is the solid phase.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.95\linewidth]{fig_geometry.pdf}
-  \caption{[draft caption --- see figs/CAPTIONS.md] The five two-phase (PLA/void) topologies
-  --- rectilinear strut, Schwarz-P, gyroid and diamond TPMS, and stochastic Voronoi foam ---
-  as transverse slices of the as-built $f=0.40$ voxel geometry at the \SI{2.5}{mm} cell, and
-  the porous-target scattering concept (a proton acquires a geometry-dependent material
-  line-integral $t$, producing a Gaussian scale-mixture kink-angle distribution).}
+  \includegraphics[width=\linewidth]{fig_geometry.pdf}
+  \caption{The five two-phase (PLA/void) topologies
+  (rectilinear strut, Schwarz-P, gyroid and diamond TPMS, and stochastic Voronoi foam)
+  as transverse slices of the as-built $f=0.40$ voxel geometry at the \SI{2.5}{mm} cell.
+  The solid fraction of a single slice plane varies with depth, while the volumetric
+  fill is $f=0.40$ for all five. The scale bar marks one \SI{2.5}{mm} unit cell; solid
+  (PLA) is dark, void is light.}
   \label{fig:geometry}
 \end{figure}
 
-\subsection*{[scaffold] As-built geometry and the effective cell count}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_pipeline.pdf}
+  \caption{The analysis pipeline. One geometry description, an analytic material
+  field for the periodic lattices or a binary voxel block for the stochastic
+  Voronoi foam, feeds three flows. \emph{Top (Geant4 measurement, blue):} full
+  Geant4 transport (\texttt{FTFP\_BERT} with \texttt{G4EmStandardPhysics\_option4},
+  WentzelVI multiple scattering plus explicit single Coulomb scattering) with
+  per-proton scoring of the two projected kink angles and the solid path length
+  $t_\mathrm{pla}$, fourth cumulants inside the fixed acceptance window
+  $W(E)=5\,\sigma_\mathrm{core}$, an all-order solid-floor deconvolution
+  ($\kappa_M(t)=b\,t+b_2 t^2$ from the solid controls), and the matched-control
+  subtraction, yielding the measured $\Delta\kappa_4$. \emph{Middle (analytic
+  prediction, black):} the chord autocovariance $\Gamma(u)$ gives the line-integral
+  variance $\mathrm{Var}(t)$ and the straight-chord effective cell count
+  $N_\mathrm{eff}$, the parameter-free prediction tested against the measured
+  $\Delta\kappa_4$ at the $N_\mathrm{eff}^{-1}$ collapse. \emph{Bottom
+  (transport-aware ray-tracer, green):} a small-angle Monte-Carlo trajectory
+  ($20$ steps per cell) through the analytic field reaches cells below the Geant4
+  step regime and sets the $c_\mathrm{break}$ and $c_\mathrm{homog}$ boundaries.
+  The dashed link marks the ray-tracer validation against Geant4 at the
+  \SI{2.5}{}, \SI{1.0}{}, and \SI{0.5}{mm} cells (Figure~\ref{fig:validation}).}
+  \label{fig:pipeline}
+\end{figure}
+
+\subsection{As-built geometry and the effective cell count}
 Geometry enters the scale-mixture law only through the distribution of beam-direction
 material line-integrals $t$, summarised by its variance $\mathrm{Var}(t)$ and the derived
 effective cell count
@@ -34,26 +60,52 @@ effective cell count
   \label{eq:neff}
 \end{equation}
 % SOURCE: theory.tex (B7); analysis/lib/theory.py
-which we compute by ray-tracing the \emph{as-built} field (the same voxel block the
+which we compute by ray-tracing the as-built field (the same voxel block the
 Geant4 transport sees for the stochastic Voronoi; the analytic field for the periodic
 topologies), so that $N_\mathrm{eff}$ reflects the realised, not nominal, geometry.
 % SOURCE: analysis/e2_analysis.py (geom_asbuilt; raytrace.stats_from_chi)
 A central geometric finding is a periodic-vs-stochastic dichotomy: for the periodic
-lattices $N_\mathrm{eff}$ is set by topology and is essentially \emph{cell-independent}
-(at fixed depth), whereas for the stochastic Voronoi $N_\mathrm{eff}\propto 1/\text{cell}$.
+lattices $N_\mathrm{eff}$ is set by topology and is essentially cell-independent
+(at fixed depth), whereas for the stochastic Voronoi $N_\mathrm{eff}\propto 1/\text{cell}$
+(its consequences for the collapse span are visible in Figure~\ref{fig:neff_collapse}).
 % SOURCE: STATE.md (E1/S4 finding: "periodic N_eff cell-independent, stochastic prop 1/cell")
 
-\subsection*{[scaffold] The equal-areal-density control}
+Figure~\ref{fig:pt} shows the object the theory runs through: the realised $p(t)$ of
+three topologies at $f=0.40$, measured from the campaign runs' per-proton path
+lengths. All three share the same mean $\langle t\rangle\approx fL$ (the width is
+blind, Result~1) while $\mathrm{Var}(t)$ differs by a factor $4.5$ (the shape
+signal, Result~2): the periodic lattices are near-discrete mixtures of
+wall-crossing counts, including a large void-channel atom at $t=0$, whereas the
+stochastic Voronoi is continuous and much narrower, which is the dichotomy above
+expressed at the distribution level.
+% SOURCE: data/analysis/pt_hist.json (tools/make_pt_hist.py; P7 seeded runs)
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.62\linewidth]{fig_pt.pdf}
+  \caption{The line-integral distribution $p(t)$ for rectilinear, gyroid, and
+  Voronoi at $f=0.40$ and \SI{200}{MeV}, measured from the seeded campaign runs
+  ($3\times10^6$--$3\times10^7$ protons; \SI{0.2}{mm} display bins, linear
+  density scale per panel). All three
+  share the mean $\langle t\rangle=fL$ (dashed line) while
+  $\mathrm{Var}(t)$, and hence $N_\mathrm{eff}$ (labels), differs by a factor
+  $4.5$. The bold ticks at $t=0$ are the void-channel point masses, drawn with
+  their probabilities rather than as densities; the rectilinear
+  population at $t=L$ is the complementary through-solid fraction.}
+  \label{fig:pt}
+\end{figure}
+
+\subsection{The equal-areal-density control}
 Every structured target is paired with a homogeneous solid control matched to its
-\emph{mean traversed material} $\langle t\rangle = f\,L$, not to a fixed slab thickness:
+mean traversed material $\langle t\rangle = f\,L$, not to a fixed slab thickness:
 a lattice at infill $f$ is compared against a $t=f\,L$ PLA slab. This areal-density match
 is what isolates the geometry-induced contribution; an unmatched (fixed-thickness) control
 yields an unphysical (even negative) $\Delta\kappa_4$ for $f\neq0.40$.
 % SOURCE: data/analysis/CAMPAIGN_SIZING.md (areal-matched baseline finding); sim/campaign.py
 %   (SOLID_THICKS = {2,3,4,5} mm = f*L for f in {0.2,0.3,0.4,0.5})
 
-\subsection*{[scaffold] Print-realism inputs}
-To assess sensitivity to additive-manufacturing artifacts (Sec.~\ref{sec:sim},
+\subsection{Print-realism inputs}
+To assess sensitivity to additive-manufacturing artifacts (Section~\ref{sec:sim},
 print-realism systematic), the as-built voxel field is perturbed with four realistic
 fused-deposition-modelling effects: local infill-density variation, surface roughness /
 layer lines, strut/wall dimensional tolerance (over- and under-extrusion), and internal

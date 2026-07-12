@@ -18,6 +18,7 @@
 #define MCS_DETECTORCONSTRUCTION_HH
 
 #include "G4VUserDetectorConstruction.hh"
+#include "G4RotationMatrix.hh"  // G4RotationMatrix is a CLHEP typedef, not a class
 #include "globals.hh"
 
 class G4VPhysicalVolume;
@@ -45,6 +46,20 @@ class DetectorConstruction : public G4VUserDetectorConstruction {
   G4bool GetReflective() const { return fReflective; }
   G4double GetCellSize() const { return fCellSize; }
 
+  // M1 telescope: 6 scoring planes at z = {-300,-200,-100,+100,+200,+300} mm,
+  // gated OFF by default (campaign path unchanged). SteppingAction records the
+  // primary's (x,y) crossing at each plane; EventAction fills the "telescope"
+  // ntuple. Optional 50 um Si planes add realistic telescope scattering.
+  static constexpr G4int kNPlanes = 6;
+  G4bool GetTelescope() const { return fTelescope; }
+  G4int GetNPlanes() const { return kNPlanes; }
+  G4double GetPlaneZ(G4int i) const;                            // mm (G4 units)
+
+  // M2 incidence-angle tilt: rotate the target about x by fTilt (rad). Provenance getter
+  // returns degrees for the meta sidecar.
+  G4double GetTiltDeg() const;
+  G4double GetTilt() const { return fTilt; }   // rad (used by SteppingAction scoring)
+
   // Provenance for the sidecar.
   G4String GetGeomType() const { return fGeomType; }
   G4String GetTopology() const { return fTopology; }
@@ -59,6 +74,7 @@ class DetectorConstruction : public G4VUserDetectorConstruction {
   G4VPhysicalVolume* BuildSlab(G4LogicalVolume* world, G4Material* target);
   G4VPhysicalVolume* BuildSTL(G4LogicalVolume* world, G4Material* target);
   G4VPhysicalVolume* BuildVoxel(G4LogicalVolume* world, G4Material* target);
+  G4RotationMatrix* MakeTiltRot() const;   // M2: target rotation about x (nullptr if 0)
 
   G4GenericMessenger* fMessenger = nullptr;
   G4VPhysicalVolume* fTargetPV = nullptr;
@@ -79,6 +95,13 @@ class DetectorConstruction : public G4VUserDetectorConstruction {
   G4String fTopology = "";       // provenance tag
   G4double fInfill = 0.;         // provenance tag
   G4int fVoxelN = 0;             // voxel grid edge count (cubic), voxel mode
+
+  // M1 telescope.
+  G4bool fTelescope = false;     // enable 6-plane telescope scoring
+  G4bool fPlaneSi = false;       // place 50 um Si planes (else massless/virtual)
+
+  // M2 incidence-angle tilt (radians; set via /mcs/det/tilt in deg).
+  G4double fTilt = 0.;
 
   // Filled at Construct() time.
   G4double fTargetX0 = 0.;

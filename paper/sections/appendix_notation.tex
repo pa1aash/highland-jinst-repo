@@ -1,0 +1,62 @@
+% =====================================================================
+% Appendix: single notation table. Every symbol is used for exactly one quantity
+% (autocovariance Gamma(u) is distinct from the collapse ordinate C; the beam axis z
+% is distinct from the projectile charge z_p).
+% =====================================================================
+\section{Notation}
+\label{app:notation}
+
+Table~\ref{tab:notation} lists the principal symbols. Quantities local to a single
+derivation (for example the telegraph chord lengths $\Lambda_s$, $\Lambda_v$ of
+Section~\ref{sec:theory:limits}) are defined where used.
+
+\begin{table}[H]
+  \centering
+  \caption{Notation.}
+  \label{tab:notation}
+  \small
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabular}{@{}l p{0.74\linewidth}@{}}
+    \toprule
+    Symbol & Meaning \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textit{Geometry and material field}}\\
+    $z$ & beam-direction coordinate \\
+    $\mathbf{r}_\perp$ & transverse position \\
+    $L$ & target depth along the beam \\
+    $\chi(\mathbf{r}_\perp,z)$ & material indicator, $1$ in solid and $0$ in void \\
+    $f$ & solid volume (infill) fraction, $f=\langle\chi\rangle$ \\
+    $t$ & beam-direction material line-integral (equivalent solid thickness) \\
+    $p(t)$ & distribution of $t$ over the beam ensemble \\
+    $\mathrm{Var}(t)$ & variance of the line-integral $t$ \\
+    $\Gamma(u)$ & chord autocovariance of $\chi$ at lag $u$ along $z$ \\
+    $\ell_\mathrm{int}$ & directional integral correlation length \\
+    $N_\mathrm{eff}$ & effective cell count, $f(1-f)L^2/\mathrm{Var}(t)$ \\
+    $c$ & lattice or foam cell size \\
+    $c_\mathrm{break}$ & cell size below which the straight-chord model for $\mathrm{Var}(t)$ fails \\
+    $\alpha$ & target tilt (incidence) angle \\
+    $c_\mathrm{homog}$ & cell size below which the homogeneous (Gaussian) shape is recovered \\
+    $y_\mathrm{rms}$ & transverse multiple-scattering wander over depth $L$ \\
+    \addlinespace
+    \multicolumn{2}{@{}l}{\textit{Scattering}}\\
+    $X_0$ & radiation length \\
+    $\theta$ & projected kink angle \\
+    $\theta_0$ & Highland root-mean-square projected angle \\
+    $z_\mathrm{p}$ & projectile charge number ($z_\mathrm{p}=1$ for protons) \\
+    $\beta c p$ & velocity times momentum, the beam energy factor \\
+    $a$ & Highland scattering power (projected-angle variance per unit solid thickness) \\
+    $a_\mathrm{eff}$ & Geant4-effective scattering power, calibrated from the solid controls \\
+    $v(t)=a\,t$ & conditional projected-angle variance at fixed $t$ \\
+    \addlinespace
+    \multicolumn{2}{@{}l}{\textit{Cumulants and observables}}\\
+    $\kappa_2,\ \kappa_4$ & second and fourth cumulants of $\theta$ \\
+    $\gamma_2=\Delta\kappa_4/\kappa_2^2$ & geometry excess kurtosis (intrinsic floor subtracted) \\
+    $\kappa_M(t)=b\,t+b_2\,t^2$ & intrinsic Moli\`ere floor, the single-thickness fourth cumulant \\
+    $\Delta\kappa_4=3a^2\,\mathrm{Var}(t)$ & geometry-induced excess fourth cumulant \\
+    $C$ & collapse ordinate $\Delta\kappa_4/[3a_\mathrm{eff}^2 f(1-f)L^2]$, theory value $N_\mathrm{eff}^{-1}$ \\
+    $W(E)$ & fixed acceptance window for the windowed cumulants \\
+    $k_\mathrm{eff}=C\,N_\mathrm{eff}$ & scale-mixture closure ratio (unity when the law holds) \\
+    $\sigma$ & tail-robust core width of the kink distribution \\
+    \bottomrule
+  \end{tabular}
+\end{table}

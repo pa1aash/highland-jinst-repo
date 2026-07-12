@@ -16,7 +16,7 @@ void ActionInitialization::BuildForMaster() const {
 void ActionInitialization::Build() const {
   SetUserAction(new PrimaryGeneratorAction);
   SetUserAction(new RunAction);
-  auto eventAction = new EventAction;
+  auto eventAction = new EventAction(fDetector);
   SetUserAction(eventAction);
   SetUserAction(new SteppingAction(eventAction, fDetector));
 }

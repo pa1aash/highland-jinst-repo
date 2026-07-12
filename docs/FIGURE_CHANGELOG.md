@@ -1,0 +1,137 @@
+# Figure changelog — P5 overhaul (2026-07-11)
+
+## Referee round 2 (2026-07-11): explanatory figures added, validation split
+- **fig_pipeline (NEW, fig:pipeline):** left-to-right flowchart, inserted after the
+  topologies figure. One geometry source feeds three colour-coded lanes: Geant4
+  measurement chain (blue) -> measured Delta_kappa4; analytic prediction
+  (chord autocov -> Var(t) -> N_eff, black); ray-tracer (green) -> Var(t_act) ->
+  boundaries. Measured meets predicted at the N_eff-collapse box; dashed cross-link
+  = ray-tracer validation vs Geant4 (2.5/1.0/0.5 mm). Schematic, no data.
+- **fig_mechanism (NEW, fig:mechanism):** the scale-mixture concept, inserted in
+  Sec 2 after Eq (2.5). (a) proton pencil through a porous slab, rays accumulating
+  different solid path t at a common mean (accumulator bars); each kink
+  ~N(0,at). (b) marginal = p(t)-weighted sum of narrow+wide component Gaussians =
+  peaked/heavy-shouldered vs same-variance Gaussian (dashed); log-tail inset.
+  Schematic, illustrative values.
+- **fig_validation -> two panels (A2):** (a) NEW solid-slab Highland residual
+  (sigma_core/theta_0-1 vs t, 200/500/1000 MeV, 16 mm points annotated; committed
+  VALIDATION.md numbers, log-t); (b) the y=x ray-tracer-vs-Geant4 scatter with the
+  0.2 mm foam-scale chord-variance-ratio inset RESTORED (Geant4 0.854 vs transport
+  0.868, committed values hardcoded to match the caption). Width -> \linewidth.
+- **fig_pt (C1):** N_eff panel labels now read the canonical straight-chord N_eff
+  from e2_results_combined.json (Table 5 source), so Voronoi reads 9.3 not 9.4.
+
+
+One line per figure: what changed and why. Global first. Every figure was rebuilt through
+the shared style file and then reviewed one-by-one by an independent fresh-eyes pass; the
+fixes below include those findings.
+
+**Global (figs/src/figstyle.py v3).** Built at true JINST display width (0.72 x A4 =
+15.1 cm and the used fractions), so fonts are true-size; text set in newtx to match the
+jinstpub body font; one fixed topology encoding everywhere (rectilinear = red circle,
+Schwarz-P = green square, gyroid = blue triangle, Voronoi = orange inverted triangle,
+diamond = grey thin diamond); energy by marker fill (200 open / 500 half / 1000 filled);
+physics list by marker edge style (WentzelVI solid, Urban dashed); 300-dpi PNG previews
+written alongside every PDF.
+
+| Figure | What changed and why |
+|---|---|
+| fig_geometry (1) | Schematic arrows neutralised (were topology-coloured), scale bar put on a white chip (was invisible on the dark phase), line-integral t annotated on the beam path, kink-fan minimum opacity raised; caption now states that slice-plane solid fraction varies with depth. |
+| fig_validation (2) | Highland-offsets panel dropped (three numbers, now in the text); promoted to a single y=x panel with per-point cell-size labels (leader lines where points crowd); axis range extended so no CI is clipped; inset added showing the 0.2 mm foam-scale check on the committed chord-variance-ratio observable (0.854 vs 0.868). |
+| fig_width_invariance (3) | Re-plotted on a categorical axis grouped by topology, sub-grouped by fill, energy by marker fill with a visible dodge; +-8% band and unity line; framed opaque legend (was overprinting the band label); leading-zero ticks. Now includes the 1000 MeV periodic points. |
+| fig_neff_collapse_3energy (4) | Lower residual panel added (C x N_eff, log-x, pooled-fit 95% CI band) so deviations are visible point by point; per-energy x-dodge so the fill encoding survives overplotting; OLS fit drawn dashed on top of the derived line (was hidden); labelled x ticks 2/3/5/10/20; diamond flagged "excluded from fit" in the legend; truncated lower CIs noted in the caption. |
+| fig_boundary (5) | Both panels in micrometres; Geant4 anchors use the physics-edge encoding (filled solid edge = WentzelVI, open dashed = Urban) with a capped, labelled MSC-model bracket replacing the ambiguous connecting line; curves direct-labelled; c_homog drawn as the committed threshold band (gamma2 = 0.1-1); 100 MeV Geant4-confirmed onsets marked for both topologies; caption corrected (the pore band sits above c_homog; c_break crosses it). |
+| fig_rocking (6) | Prediction curves resampled at 0.5 deg (the gyroid structure above ~12 deg is converged chord-lattice commensurability, stated in the text); Geant4-run angles shown as rug ticks (the old open markers overstated a Geant4 measurement of N_eff); panel (b) now carries 2000-resample bootstrap 95% error bars with the two series dodged; tilt angle renamed alpha. |
+| fig_impact (7) | The theta=0 spike investigated and kept: it is physical (34% of protons through the rectilinear f=0.30 lattice traverse zero material) and is now annotated as the void-channel population; the slab curve is clean. Log-y ranges tightened, 0.1-sigma bin width stated, readable y ticks on the tail panel, integer-k ticks, ratio annotations kept clear of the frame. Reads the tracked f6_hist.json instead of the 159 MB npz. |
+| fig_posterior (8) | Flat recovered-value panel cut; single panel of posterior precision vs N for N_eff and f with the 1/sqrt(N) guide offset above the data (was drawn on top of the N_eff series) and series distinguished by marker shape and line style. |
+| fig_affordability (9, new) | The affordability curves moved out of the systematics figure into their own single panel in the channel section, with the measured campaign anchors marked, threshold labels moved clear of the curves, and the beam-time top axis. |
+| fig_systematics (10) | Rebuilt as three panels: print-realism tornado (tight limits, dominant tolerance pair in red, stated in the caption); periodic-only exponent per energy x physics list with the derived -1 and pooled-fit band (legend handles match the dashed-edge encoding); foam-scale gamma2 bars under both MSC models with value labels. The old inset-inside-a-panel is gone. |
+
+Removed relative to the previous set: the two-panel Highland-offsets figure content (text),
+fig_floor_correction (input artifact unrecoverable; methods text retained), and the merged
+boundary pair (already consolidated in the previous pass).
+
+## Refinement round (2026-07-11): fresh-eyes fleet on every figure + set-level audit
+
+Global: NEW figure fig_pt (the line-integral distribution p(t), the set auditor's
+highest-priority missing figure; data tools/make_pt_hist.py -> data/analysis/pt_hist.json
+from the seeded P7 runs). Figure count 10 -> 11 pre-merge; the posterior/affordability
+merge (post-campaign, with real subsample bootstraps replacing the law-scaled points)
+will bring it to 10.
+
+- fig_geometry: topology-coloured panel titles (seeds the paper-wide colour key), panel
+  letters (a)-(f), opaque scale-bar chip, schematic redrawn with a real longitudinal
+  rectilinear slice and the ray's solid crossings highlighted in red (t = sum of
+  highlighted segments); ray row chosen to cross strut bodies.
+- fig_pt (NEW): p(t) for rect/gyroid/voronoi f=0.40 at 200 MeV; shared mean line,
+  N_eff labels, void-channel atoms annotated; 0.4 mm display rebin of the 0.1 mm artifact.
+- fig_validation: inset boxed on white (axis-label confusion fix), Geant4 marker now
+  carries its bootstrap uncertainty (+-0.03, from the committed gamma2 1.965+-0.068),
+  fonts >=8pt, tick formats harmonised.
+- fig_width_invariance: diamond + thin-flagged Voronoi point INCLUDED (the `thin` flag is
+  a Delta-kappa4 QC cut, not a width cut; caption's "every configuration/five topologies"
+  now true; no quoted number changed, max dev stays 7.9%); +-8% label moved onto the band;
+  markers 5.0pt.
+- fig_neff_collapse_3energy: thin-flagged point drawn faint + disclosed; diamond extra
+  x-dodge (clears the Voronoi f=0.50 outlier pair); legend swatches bottom-half fill
+  (matches data); 8pt annotations; caption now discloses the +-5% energy dodge, the
+  beyond-range diamond pair, and names the pooled (200+500) OLS.
+- fig_boundary: GROUND-UP REDESIGN (author flagged "a mess"): both panels share one log
+  cell-size y-axis; pore band one continuous strip; panel (a) = gamma2 profile (x=gamma2)
+  with 3 open WentzelVI Geant4 anchors, MSC cluster/legend/regime-words CUT (MSC story
+  lives in fig_systematics); panel (b) = boundary map with c_break multipliers as line
+  labels, c_homog band recoloured neutral grey + labelled rectilinear-only, invented
+  geometric-mean midline REMOVED, 100 MeV onsets open markers at ~100 MeV, and the
+  ">= 2 orders of magnitude" gap arrow as the payoff.
+- fig_rocking: alpha>10deg shaded "transport prediction only"; tan(alpha)=1/4 annotation
+  at the commensurability peak; legend 8pt. (Text fix: N_eff 2.1->4.0 over 0-10deg, 4.4 is
+  the >=12deg plateau.)
+- fig_impact: slab long-dashed (greyscale), unit Gaussian dotted; spike leader retargeted
+  to the spike; k=5 ratio label moved clear of the line; p_void now read from
+  results/M1/f6_hist.json (computed from the pencil run tpla; hardcode removed).
+- fig_systematics: panels reordered to prose order (a=exponent, b=foam gamma2, c=tornado);
+  exponent panel markers all open with physics-by-edge-style only (fill/energy collision
+  removed); tornado rebuilt with cross-config min-max whiskers (tolerance visibly reaches
+  -18/+15% so the red "dominant" story is true), tolerance merged to one two-sided row,
+  rows sorted by largest shift, symmetric xlim, labels unabbreviated.
+- fig_affordability / fig_posterior: PENDING post-campaign merge into one two-panel
+  figure; posterior points to be replaced by REAL subsample bootstraps at 1e5/1e6/3e6
+  with 1e7 as a marked extrapolation (critic finding: current points are one 200k-event
+  bootstrap rescaled by the very 1/sqrt(N) law the guide line displays).
+
+## D10 reframe (2026-07-11): collapse figures re-rendered on the seeded full-floor campaign
+After the blind multi-agent adjudication resolved the collapse exponent (DEVIATIONS D10),
+two figures were regenerated from the fresh data and one panel redesigned:
+- fig_neff_collapse_3energy: reads the fresh e2_results_combined.json + e2_results_m3_1000.json;
+  dashed OLS fit now -0.916 (was -0.983) and rides above the parameter-free line at high
+  N_eff; bottom C*N_eff panel shows the periodic cluster on 1.0 and Voronoi f=0.50 pulled to
+  1.22/1.26. Caption fixed: four thin Voronoi points excluded (was "one"), slope stated.
+- fig_systematics panel (a): redesigned. Was periodic-only WVI-vs-Urban absolute exponents
+  from the sparse (n=4) pre-seed e5 subset, which no longer matched the fresh headline. Now
+  plots the fresh periodic-only WentzelVI exponent at 200/500/1000 MeV (-0.97/-0.89/-1.02,
+  n=12 each, matching Table 2 and the text) with the derived -1 line and the pooled-fit band;
+  the MSC-model shift (<0.05) is stated in text. Panels (b) foam gamma2 and (c) tornado
+  unchanged.
+- appendix_configs (new Table 5, longtable): per-config dk4[CI] + C*N_eff for all 50 rows,
+  inserted after the notation appendix; renders across two pages, primary build 0 overfull.
+
+## Professional-clarity pass (2026-07-11, same day): aesthetics doctrine applied set-wide
+Author verdict on the previous state: confusing/unprofessional. Root causes addressed:
+sentences on the canvas, small type, half-empty axes, legend/label overload.
+- figstyle: type scale raised (ticks 9pt, axis labels 10pt, legend 9pt, base 9.5pt),
+  data lines 1.6pt; annotation doctrine codified in the header (<=2 short in-axes labels,
+  no sentences, no data-crossing leaders, one legend max, direct labels for <=3 series,
+  no half-empty ranges).
+- fig_pt: REDESIGNED as three stacked small multiples (linear density per panel, filled
+  steps, void atoms as bold ticks with printed probabilities, one shared mean line).
+- fig_boundary: panel (a) given its own data range (half-empty shared axis removed);
+  panel (b) stripped of the two-sentence annotation and long labels (multipliers to the
+  caption/equation); onsets tag shortened; gap arrow label now ">= 10^2 x".
+- fig_rocking: legend removed (direct curve labels); shading lightened.
+- fig_systematics: (a) in-axes note removed, legend to empty upper-left; (b) angled model
+  labels, zero-based y; type raised throughout.
+- fig_validation: in-inset value texts removed (caption carries 0.868/0.854).
+- fig_collapse: hero-line label shortened.
+- fig_geometry: schematic tag shortened, ray crossings heavier (3.4pt).
+- fig_affordability: per-anchor "measured" labels, larger dots.
+All eleven figures rebuilt; every one re-inspected at 300 dpi.

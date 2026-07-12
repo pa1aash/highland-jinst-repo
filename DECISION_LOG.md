@@ -1,6 +1,51 @@
 # DECISION_LOG.md — framing decision history
 
-## ENTRY 2 (S5-reframe, 2026-06-21) — PHYSICS-DIRECTION CORRECTION (current, supersedes Entry 1)
+## ENTRY 3 (Phase 1, 2026-07-10) — PRESENTATION REFRAME: honest-positive + microstructure channel re-opened (current, supersedes Entry 2 on *framing*; physics unchanged)
+
+User-directed (master work order), calibrated "whatever is correct and honest". This
+changes **presentation and scope**, not a single number: the physics of Entry 2 (width
+theorem, N_eff⁻¹ law, the two boundaries, foam-failure regime) is intact and still leads.
+
+**What changes.**
+1. **Tone → honest-positive.** Lead with the three robust pillars as a *protective theorem*
+   (width is geometry-blind → every width-based material-budget measurement and homogenised-
+   slab model is safe for σ), a *universal parameter-free law* (Δκ4 = 3a²Var(t) ∝ 1/N_eff),
+   and *design-rule validity boundaries* (c_break, c_homog). "Broad failure of the
+   homogeneous approximation" becomes "homogenisation is exactly half-valid".
+2. **Re-open the fourth-cumulant microstructure channel** — the framing `ROADMAP_SOURCE.md`
+   and Entry 1 deliberately dropped ("stop selling it as a new imaging channel: circular;
+   statistically hopeless"). It returns as a **bounded, explicitly-costed corollary**, not a
+   headline "opportunity", with the guards that answer the two prior objections:
+   - *"statistically hopeless"* → N3 **quantifies** the feasibility (posterior width on N_eff
+     vs proton count) and the cost is stated up front (~10³–10⁶× the width channel).
+   - *"circular"* → the paper's own universality law makes **topology class NOT identifiable**
+     from the angular distribution; this is stated as a limitation, not hidden.
+   - The X-ray dark-field link is an **analogy** (identical cumulant mechanics: photons get
+     texture from the 2nd moment, charged particles must pay in the 4th), NOT a claim of a
+     deployed imaging system.
+3. **Drop medical-physics framing entirely** (Ground Rule 7): no therapy energies, range
+   modulators, dose, SOBP, or clinical pCT as motivation. Motivation is detector-physics
+   (low-mass supports, printed active detectors, carbon foam). Proton-CT hardware is
+   mentioned once, only as an existing single-proton-rate beam source in the feasibility
+   subsection.
+4. **New pillars to be added as results land** (tier-labelled): M1 track-reconstruction
+   impact, M2 orientation dependence, N3 Bayesian metrology, dark-field analogy prose. The
+   strength of the "ignoring the tail costs reconstruction performance" statement is set by
+   the **measured M1 numbers** (contingency C2 downgrades it to the measured value; never
+   inflated).
+
+**Guardrails (why this is not a return to over-claim).** A printed **claim-tier table**
+(ANCHORED / PREDICTED / QUALITATIVE) gates every foam-scale and stochastic statement; the
+honest-cost statements and topology-non-identifiability are in the abstract-adjacent text,
+not buried; C2 governs the impact claim. The anti-fishing guard (Entry 1) and the dropped
+FDM-printability claim are NOT reopened.
+
+**Unaffected.** Entry 2's physics direction; all committed numbers; the gated primacy
+sentence stays gated pending the `vu2021angular` reading.
+
+---
+
+## ENTRY 2 (S5-reframe, 2026-06-21) — PHYSICS-DIRECTION CORRECTION (supersedes Entry 1; superseded on *framing* by Entry 3)
 
 The S5-audit (commit 53b3106, `data/analysis/DIRECTION_AUDIT.md`) confirmed from
 data that Entry 1's directional reading was inverted. This entry records the

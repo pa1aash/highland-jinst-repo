@@ -3,6 +3,7 @@
 
 #include <filesystem>
 #include <fstream>
+#include <string>
 #include <system_error>
 
 #include "DetectorConstruction.hh"
@@ -26,6 +27,17 @@ RunAction::RunAction() {
   am->CreateNtupleDColumn("thetax");
   am->CreateNtupleDColumn("thetay");
   am->CreateNtupleDColumn("tpla");   // PLA path length [mm] (geometry probe)
+  am->FinishNtuple();
+
+  // M1 telescope ntuple (id 1): filled only when /mcs/det/telescope 1 (else empty).
+  am->CreateNtuple("telescope", "6-plane telescope hits [mm] + truth kink [rad]");
+  for (G4int i = 0; i < DetectorConstruction::kNPlanes; ++i)
+    am->CreateNtupleDColumn("x" + std::to_string(i));
+  for (G4int i = 0; i < DetectorConstruction::kNPlanes; ++i)
+    am->CreateNtupleDColumn("y" + std::to_string(i));
+  am->CreateNtupleDColumn("tpla");
+  am->CreateNtupleDColumn("thetax");
+  am->CreateNtupleDColumn("thetay");
   am->FinishNtuple();
 }
 
@@ -92,6 +104,7 @@ void RunAction::WriteMetadataSidecar(const G4Run* run) const {
     << "  \"topology\": \"" << det->GetTopology() << "\",\n"
     << "  \"infill\": " << det->GetInfill() << ",\n"
     << "  \"cell_mm\": " << det->GetCellSize() / mm << ",\n"
+    << "  \"tilt_deg\": " << det->GetTiltDeg() << ",\n"
     << "  \"depth_mm\": " << det->GetTargetDepth() / mm << ",\n"
     << "  \"ntile\": " << det->GetNTile() << ",\n"
     << "  \"reflective\": " << (det->GetReflective() ? 1 : 0) << ",\n"
