@@ -24,26 +24,27 @@ topologies, four fill fractions, and proton kinetic energies from 100 to 1000 Me
 
 ## Main results
 
-1. **The width is protected.** The scattering width is geometry-blind: the second cumulant
-   of a structured target equals that of its equal-mean-material solid to within a few
-   percent across every topology, fill, and energy tested. Width-based material-budget
-   measurements and homogeneous-slab transport models are therefore safe for the width.
+1. **The width is protected.** The scattering width is geometry-blind: after correcting
+   for each target's realised mean path, all 52 configurations close within 1.9%.
+   Width-based material-budget measurements and homogeneous-slab transport models are
+   therefore safe for the width.
 
 2. **The shape follows a universal microstructure law.** The porosity imprints an excess
    fourth cumulant that follows a single parameter-free law, scaling as the inverse of an
    effective cell count computable from the structure's chord statistics. Full Geant4
-   confirms the law across topologies and three energies, with a fitted exponent consistent
-   with the derived value of minus one, robust to the multiple-scattering model and to
-   orientation.
+   confirms the measured-path law to the percent level across topologies and three
+   energies. The free straight-chord collapse exponent is $-0.916$; fixing the derived
+   exponent at minus one gives unit closure, while the residual slope shift is carried by
+   the stochastic high-fill targets.
 
-3. **Two cell-size validity boundaries** turn the law into a design rule; the detector-foam
-   and 3D-print pore band sits orders of magnitude above the recovery boundary at every
-   practical energy, so the shape failure covers it.
+3. **Two cell-size validity boundaries** turn the law into a design rule. Geant4 anchors
+   the shape failure at printable and foam-scale cells; a threshold-defined transport
+   extrapolation places recovery at or below the micron scale.
 
-4. **A measured reconstruction cost.** A homogeneous-slab track fit through a printed
-   lattice sees a real excess of large-angle kink outliers, a higher track-loss rate at
-   standard quality cuts, and a broader impact-parameter tail, quantified at the measured
-   magnitude.
+4. **A simulated reconstruction consequence.** A homogeneous-slab track fit through a
+   printed lattice sees a real excess of large-angle kink outliers, a higher track-loss
+   rate at standard quality cuts, and a broader impact-parameter tail, quantified in the
+   Geant4 study.
 
 5. **A costed contrast channel.** The fourth cumulant is a charged-particle analogue of
    X-ray dark-field contrast: it reads sub-resolution microstructure the width cannot see,
@@ -53,9 +54,8 @@ topologies, four fill fractions, and proton kinetic energies from 100 to 1000 Me
 
 The work is squarely within JINST's instrumentation scope: it concerns the material budget
 and tracking behaviour of additively manufactured and foam detector structures, and it gives
-designers a closed-form criterion for when the homogeneous approximation is safe. To our
-knowledge there is no prior geometry-induced fourth-cumulant criterion for the validity of
-homogenised multiple scattering. The closest adjacent work uses angular kurtosis as an
+designers a closed-form criterion for when the homogeneous approximation is safe. We
+position the contribution against the closest adjacent work, which uses angular kurtosis as an
 image-quality metric to be minimised through momentum correction (arXiv:2509.12800); in our
 setting the same cumulant mechanics run in the opposite direction, with the geometry
 imprinting the signal rather than the beam degrading it. The manuscript discusses this

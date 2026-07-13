@@ -30,8 +30,9 @@ input regenerates from tracked artifacts.
 4. **Affordability (honest)** — the track count to *measure* the shape at fixed
    areal density vs the ~10⁸-track width-imaging scale.
 
-Target venue: **JINST** (primary), NIM A / EPJ Plus (secondary). Manuscript in
-`elsarticle`. arXiv (physics.ins-det) before journal submission.
+Target venue: **JINST** (primary), with NIM A as a maintained fallback. The
+primary manuscript uses the vendored official `jinstpub` style; the fallback
+uses `elsarticle`. arXiv (physics.ins-det) is planned before journal submission.
 
 ## Layout
 
@@ -41,8 +42,8 @@ Target venue: **JINST** (primary), NIM A / EPJ Plus (secondary). Manuscript in
 | `geom/` | Five topology generators (STL/GDML) + the ray-tracer for `p(t)`, `S2`, `ℓ_int`, `N_eff`. |
 | `data/` | `runs/` (Geant4 output), `geom_stats/` (ray-tracer output), `analysis/` (cumulants, MLE, affordability). |
 | `analysis/` | `lib/` — shared cumulant-deconvolution / mixture-MLE / GoF utilities. |
-| `figs/` | `src/` — one script per manuscript figure (F1–F8). |
-| `paper/` | `elsarticle` manuscript: `main.tex`, `sections/`, `references.bib`, `highlights.tex`, `Makefile`. |
+| `figs/` | Eleven active publication figures, their vector/TikZ or Python sources, and review previews. |
+| `paper/` | Primary JINST wrapper `main.tex`, shared sections, references, official style, fallback wrapper, and build files. |
 
 ## From-scratch build order
 
@@ -59,19 +60,23 @@ The series builds bottom-up, then writes:
 7. **S7** — **E3** affordability.
 8. **S8** — **E4** print-realism.
 9. **S9** — **E5** MSC-model systematic (one point + scans).
-10. **S10** — figures F1–F8.
+10. **S10** — publication figures and visual review.
 11. **S11** — paper draft §1–§8.
 12. **S12** — finalize, polish, arXiv prep, submit.
 
 ## Build the paper
 
 ```bash
-cd paper && make pdf      # → paper/main.pdf  (latexmk + elsarticle)
+cd paper
+make figures              # regenerate the eleven active publication figures
+make pdf                  # → paper/main.pdf (latexmk + jinstpub)
+make nima                 # optional NIM A fallback
 ```
 
-Requires a TeX Live install with the package stack documented (and verified to
-compile together) in `paper/TEXDEPS.md` — `elsarticle` + `siunitx` live in the
-user tree at `~/Library/texmf`; the rest are in the TeX Live base.
+Requires the TeX and Python package stacks documented in `paper/TEXDEPS.md` and
+`environment.yml`. The repository vendors the JINST style, bibliography style,
+tracked analysis products, and publication PDFs; no network access is needed for
+a release rebuild once those dependencies are installed.
 
 ## Licensing
 

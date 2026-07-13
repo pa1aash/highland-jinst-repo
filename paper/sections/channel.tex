@@ -23,7 +23,7 @@ channel costs and what it can and cannot identify.
 \subsection{Statistical cost and beam time}
 \label{sec:afford}
 The geometry signal is a small deconvolved fourth cumulant, so its statistical cost is set
-by the signal size. Scaling the measured campaign $\Delta\kappa_4$ fractional
+by the signal size. Scaling the simulated campaign $\Delta\kappa_4$ fractional
 confidence interval by the moment-estimator law (standard error $\propto 1/\sqrt{N}$), a
 printable-relevant configuration (rectilinear or gyroid, $N_\mathrm{eff}\sim\!2\!-\!4$)
 resolves the deconvolved $\Delta\kappa_4$ to $10\%$ in $\sim\!3\!-\!9\times10^6$ protons,
@@ -55,20 +55,20 @@ We report no beam measurement here (Section~\ref{sec:limitations}).
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{fig_affordability.pdf}
-  \caption{The cost and the reach of the shape channel. (a) Fractional 95\%
-  confidence interval
-  on the
-  deconvolved $\Delta\kappa_4$ against proton count, scaled from the measured
+  \caption{The cost and the reach of the shape channel. (a) Full width of the
+  fractional 95\% confidence interval on the
+  deconvolved $\Delta\kappa_4$ against proton count, scaled from the simulated
   \SI{200}{MeV} campaign intervals by the $1/\sqrt{N}$ moment-estimator law; the
-  filled markers are the measured campaign anchors from which each line is scaled
+  filled markers are the Geant4 campaign anchors from which each line is extrapolated
   (rectilinear $f=0.40$, gyroid $f=0.40$, Voronoi $f=0.30$). The top axis
   converts to beam time at the demonstrated \SI{1}{MHz} proton-CT
-  rate~\cite{johnson2017}; dotted lines mark the $30$, $20$ and $10\%$ targets. The
-  width channel reaches the same fractional precision at $10^3$--$10^4$ times fewer
-  protons, far off scale to the left (see text). (b) Relative $1\sigma$ bootstrap
+  rate~\cite{johnson2017}; dotted lines mark the $20$ and $10\%$ targets. For the
+  printable configurations, the width channel reaches the same fractional precision
+  with $10^3$--$10^4$ times fewer protons, far off scale to the left; the stochastic
+  case is costlier (see text). (b) Relative $1\sigma$ bootstrap
   width of the recovered $(f,N_\mathrm{eff})$ for the anchored rectilinear $f=0.30$
   \SI{200}{MeV} run: filled markers are genuine bootstrap resamples at each $N$;
-  the open markers at $N=10^7$ are a $\sqrt{N}$ extrapolation from the measured
+  the open markers at $N=10^7$ are a $\sqrt{N}$ extrapolation from the simulated
   full-run point.}
   \label{fig:affordability}
 \end{figure}
@@ -104,7 +104,7 @@ the matched subtraction removes.) Three configurations survive the dilution:
   $\kappa_2^\mathrm{elem}/\kappa_2^\mathrm{tot}$ (Section~\ref{sec:orientation}).
 \end{enumerate}
 
-\subsection{Recovery of $N_\mathrm{eff}$ and $f$ from the cumulants}
+\subsection{Recovery of \texorpdfstring{$N_\mathrm{eff}$ and $f$}{N-eff and f} from the cumulants}
 \label{sec:metrology}
 Because $\kappa_2=a\langle t\rangle$ and $\Delta\kappa_4=3a^2\mathrm{Var}(t)$ determine
 $(f,N_\mathrm{eff})$ bijectively given $(a,L)$, the two cumulants recover
@@ -121,7 +121,7 @@ The two channels separate cleanly (Figure~\ref{fig:affordability}b): $f$, the wi
 (second-moment)
 observable, is recovered to $0.8\%$ already at $N=10^5$, while $N_\mathrm{eff}$, the
 fourth-cumulant observable, is recovered to $14\%$ at $N=10^5$ and $2.6\%$ at the full-run
-$3\times10^6$, the measured widths following the $1/\sqrt{N}$ sampling law; extrapolating
+$3\times10^6$, with the bootstrap widths following the $1/\sqrt{N}$ sampling law; extrapolating
 to $N=10^7$ gives $1.4\%$. This is the price and the reach of the channel: the microstructure scale
 $N_\mathrm{eff}$ is metrologically accessible, but at a proton count orders of magnitude above a
 width measurement (Section~\ref{sec:afford}). The two cost statements use different
@@ -152,8 +152,8 @@ only. Table~\ref{tab:tiers} collects the claims and their evidence.
     \toprule
     Claim & Evidence \\
     \midrule
-    Width invariance $\kappa_2^\mathrm{struct}/\kappa_2^\mathrm{solid}=1.00$ &
-      Geant4: five topologies, four fills, three energies \\
+    Realised-path width closure $R_\mathrm{width}=1$ to $1.9\%$ &
+      Geant4: 52 configurations, five topologies, three energies \\
     $\Delta\kappa_4=3a^2\mathrm{Var}(t)$ law ($k_\mathrm{eff}=1.00\pm0.01$);
       $N_\mathrm{eff}^{-1}$ collapse (exponent $-0.92$) &
       Geant4 at 200, 500, and 1000 MeV \\
@@ -163,8 +163,8 @@ only. Table~\ref{tab:tiers} collects the claims and their evidence.
       Transport-derived; Geant4-confirmed at \SI{100}{MeV} \\
     Foam-scale $\gamma_2$ at \SI{0.2}{mm}, rectilinear ($1.97$/$0.90$) &
       Geant4, under both MSC models \\
-    Recovery scale $c_\mathrm{homog}\!\sim\!\si{\micro\metre}$ &
-      Predicted by the validated transport tool; threshold-dependent \\
+    Recovery scale $c_\mathrm{homog}\!\lesssim\!\SI{1}{\micro\metre}$ &
+      Threshold envelope extrapolated below the transport sweep floor \\
     Smooth-TPMS shape at foam scale &
       Predicted by the validated transport tool \\
     Voronoi angular-space $\Delta\kappa_4$ magnitude &

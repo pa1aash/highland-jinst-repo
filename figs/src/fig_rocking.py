@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """fig_rocking.py -- orientation dependence.
 
-(a) N_eff(alpha) for rectilinear and gyroid: solid curves = tilted-chord transport
-    prediction; short on-curve ticks flag the angles at which Geant4 was run. The
+(a) N_eff(alpha) for rectilinear and gyroid: curves = tilted-chord transport
+    prediction; a bottom rug flags the angles at which Geant4 was run. The
     gyroid rocking curve peaks at the chord-lattice commensurability tan(alpha)=1/4.
     The window is the scan range the caption describes (rise + peak); the analytic
     prediction is rendered on a fine angular grid so it reads smooth.
@@ -30,18 +30,20 @@ ASHADE = 10.0        # Geant4 was run up to 10 deg; beyond is prediction only
 
 def main():
     cj = fs.loadr("M2", "collapse_theta.json")
-    fig, (axL, axR) = plt.subplots(1, 2, figsize=(fs.FULL, fs.FULL * 0.46))
+    fig, (axL, axR) = plt.subplots(1, 2, figsize=(fs.FULL, fs.FULL * 0.49))
 
     # ---- (a) N_eff(alpha): smooth prediction curves + Geant4-run ticks ----------
     grid = np.arange(0.0, AMAX + 0.001, 0.25)   # fine grid -> smooth render
     for topo in ("gyroid", "rectilinear"):
         ne = np.array([m2_tilt.neff_tilted(topo, float(t))["N_eff"] for t in grid])
-        axL.plot(grid, ne, "-", color=fs.COLORS[topo], lw=1.7, zorder=4,
+        axL.plot(grid, ne, ls=fs.LINESTYLES[topo], color=fs.COLORS[topo],
+                 lw=1.8, zorder=4,
                  solid_capstyle="round")
         runs = sorted(r["theta"] for r in cj["rows"] if r["topo"] == topo)
-        yr = [m2_tilt.neff_tilted(topo, float(t))["N_eff"] for t in runs]
-        axL.plot(runs, yr, marker="|", color=fs.COLORS[topo], ms=8, mew=1.5,
-                 ls="", zorder=5)
+        rug_y = 0.035 if topo == "rectilinear" else 0.075
+        axL.plot(runs, [rug_y] * len(runs), marker=fs.MARKERS[topo],
+                 transform=axL.get_xaxis_transform(), color=fs.COLORS[topo],
+                 ms=4.8, mfc="white", mew=1.0, ls="", zorder=5, clip_on=False)
 
     axL.set_yscale("log")
     axL.set_xlim(-0.5, AMAX + 0.3)
@@ -53,12 +55,12 @@ def main():
     # one subtle band: beyond 10 deg is transport prediction only (caption says so)
     axL.axvspan(ASHADE, AMAX + 0.3, color=fs.FAINT, alpha=0.16, lw=0, zorder=0)
     # a very short in-band cue so the band reads without the caption
-    axL.text(15.7, 2.15, "prediction only", fontsize=8, color=fs.MUTE,
-             ha="center", va="center", zorder=1)
+    axL.text(17.7, 660, "prediction only", fontsize=8.5, color=fs.MUTE,
+             ha="right", va="top", zorder=1)
 
     # label sits directly above the (self-evident) commensurability peak; no
     # arrowhead/caret -- the peak is the gyroid maximum right below it.
-    axL.text(APEAK, 430, r"$\tan\alpha=1/4$", fontsize=9, color=fs.MUTE,
+    axL.text(APEAK, 250, r"$\tan\alpha=1/4$", fontsize=9, color=fs.MUTE,
              ha="center", va="bottom")
     # direct curve labels (no legend in this figure)
     axL.text(3.4, 8.4, "gyroid", fontsize=9.5, color=fs.COLORS["gyroid"],
@@ -66,12 +68,12 @@ def main():
     axL.text(12.5, 3.55, "rectilinear", fontsize=9.5,
              color=fs.COLORS["rectilinear"], ha="center", va="top")
     fs.despine(axL)
-    fs.panel(axL, "a")
+    fs.panel_title(axL, "a", "Predicted orientation response")
 
     # ---- (b) prefactor C*N_eff(alpha) with bootstrap 95% errors -----------------
-    YLO, YHI = 0.6, 1.4
-    lab_pos = {"gyroid": (2.4, 1.235, "bottom"),
-               "rectilinear": (7.2, 0.86, "top")}
+    YLO, YHI = 0.1, 1.72
+    lab_pos = {"gyroid": (2.4, 1.32, "bottom"),
+               "rectilinear": (7.2, 0.82, "top")}
     for topo in ("rectilinear", "gyroid"):
         runs = sorted([r for r in cj["rows"] if r["topo"] == topo and r["dk4"] > 0],
                       key=lambda r: r["theta"])
@@ -81,43 +83,21 @@ def main():
         v = np.array([r["ratio"] for r in runs])
         lo = np.array([r.get("ratio_lo", r["ratio"]) for r in runs])
         hi = np.array([r.get("ratio_hi", r["ratio"]) for r in runs])
-        axR.plot(th, v, "-", color=col, lw=1.2, zorder=3)   # connect the markers
-        onscale = (lo >= YLO) & (hi <= YHI)
-        axR.errorbar(th[onscale], v[onscale],
-                     yerr=[v[onscale] - lo[onscale], hi[onscale] - v[onscale]],
-                     fmt=fs.MARKERS[topo], color=col, ms=5.5, mfc="white", mew=1.1,
-                     ls="", elinewidth=0.9, capsize=2.4, capthick=0.8, zorder=4)
-        # off-scale CI: marker in place, arrowheads to the frame edge(s)
-        for j in np.where(~onscale)[0]:
-            axR.plot(th[j], v[j], fs.MARKERS[topo], color=col, ms=5.5, mfc="white",
-                     mew=1.1, zorder=5)
-            if hi[j] > YHI:
-                axR.annotate("", xy=(th[j], YHI - 0.01), xytext=(th[j], v[j]),
-                             arrowprops=dict(arrowstyle="-|>", color=col, lw=0.9,
-                                             shrinkA=0, shrinkB=0), zorder=4)
-            if lo[j] < YLO:
-                axR.annotate("", xy=(th[j], YLO + 0.01), xytext=(th[j], v[j]),
-                             arrowprops=dict(arrowstyle="-|>", color=col, lw=0.9,
-                                             shrinkA=0, shrinkB=0), zorder=4)
+        axR.errorbar(th, v, yerr=[v - lo, hi - v], fmt=fs.MARKERS[topo],
+                     color=col, ms=5.8, mfc="white", mew=1.1, ls="",
+                     elinewidth=0.9, capsize=2.4, capthick=0.8, zorder=4)
         x, y, va = lab_pos[topo]
         axR.text(x, y, topo, fontsize=9.5, color=col, ha="center", va=va)
-
-    # name the one off-scale interval (gyroid, alpha=10): leader onto ITS shaft,
-    # so the annotation cannot be read against the 5-degree error bar (G6)
-    axR.annotate(r"95\% CI 0.14--1.65", xy=(10.04, 1.25), xytext=(9.35, 1.325),
-                 fontsize=7.5, color=fs.MUTE, ha="right", va="center",
-                 arrowprops=dict(arrowstyle="-", color=fs.MUTE, lw=0.6,
-                                 shrinkA=2, shrinkB=1))
 
     axR.axhline(1.0, color=fs.MUTE, lw=0.9, ls=(0, (4, 3)), zorder=2)
     axR.set_xlim(-0.6, 11.2)
     axR.set_ylim(YLO, YHI)
     axR.set_xticks([0, 2, 4, 6, 8, 10])
-    axR.set_yticks([0.75, 1.00, 1.25])
+    axR.set_yticks([0.5, 1.0, 1.5])
     axR.set_xlabel(r"incidence tilt $\alpha$ [deg]")
     axR.set_ylabel(r"$C\,N_\mathrm{eff}(\alpha)$")
     fs.despine(axR)
-    fs.panel(axR, "b")
+    fs.panel_title(axR, "b", "Geant4 closure under tilt")
 
     fs.save(fig, "fig_rocking")
     return 0

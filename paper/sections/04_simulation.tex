@@ -78,8 +78,9 @@ systematic.
 % SOURCE: data/analysis/e2_methods_lock.md; analysis/e2_analysis.py (build_floor);
 %   STATE.md Phase-0b (physical-form floor).
 The correction acts where it should: it restores the stochastic-Voronoi scale-mixture
-closure ratio $k_\mathrm{eff}$, the measured $\Delta\kappa_4$ divided by the predicted
-$3a_\mathrm{eff}^2\,\mathrm{Var}(t)$ (unity when the law holds), from
+closure ratio $k_\mathrm{eff}$, the measured $\Delta\kappa_4$ divided by
+$3a_\mathrm{eff}^2\,\mathrm{Var}(t_\mathrm{pla})$ (unity when the measured-path law
+holds), from
 $\overline{k_\mathrm{eff}}=2.05$ to $0.96$ while leaving the periodic lattices essentially
 unchanged. The per-config correction is keyed to the floor-bias/signal variable
 $\mathrm{skew}(t_\mathrm{pla})/\mathrm{Var}(t_\mathrm{pla})$ (correlation $\rho=0.80$), not to
@@ -94,8 +95,11 @@ separates cleanly from the intrinsic solid floor and from any beam or telescope
 contribution: $\kappa_4^\mathrm{tot}=\kappa_4^\mathrm{geom}+\kappa_4^\mathrm{floor}+
 \kappa_4^\mathrm{tel}$. Second, a Gaussian contributes exactly zero fourth cumulant,
 so any Gaussian element of the measurement (hit-position resolution, multiple scattering
-in massless or thin scoring planes, a Gaussian beam divergence or momentum spread) leaves
-$\kappa_4$ invariant. Only non-Gaussian telescope tails survive, and these are
+in massless or thin scoring planes, or a Gaussian beam divergence) leaves
+$\kappa_4$ invariant. A momentum spread instead creates a scale mixture and a nonzero
+fourth cumulant, but it is common to the structured target and matched control and
+therefore cancels to first order in their difference (quantified in
+Section~\ref{sec:beamsys}). Only non-Gaussian telescope tails survive, and these are
 target-independent, so the target-in/target-out subtraction (Result~3) removes them at
 matched acceptance, cancelling every target-independent contribution and the telescope's own
 material to first order in $t/X_0$. The geometry-induced $\Delta\kappa_4$ is therefore immune

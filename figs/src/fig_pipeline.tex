@@ -1,0 +1,94 @@
+% fig_pipeline.tex -- analysis pipeline flowchart (TikZ, from scratch).
+% Three lanes: Geant4 measurement (blue) / analytic prediction (black) /
+% transport ray-tracer (green); one geometry source feeds all three; the
+% measured Delta_kappa4 and the predicted N_eff meet at the collapse test.
+% The ray-tracer <-> Geant4 validation link routes around the left margin
+% (orthogonal, dashed) so no connector crosses another.
+% Build: pdflatex -output-directory=../../figs fig_pipeline.tex
+% Colours/typography match figstyle.py + jinstpub (newtx).
+\documentclass[tikz]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usetikzlibrary{arrows.meta,calc}
+
+\definecolor{laneblue}{HTML}{2F5D8A}   % Geant4 chain (gyroid blue, reused)
+\definecolor{lanegreen}{HTML}{3F7D5B}  % ray-tracer (Schwarz-P green, reused)
+\definecolor{hero}{HTML}{1A1A1A}
+\definecolor{mute}{HTML}{7A7A7A}
+
+% box title line / box sub line (operation + key parameter)
+\newcommand{\bt}[1]{{\fontsize{7.4}{8.8}\selectfont\color{hero}#1}}
+\newcommand{\bsub}[1]{{\fontsize{6.6}{7.8}\selectfont\color{mute}#1}}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm, y=1mm,
+  box/.style={draw=#1, line width=0.32mm, rounded corners=1.1mm, fill=#1!4,
+              align=center, inner xsep=1.2mm, inner ysep=1.2mm,
+              text width=22.5mm, minimum height=10.5mm},
+  lab/.style={font=\fontsize{7.0}{8.0}\selectfont, inner sep=0.4mm},
+  flow/.style={-{Stealth[length=2.0mm, width=1.7mm]}, line width=0.30mm, draw=#1}]
+
+% ---------------- geometry source ----------------
+\node[box=hero, text width=15mm, minimum height=15mm] (geo) at (6,31)
+  {\bt{Geometry}\\ \bsub{analytic field}\\[-0.7ex] \bsub{or voxel}};
+
+% ---------------- top lane: Geant4 measurement ----------------
+\node[box=laneblue] (g1) at (34,52)
+  {\bt{Geant4 transport}\\ \bsub{\texttt{FTFP\_BERT}+opt4}};
+\node[box=laneblue] (g2) at (62.5,52)
+  {\bt{Per-proton scoring}\\ \bsub{$\theta_x,\ \theta_y,\ t_\mathrm{pla}$}};
+\node[box=laneblue] (g3) at (91,52)
+  {\bt{Windowed $\kappa_2,\ \kappa_4$}\\ \bsub{$W(E)=5\,\sigma_\mathrm{core}$}};
+\node[box=laneblue] (g4) at (119.5,52)
+  {\bt{Deconvolve floor}\\ \bsub{subtract control}};
+\draw[flow=laneblue] (g1) -- (g2);
+\draw[flow=laneblue] (g2) -- (g3);
+\draw[flow=laneblue] (g3) -- (g4);
+
+% ---------------- middle lane: analytic prediction ----------------
+\node[box=hero] (p1) at (38.5,31)
+  {\bt{Chord autocov.}\\ \bsub{$\Gamma(u)$}};
+\node[box=hero] (p2) at (70,31)
+  {\bt{Line-integral}\\ \bsub{$\mathrm{Var}(t)$}};
+\node[box=hero] (p3) at (101.5,31)
+  {\bt{Straight-chord}\\ \bsub{$N_\mathrm{eff}$}};
+\draw[flow=hero] (p1) -- (p2);
+\draw[flow=hero] (p2) -- (p3);
+
+% ---------------- bottom lane: transport ray-tracer ----------------
+\node[box=lanegreen] (r1) at (34,10)
+  {\bt{Ray-tracer}\\ \bsub{20 steps/cell}};
+\node[box=lanegreen] (r2) at (66.5,10)
+  {\bt{Wandering path}\\ \bsub{$\mathrm{Var}(t_\mathrm{act})$}};
+\node[box=lanegreen] (r3) at (99,10)
+  {\bt{Boundaries}\\ \bsub{$c_\mathrm{break},\ c_\mathrm{homog}$}};
+\draw[flow=lanegreen] (r1) -- (r2);
+\draw[flow=lanegreen] (r2) -- (r3);
+
+% ---------------- geometry fans out to the three lanes ----------------
+% fan enters g1/r1 slightly BELOW/ABOVE their west-edge centres; the dashed
+% validation detour takes the complementary entry points (no shared endpoints)
+\draw[flow=mute] ($(geo.east)+(0,4.5)$) to[out=45,in=180] ($(g1.west)+(0,-2.6)$);
+\draw[flow=mute] (geo.east) -- (p1.west);
+\draw[flow=mute] ($(geo.east)+(0,-4.5)$) to[out=-45,in=180] ($(r1.west)+(0,2.6)$);
+
+% ---------------- collapse test (measured meets predicted) ----------------
+\node[box=hero, line width=0.45mm, fill=white, text width=24mm,
+      minimum height=13.5mm] (cl) at (140.5,31)
+  {\bt{$N_\mathrm{eff}^{-1}$ collapse}\\ \bsub{$\Delta\kappa_4=3a^2\,\mathrm{Var}(t)$}};
+\draw[flow=hero] (p3.east) -- (cl.west);
+\node[lab, text=hero, anchor=south] at (120.6,32.2) {prediction};
+\draw[flow=laneblue] (g4.east) to[out=0,in=90] (cl.north);
+\node[lab, text=laneblue, anchor=east] at (131.8,44.6) {measured $\Delta\kappa_4$};
+
+% ---------------- validation cross-link (ray-tracer vs Geant4) ----------------
+% orthogonal dashed detour around the left margin; rotated label on its leg
+\draw[{Stealth[length=1.8mm,width=1.5mm]}-{Stealth[length=1.8mm,width=1.5mm]},
+      line width=0.28mm, draw=lanegreen, dash pattern=on 1.6mm off 1.1mm,
+      rounded corners=2.2mm]
+  ($(g1.west)+(0,2.6)$) -- (-4,54.6) -- (-4,7.4) -- ($(r1.west)+(0,-2.6)$);
+\node[lab, text=lanegreen, rotate=90, anchor=center] at (-6.2,31)
+  {validated vs Geant4};
+
+\end{tikzpicture}
+\end{document}

@@ -15,7 +15,7 @@ PAPER = os.path.join(ROOT, "paper")
 SUB = os.path.join(ROOT, "SUBMISSION")
 ARX = os.path.join(SUB, "arxiv")
 
-FIGS = ["fig_geometry", "fig_pipeline", "fig_mechanism", "fig_pt", "fig_validation",
+FIGS = ["fig_mechanism", "fig_geometry", "fig_pt", "fig_validation",
         "fig_width_invariance", "fig_neff_collapse_3energy", "fig_boundary",
         "fig_rocking", "fig_impact", "fig_affordability", "fig_systematics"]
 

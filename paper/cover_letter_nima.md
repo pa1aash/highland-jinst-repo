@@ -20,15 +20,15 @@ across five topologies, four fill fractions, and proton kinetic energies from 10
 
 ## Main results
 
-1. The scattering width is geometry-blind: the second cumulant of a structured target equals
-   that of its equal-mean-material solid to a few percent across all cases. Width-based
+1. The scattering width is geometry-blind: after correcting for each target's realised
+   mean path, all 52 configurations close within 1.9%. Width-based
    material-budget measurements and homogeneous-slab transport are safe for the width.
 2. The porosity imprints an excess fourth cumulant that obeys a single parameter-free law,
    scaling as the inverse effective cell count, confirmed by full Geant4 across topologies and
    energies.
-3. Two cell-size validity boundaries turn the law into a design rule; the detector-foam and
-   print pore band lies on the failing side at all practical momenta.
-4. A homogeneous-slab track fit through a printed lattice pays a measured cost in large-angle
+3. Two cell-size validity boundaries turn the law into a design rule; Geant4 anchors the
+   failure at practical cells and transport extrapolation places recovery below them.
+4. A homogeneous-slab track fit through a printed lattice pays a simulated cost in large-angle
    kink outliers, track loss, and impact-parameter tail.
 5. The fourth cumulant is a charged-particle analogue of X-ray dark-field contrast, a
    sub-resolution microstructure channel that we cost honestly with a Bayesian feasibility
@@ -47,9 +47,8 @@ data. A reader can reproduce any number in the paper from the released scripts.
 
 ## Fit and novelty
 
-The work is within NIM A's scope for detector instrumentation and simulation methods. We are
-not aware of a prior geometry-induced fourth-cumulant criterion for the validity of
-homogenised multiple scattering. The closest adjacent work uses angular kurtosis as an
+The work is within NIM A's scope for detector instrumentation and simulation methods. The
+closest adjacent work uses angular kurtosis as an
 image-quality metric to be minimised via momentum correction (arXiv:2509.12800); here the same
 cumulant mechanics run in the opposite direction, with the geometry imprinting the signal. We
 address this distinction in the text.

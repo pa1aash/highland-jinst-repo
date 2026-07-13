@@ -1,147 +1,265 @@
 #!/usr/bin/env python3
-"""fig_systematics.py -- the systematics budget, three panels (prose order).
+"""Selected model and fabrication robustness checks.
 
-(a) periodic-only collapse exponent at 200, 500 and 1000 MeV under the locked WentzelVI
-    physics, from the seeded campaign (matches Table 2 / the text): each is the
-    periodic-lattice-only refit, dropping the stochastic points, so the panel shows the
-    exponent where the straight-chord N_eff is accurate. Derived -1 line and the pooled
-    (200+500) fit CI band for reference.
-(b) foam-scale gamma2 at the 0.2 mm rectilinear cell under both MSC models -- the
-    only place the Urban foam value is drawn (cut from fig_boundary in the redesign).
-(c) print-realism tornado (sorted by largest cross-config shift): dot = the
-    Geant4-anchored rectilinear f=0.40 value; whisker = min-max over the three
-    f=0.40 configs (rectilinear, gyroid, Voronoi), so the quoted 10-18% tolerance
-    dominance is visible, not just asserted. Tolerance (under+over) is one two-sided
-    row in red; all other artifacts grey.
-Reads e2_results_combined.json, e2_results_m3_1000.json, e4_print_realism.json,
-e5_msc_systematic.json.
+This figure deliberately separates three different objects that were previously
+mixed into a generic "systematics budget":
+
+  (a) scenario/configuration ranges of the *absolute* deconvolved Delta kappa_4
+      response, all on one percentage scale.  Horizontal spans are min--max
+      ranges, never statistical confidence intervals.  The two actual Geant4
+      tolerance spot checks are overlaid as distinct diamonds.
+  (b) matched four-configuration periodic-subset collapse slopes under the locked
+      WentzelVI and alternative Urban MSC models.  Both models are recomputed from
+      the same rows in e5_msc_systematic.json; error bars are honest two-sided 95%
+      Student-t OLS intervals (n=4, two residual degrees of freedom).
+  (c) the directly simulated foam-scale excess kurtosis at the 0.2 mm rectilinear
+      cell under the two MSC models.
+
+Reads data/analysis/{e4_print_realism,e4_validate,e5_msc_systematic}.json.
 """
 from __future__ import annotations
+
+import re
+
 import numpy as np
-from matplotlib.ticker import NullLocator
+from scipy.stats import t as student_t
+
 import figstyle as fs
 
 fs.set_style()
 import matplotlib.pyplot as plt
 
+
 E4 = fs.load("e4_print_realism.json")
+E4V = fs.load("e4_validate.json")
 E5 = fs.load("e5_msc_systematic.json")
-J2 = fs.load("e2_results_combined.json")          # fresh 200+500 (seeded, full floor)
-J1 = fs.load("e2_results_m3_1000.json")           # fresh 1000 (full floor)
-FIT = J2["exponent_fit"]                           # pooled 200+500 fit (band reference)
-AEFF = dict(J2["a_eff_of_E"]); AEFF.update(J1["a_eff_of_E"])   # a per energy (+1000)
+
+MSC = "#6f4c8b"          # model-change stress test (distinct from topology colours)
+FAB = "#a76519"          # fabrication scenarios
+CHECK = fs.HERO           # direct Geant4 spot checks
+MATCHED = {
+    "rectilinear_f40",
+    "gyroid_f20",
+    "gyroid_f40",
+    "schwarzp_f40",
+}
+L_MM = 10.0
 
 
-def periodic_slope(E):
-    """Periodic-only WentzelVI collapse exponent at energy E from the seeded campaign.
-    OLS slope + analytic 95% CI over the periodic (rectilinear/schwarzp/gyroid) rows."""
-    src = J1["rows"] if E == 1000 else J2["rows"]
-    rows = [r for r in src if r["E"] == E and not r.get("thin")
-            and r["topology"] in ("rectilinear", "schwarzp", "gyroid")
-            and r["dk4"] > 0]
-    ne = np.array([r["N_eff"] for r in rows])
-    f = np.array([r["f_built"] for r in rows])
-    C = np.array([r["dk4"] for r in rows]) / (3 * float(AEFF[str(E)]) ** 2 * f * (1 - f) * 100.0)
-    x, y = np.log(ne), np.log(C)
-    A = np.vstack([x, np.ones_like(x)]).T
-    coef = np.linalg.lstsq(A, y, rcond=None)[0]
-    mse = np.sum((y - A @ coef) ** 2) / max(1, len(x) - 2)
-    return float(coef[0]), float(1.96 * np.sqrt(mse / np.sum((x - x.mean()) ** 2)))
+def minmax(values):
+    values = np.asarray(values, float)
+    return float(np.min(values)), float(np.max(values))
 
 
-fig, ax = plt.subplots(1, 3, figsize=(fs.FULL, fs.FULL * 0.42),
-                       width_ratios=[1.05, 0.74, 1.28])
-
-# ---- (a) periodic-only collapse exponent vs energy (locked WentzelVI, seeded) ----
-# energy on a true log axis; one consistent solid marker (fill no longer encodes E).
-ax[0].axhspan(FIT["slope_lo"], FIT["slope_hi"], color=fs.FAINT, alpha=0.55, lw=0,
-              zorder=1)
-ax[0].axhline(-1.0, color=fs.HERO, lw=1.1, zorder=2)
-ENERGIES = [200, 500, 1000]
-for E in ENERGIES:
-    s, ci = periodic_slope(E)
-    ax[0].errorbar(E, s, yerr=[[ci], [ci]], fmt="none", ecolor=fs.HERO,
-                   elinewidth=0.9, capsize=2.6, capthick=0.8, zorder=4)
-    ax[0].plot(E, s, "o", ms=6.0, mfc=fs.HERO, mec=fs.HERO, mew=1.0, zorder=6)
-ax[0].set_xscale("log")
-ax[0].set_xlim(165, 1330)
-# at y ~ -1.02 only the 200 and 1000 MeV bars exist, so the corridor between
-# them is label-safe at any plausible text width
-ax[0].text(230, -1.012, r"derived $-1$", color=fs.HERO, fontsize=9,
-           ha="left", va="top")
-# above every bar top (-0.829); the leader ties it to the CI band it names
-ax[0].annotate(r"all-topology fit", xy=(295, -0.884), xytext=(196, -0.818),
-               fontsize=9, color=fs.MUTE, ha="left", va="bottom",
-               arrowprops=dict(arrowstyle="-", color=fs.MUTE, lw=0.6,
-                               shrinkA=1, shrinkB=0))
-ax[0].set_xticks(ENERGIES)
-ax[0].set_xticklabels(["200", "500", "1000"])
-ax[0].xaxis.set_minor_locator(NullLocator())
-ax[0].set_xlabel(r"proton energy [\si{MeV}]")
-ax[0].set_ylabel(r"collapse exponent")
-ax[0].set_ylim(-1.15, -0.78)
-ax[0].set_yticks([-1.1, -1.0, -0.9, -0.8])
-fs.despine(ax[0]); fs.panel(ax[0], "a", dy=1.06)
-
-# ---- (b) foam-scale gamma2 under both MSC models: lollipop (length = gamma2) ----
-# model encoded as in figstyle: WentzelVI solid stem + filled dot, Urban dashed + open.
-g_w, g_u = E5["foam"]["locked_gamma2_g4"], E5["foam"]["measured_gamma2_alt"]
-ax[1].hlines(1, 0, g_w, color=fs.HERO, lw=1.8, zorder=3)
-ax[1].plot(g_w, 1, "o", ms=8.5, mfc=fs.HERO, mec=fs.HERO, zorder=4)
-ax[1].hlines(0, 0, g_u, color=fs.HERO, lw=1.8, ls=(0, (3.0, 1.6)), zorder=3)
-ax[1].plot(g_u, 0, "o", ms=8.5, mfc="white", mec=fs.HERO, mew=1.4, zorder=4)
-ax[1].axvline(0, color=fs.MUTE, lw=0.8, zorder=2)
-for y, v in ((1, g_w), (0, g_u)):
-    ax[1].text(v + 0.30, y, f"{v:.2f}", ha="left", va="center", fontsize=9,
-               color=fs.HERO)
-# the homogeneous reference (gamma2 = 0) makes explicit that both models sit far
-# above it; horizontal at the line's foot -- the rotated form crossed the Urban stem
-ax[1].text(0.07, -0.40, r"homogeneous $\gamma_2\!=\!0$", ha="left",
-           va="center", fontsize=7.6, color=fs.MUTE)
-ax[1].text(0.09, 1.62, r"\SI{0.2}{mm} cell", ha="left", va="top", fontsize=9,
-           color=fs.MUTE)
-ax[1].set_yticks([1, 0])
-ax[1].set_yticklabels(["WentzelVI", "Urban"], fontsize=9)
-ax[1].set_xlabel(r"foam-scale $\gamma_2$")
-ax[1].set_xlim(0, 2.55); ax[1].set_ylim(-0.62, 1.75)
-ax[1].set_xticks([0, 1, 2])
-fs.despine(ax[1]); fs.panel(ax[1], "b", dy=1.06)
-
-# ---- (c) print-realism tornado with cross-config whiskers ----
-CFGS = ("rectilinear_f40", "gyroid_f40", "voronoi_f40")
-pert = {c: E4["configs"][c]["perturbed"] for c in CFGS}
-ROWS = [("dimensional tolerance", ("tolerance_under", "tolerance_over"), True),
-        ("roughness / layers", ("roughness_layers",), False),
-        ("microporosity", ("microporosity",), False),
-        ("infill variation", ("infill_var",), False)]
+def print_range(*keys):
+    """Min--max ray-traced Delta-kappa4 shift across all f=0.40 E4 fields."""
+    vals = []
+    for cfg in E4["subset"]:
+        pert = E4["configs"][cfg]["perturbed"]
+        vals.extend(pert[key]["dDelta_kappa4_pct"] for key in keys)
+    return minmax(vals)
 
 
-def row_stats(keys):
-    anchor = [pert["rectilinear_f40"][k]["dDelta_kappa4_pct"] for k in keys]
-    allv = [pert[c][k]["dDelta_kappa4_pct"] for c in CFGS for k in keys]
-    return anchor, min(allv), max(allv)
+def msc_range(voronoi):
+    """Min--max Urban-vs-locked shift across the requested E5 topology class."""
+    vals = []
+    for rows in E5["collapse"]["energies"].values():
+        for row in rows:
+            is_voronoi = row["config"].startswith("voronoi_")
+            if is_voronoi == voronoi:
+                vals.append(row["shift_pct"])
+    return minmax(vals)
 
 
-rows = sorted(ROWS, key=lambda r: -max(abs(v) for v in row_stats(r[1])[1:3]))
-ax[2].axvspan(-10, 10, color=fs.FAINT, alpha=0.4, lw=0, zorder=1)
-ax[2].axvline(0, color=fs.MUTE, lw=0.8, zorder=2)
-for yi, (label, keys, is_tol) in zip(np.arange(len(rows))[::-1], rows):
-    anchor, lo, hi = row_stats(keys)
-    col = fs.COLORS["rectilinear"] if is_tol else fs.MUTE
-    # min--max across the three configs = one faint rounded band (no caps to
-    # misread as dashes); anchor value(s) = solid dot(s) on top.
-    ax[2].plot([lo, hi], [yi, yi], "-", color=col, lw=5.0, alpha=0.28,
-               solid_capstyle="round", zorder=3)
-    for v in anchor:
-        ax[2].plot(v, yi, "o", color=col, ms=6.0, mec="white", mew=0.9, zorder=5)
-ax[2].set_yticks(np.arange(len(rows))[::-1])
-ax[2].set_yticklabels([r[0] for r in rows], fontsize=9)
-ax[2].set_ylim(-0.6, len(rows) - 0.4)
-ax[2].text(0, len(rows) - 0.42, r"$\pm10\%$", ha="center", va="bottom",
-           fontsize=9, color=fs.MUTE)
-ax[2].set_xlabel(r"$\Delta\kappa_4$ shift [\%]")
-ax[2].set_xlim(-20.5, 20.5)
-ax[2].set_xticks([-20, -10, 0, 10, 20])
-fs.despine(ax[2]); fs.panel(ax[2], "c", dy=1.06)
+def fill_from_config(config):
+    match = re.search(r"_f(\d+)$", config)
+    if not match:
+        raise ValueError(f"cannot parse fill fraction from {config}")
+    return int(match.group(1)) / 100.0
 
-fs.save(fig, "fig_systematics")
+
+def matched_periodic_slope(energy, model):
+    """OLS slope and 95% Student-t interval for the same four E5 configurations.
+
+    The ordinate is the normalized collapse variable
+      C = Delta kappa4 / [3 a_eff^2 f(1-f) L^2].
+    The common a_eff factor does not affect a per-energy slope, but retaining it
+    here makes the calculation identical to the plotted collapse definition.
+    """
+    rows = [
+        row for row in E5["collapse"]["energies"][str(energy)]
+        if row["config"] in MATCHED
+    ]
+    if {row["config"] for row in rows} != MATCHED:
+        missing = MATCHED - {row["config"] for row in rows}
+        raise ValueError(f"E={energy}: missing matched E5 configurations: {missing}")
+
+    a_eff = float(E5["energies"][str(energy)][f"a_eff_{model}"])
+    x, y = [], []
+    for row in rows:
+        f = fill_from_config(row["config"])
+        dk4 = float(row[f"dk4_{model}"])
+        C = dk4 / (3.0 * a_eff**2 * f * (1.0 - f) * L_MM**2)
+        x.append(np.log(float(row["N_eff"])))
+        y.append(np.log(C))
+
+    x = np.asarray(x)
+    y = np.asarray(y)
+    A = np.column_stack([x, np.ones_like(x)])
+    slope, intercept = np.linalg.lstsq(A, y, rcond=None)[0]
+    residual = y - (slope * x + intercept)
+    dof = len(x) - 2
+    slope_se = np.sqrt(
+        np.sum(residual**2) / dof / np.sum((x - np.mean(x)) ** 2)
+    )
+    half_width = student_t.ppf(0.975, dof) * slope_se
+    return float(slope), float(slope - half_width), float(slope + half_width), len(x)
+
+
+def main():
+    # A spanning forest plot above two compact evidence panels keeps every label at
+    # its true publication size and gives the long common percentage scale room.
+    # figstyle enables constrained layout globally; this mosaic has deliberately
+    # asymmetric margins, so suppress it only while constructing this figure.
+    with plt.rc_context({"figure.constrained_layout.use": False}):
+        fig = plt.figure(figsize=(fs.FULL, fs.FULL * 0.73))
+    gs = fig.add_gridspec(
+        2, 2, height_ratios=(1.18, 1.0), width_ratios=(1.18, 0.82),
+    )
+    axA = fig.add_subplot(gs[0, :])
+    axB = fig.add_subplot(gs[1, 0])
+    axC = fig.add_subplot(gs[1, 1])
+
+    # ------------------------------------------------------------------ panel a
+    # All horizontal objects below are scenario/configuration ranges.  No cap or
+    # error-bar glyph is used, so they cannot be mistaken for statistical CIs.
+    forest = [
+        ("Urban MSC: Voronoi", *msc_range(voronoi=True), MSC),
+        ("Urban MSC: periodic", *msc_range(voronoi=False), MSC),
+        ("wall tolerance (ray trace)", *print_range("tolerance_under", "tolerance_over"), FAB),
+        ("roughness / layers", *print_range("roughness_layers"), FAB),
+        ("microporosity", *print_range("microporosity"), FAB),
+        ("infill variation", *print_range("infill_var"), FAB),
+    ]
+    ypos = np.arange(len(forest))[::-1]
+    for y, (label, lo, hi, colour) in zip(ypos, forest):
+        axA.plot(
+            [lo, hi], [y, y], color=colour, lw=6.0, alpha=0.32,
+            solid_capstyle="round", zorder=3,
+        )
+
+    # The only direct G4 fabrication checks: rectilinear f=0.40, 200 MeV,
+    # tolerance under/over.  They sit on the corresponding ray-trace scenario row.
+    tol_y = ypos[2]
+    g4_tol = [
+        E4V["artifacts"]["tolerance_under"]["meas_dk4_shift_pct"],
+        E4V["artifacts"]["tolerance_over"]["meas_dk4_shift_pct"],
+    ]
+    axA.plot(
+        g4_tol, [tol_y, tol_y], "D", ms=6.3, mfc="white", mec=CHECK,
+        mew=1.2, ls="", zorder=5,
+    )
+
+    axA.axvline(0.0, color=fs.HERO, lw=0.9, zorder=1)
+    axA.axhline(3.5, color=fs.FAINT, lw=0.7, zorder=1)
+    axA.set_yticks(ypos)
+    axA.set_yticklabels([row[0] for row in forest], fontsize=8.7)
+    axA.set_xlim(-75, 20)
+    axA.set_xticks([-75, -50, -25, 0, 20])
+    axA.set_xlabel(r"fractional change in deconvolved $\Delta\kappa_4$ [\%]")
+    axA.text(
+        0.995, 0.965, "horizontal spans: min--max, not confidence intervals",
+        transform=axA.transAxes, ha="right", va="top", fontsize=8.5,
+        color=fs.MUTE, bbox=dict(facecolor="white", edgecolor="none", pad=0.4),
+    )
+    axA.text(np.mean(g4_tol), tol_y + 0.31, "Geant4", fontsize=8.5,
+             color=CHECK, ha="center", va="bottom",
+             bbox=dict(facecolor="white", edgecolor="none", pad=0.3))
+    fs.despine(axA)
+    fs.panel_title(axA, "a", r"Absolute $\Delta\kappa_4$ response on one scale")
+
+    # ------------------------------------------------------------------ panel b
+    # Same four periodic configurations under both models at each energy.  With
+    # n=4, the honest t intervals are necessarily broad; that is part of the result.
+    energies = (200, 500)
+    xbase = np.arange(len(energies), dtype=float)
+    encodings = {
+        "locked": dict(label="WentzelVI", offset=-0.11, marker="o", colour=fs.HERO,
+                       mfc=fs.HERO),
+        "alt": dict(label="Urban", offset=0.11, marker="s", colour=MSC, mfc="white"),
+    }
+    slope_record = {}
+    for model, style in encodings.items():
+        vals = [matched_periodic_slope(E, model) for E in energies]
+        slope_record[model] = vals
+        centre = np.array([v[0] for v in vals])
+        lower = np.array([v[1] for v in vals])
+        upper = np.array([v[2] for v in vals])
+        axB.errorbar(
+            xbase + style["offset"], centre,
+            yerr=[centre - lower, upper - centre],
+            fmt=style["marker"], ms=6.2, mfc=style["mfc"],
+            mec=style["colour"], mew=1.2, ecolor=style["colour"],
+            elinewidth=1.0, capsize=3.0, capthick=0.9, ls="", zorder=4,
+            label=style["label"],
+        )
+
+    axB.axhline(-1.0, color=fs.MUTE, lw=1.0, ls=(0, (4, 3)), zorder=1)
+    axB.text(0.50, -0.955, r"derived $-1$", fontsize=8.5, color=fs.MUTE,
+             ha="center", va="bottom")
+    axB.set_xlim(-0.42, 1.42)
+    axB.set_ylim(-1.82, -0.20)
+    axB.set_xticks(xbase)
+    axB.set_xticklabels(["200", "500"])
+    axB.set_yticks([-1.8, -1.4, -1.0, -0.6, -0.2])
+    axB.set_xlabel(r"proton energy [\si{MeV}]")
+    axB.set_ylabel(r"collapse exponent")
+    axB.legend(
+        loc="upper center", bbox_to_anchor=(0.5, 1.00), ncol=2,
+        fontsize=8.5, frameon=False,
+        handletextpad=0.4, columnspacing=1.0, borderaxespad=0.25,
+    )
+    fs.despine(axB)
+    fs.panel_title(axB, "b", "Matched periodic-subset scaling")
+
+    # ------------------------------------------------------------------ panel c
+    # Reuse the locked/Urban marker and line encodings from panel b.
+    gamma_locked = float(E5["foam"]["locked_gamma2_g4"])
+    gamma_urban = float(E5["foam"]["measured_gamma2_alt"])
+    foam_rows = [
+        (1, gamma_locked, encodings["locked"], "WentzelVI"),
+        (0, gamma_urban, encodings["alt"], "Urban"),
+    ]
+    for y, value, style, _ in foam_rows:
+        line_style = "-" if style["label"] == "WentzelVI" else (0, (3, 2))
+        axC.plot([0, value], [y, y], color=style["colour"], lw=1.8,
+                 ls=line_style, zorder=2)
+        axC.plot(
+            value, y, marker=style["marker"], ms=7.2, mfc=style["mfc"],
+            mec=style["colour"], mew=1.2, ls="", zorder=4,
+        )
+        axC.text(value + 0.10, y, f"{value:.2f}", fontsize=9.0,
+                 color=style["colour"], ha="left", va="center")
+
+    axC.axvline(0.0, color=fs.MUTE, lw=0.8, zorder=1)
+    axC.set_xlim(-0.05, 2.35)
+    axC.set_ylim(-0.65, 1.55)
+    axC.set_xticks([0, 1, 2])
+    axC.set_yticks([1, 0])
+    axC.set_yticklabels(["WentzelVI", "Urban"], fontsize=8.7)
+    axC.set_xlabel(r"foam-scale excess kurtosis $\gamma_2$")
+    axC.text(
+        0.03, -0.48, r"homogeneous: $\gamma_2=0$", fontsize=8.5,
+        color=fs.MUTE, ha="left", va="center",
+    )
+    fs.despine(axC)
+    fs.panel_title(axC, "c", "Foam-scale shape")
+
+    fig.subplots_adjust(left=0.235, right=0.985, bottom=0.13, top=0.93,
+                        hspace=0.68, wspace=0.42)
+    fs.save(fig, "fig_systematics")
+    return slope_record
+
+
+if __name__ == "__main__":
+    main()

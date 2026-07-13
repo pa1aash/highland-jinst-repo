@@ -1,5 +1,9 @@
 # HANDOFF — resume-here state (2026-07-10)
 
+> **Historical snapshot.** This file records the 2026-07-10 work state and is not a
+> current build guide. See the root `README.md`, `figs/README.md`, and
+> `docs/USER_INPUT_NEEDED.md` for the completed manuscript state.
+
 Compaction-safe snapshot of the master-work-order execution. Authoritative live docs:
 `STATUS.md` (phase log), `ANALYSIS_PLAN.md` (frozen procedures), `DEVIATIONS.md`,
 `docs/REPRODUCTION.md`, `docs/LIT_DELTA.md`, `paper/claims_ledger.csv`. Plan file:

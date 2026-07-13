@@ -1,4 +1,29 @@
-# Figure changelog — P5 overhaul (2026-07-11)
+# Figure changelog
+
+## From-scratch publication redesign (2026-07-12)
+
+- Replaced the mechanism with a native TikZ/PGFPlots figure whose chord lengths,
+  weights, component widths, mixture, mean, and tail inset are generated from one
+  consistent illustrative model.  Straight rays now match the derivation.
+- Rebuilt the topology overview as five matched orthographic vector isosurfaces from
+  the unfiltered campaign voxel fields.  Removed raster masks, soft transparency, and
+  the renderer-dependent black-band failure.
+- Removed the unreferenced pipeline flowchart; reduced the active set to eleven figures.
+- Recomputed the $p(t)$ visual from geometric straight chords rather than transported
+  particle paths, and put continuum bins and endpoint atoms on one probability scale.
+- Made the width/shape contrast the main two-panel evidence figure: all 52 widths close
+  to the realised mean path within 1.9%, followed by direct fourth-cumulant closure.
+- Redrew validation to show the simulated control-slab Highland thickness trend, and redrew the
+  three-energy collapse without the invalid fixed-intercept slope “confidence band.”
+- Redrew the validity boundary to separate computed sweep evidence, Geant4 anchors,
+  and the threshold-defined extrapolated shape-recovery region.
+- Redrew orientation, reconstruction impact, affordability, and systematics with
+  shorter annotations, complete uncertainty ranges, and grayscale-safe redundancy.
+- Raised the final-display text floor to 8.5 pt and added an automatic text-size lint
+  to the shared style.  Every active PDF was reviewed standalone and in the compiled
+  JINST manuscript.
+
+## P5 overhaul (2026-07-11)
 
 ## Referee round 2 (2026-07-11): explanatory figures added, validation split
 - **fig_pipeline (NEW, fig:pipeline):** left-to-right flowchart, inserted after the
@@ -44,7 +69,7 @@ written alongside every PDF.
 | fig_rocking (6) | Prediction curves resampled at 0.5 deg (the gyroid structure above ~12 deg is converged chord-lattice commensurability, stated in the text); Geant4-run angles shown as rug ticks (the old open markers overstated a Geant4 measurement of N_eff); panel (b) now carries 2000-resample bootstrap 95% error bars with the two series dodged; tilt angle renamed alpha. |
 | fig_impact (7) | The theta=0 spike investigated and kept: it is physical (34% of protons through the rectilinear f=0.30 lattice traverse zero material) and is now annotated as the void-channel population; the slab curve is clean. Log-y ranges tightened, 0.1-sigma bin width stated, readable y ticks on the tail panel, integer-k ticks, ratio annotations kept clear of the frame. Reads the tracked f6_hist.json instead of the 159 MB npz. |
 | fig_posterior (8) | Flat recovered-value panel cut; single panel of posterior precision vs N for N_eff and f with the 1/sqrt(N) guide offset above the data (was drawn on top of the N_eff series) and series distinguished by marker shape and line style. |
-| fig_affordability (9, new) | The affordability curves moved out of the systematics figure into their own single panel in the channel section, with the measured campaign anchors marked, threshold labels moved clear of the curves, and the beam-time top axis. |
+| fig_affordability (9, new) | The affordability curves moved out of the systematics figure into their own single panel in the channel section, with the Geant4 campaign anchors marked, threshold labels moved clear of the curves, and the beam-time top axis. |
 | fig_systematics (10) | Rebuilt as three panels: print-realism tornado (tight limits, dominant tolerance pair in red, stated in the caption); periodic-only exponent per energy x physics list with the derived -1 and pooled-fit band (legend handles match the dashed-edge encoding); foam-scale gamma2 bars under both MSC models with value labels. The old inset-inside-a-panel is gone. |
 
 Removed relative to the previous set: the two-panel Highland-offsets figure content (text),

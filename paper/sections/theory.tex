@@ -95,27 +95,26 @@ mixture},
   \label{eq:mixture}
 \end{equation}
 Figure~\ref{fig:mechanism} is the physical picture behind
-Eq.~\eqref{eq:mixture}: rays at different transverse positions accumulate
-different solid line-integrals $t$ drawn from $p(t)$ at a common mean
-$\langle t\rangle=fL$, each contributing a Gaussian of width $\sqrt{a t}$, and the
+Eq.~\eqref{eq:mixture}: straight rays at different transverse positions accumulate
+different solid line-integrals $t$ sampled from a distribution with mean
+$\langle t\rangle=fL$. Each contributes a Gaussian of width $\sqrt{a t}$, and the
 $p(t)$-weighted sum of narrow and wide Gaussians is peaked with heavy shoulders
-(leptokurtic), the excess concentrated in the fourth cumulant.
+(leptokurtic), with the excess concentrated in the fourth cumulant.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{fig_mechanism.pdf}
   \caption{The scale-mixture mechanism (schematic; illustrative values).
-  (a) A proton pencil crosses a porous slab; rays at different transverse
-  positions accumulate different solid path lengths $t$ (coloured segments), drawn
-  from the line-integral distribution $p(t)$ at a common mean
-  $\langle t\rangle=fL$ (accumulator bars, with the mean marked). Conditional on
-  $t$ the projected kink is Gaussian, $\theta\sim\mathcal{N}(0,a t)$, so a short
-  path gives a narrow kink distribution and a long path a wide one. (b) The
-  marginal (thick) is the $p(t)$-weighted sum of those component Gaussians (thin,
-  colour-matched to the rays): a peaked, heavy-shouldered curve that departs from
-  the same-variance Gaussian (dashed) only in its shape, not its width. Inset: the
-  same comparison on a logarithmic axis, showing the heavy tails. The excess is the
-  geometry-induced fourth cumulant $\Delta\kappa_4$.}
+  (a) Three straight chords cross a two-phase target. Thick coloured portions mark
+  solid intersections; thin portions cross void. The bars give the same discrete
+  path lengths and weights used in panel (b),
+  $(t_i,w_i)=(2.2,0.42),(5.0,0.40),(9.5,0.18)$, whose weighted mean is
+  $\langle t\rangle=4.63=fL$. Conditional on $t_i$, the projected kink is Gaussian,
+  $\theta\sim\mathcal{N}(0,a t_i)$, so the exit width grows as $\sqrt{t_i}$.
+  (b) The thick curve is exactly the corresponding weighted sum of the three thin,
+  colour-matched Gaussians. It has the same variance as the dashed Gaussian but a
+  sharper centre and heavier tails, made explicit by the logarithmic inset. Their
+  difference in shape is the geometry-induced fourth cumulant $\Delta\kappa_4$.}
   \label{fig:mechanism}
 \end{figure}
 
@@ -175,7 +174,7 @@ topology dependence is deferred to $\kappa_4$.}
 \medskip
 
 % ---------------------------------------------------------------------
-\subsection{The intrinsic Moli\`ere floor $\kM(t)$}
+\subsection{The intrinsic Moli\`ere floor \texorpdfstring{$\kM(t)$}{kappaM(t)}}
 \label{sec:theory:floor}
 
 The conditional distribution $\theta\mid t$ is not exactly Gaussian: the
@@ -218,7 +217,7 @@ $\kappa_4(\theta)=\mathbb{E}[\kappa_4(\theta\mid t)]+3\,\mathrm{Var}(\kappa_2(\t
 which is the same expression.
 
 % ---------------------------------------------------------------------
-\subsection{$\Neff$ from the chord autocovariance}
+\subsection{\texorpdfstring{$\Neff$}{N-eff} from the chord autocovariance}
 \label{sec:theory:neff}
 
 The mean line-integral follows directly from Eq.~\eqref{eq:f}:
@@ -293,13 +292,17 @@ $\Delta\kappa_4=3a^2\,\mathrm{Var}(t)$, equivalently
 $\gamma_2=3(1-f)/(f\Neff)$ with $\Neff\equiv f(1-f)L^2/\mathrm{Var}(t)$ computed
 from the chord autocovariance via Eq.~\eqref{eq:vartri}; $\Neff=L/(2\lint)$ in the
 many-cell limit and $\Neff=1$ for an extruded cell (Section~\ref{sec:theory:limits}).
-The $\Neff^{-1}$ exponent is exact by construction; the tested content of the law
-is that the straight-chord $\mathrm{Var}(t)$ of the as-built geometry predicts the
-measured angular $\Delta\kappa_4$ (Section~\ref{sec:results}).}
+The $\Neff^{-1}$ exponent is exact by construction, but the validation contains
+two distinct tests. First, comparing angular $\Delta\kappa_4$ with the measured
+per-proton $\mathrm{Var}(t_\mathrm{pla})$ tests the Gaussian scale-mixture law
+itself. Second, replacing that variance by the straight-chord autocovariance
+prediction tests the geometric reduction to $\Neff$. We report their closure
+ratios $k_\mathrm{eff}$ and $C\,\Neff$, respectively, without identifying them
+(Section~\ref{sec:collapse}).}
 \medskip
 
 % ---------------------------------------------------------------------
-\subsection{Convolution algebra and the $\kappa_4$-subtraction identity}
+\subsection{Convolution algebra and the \texorpdfstring{$\kappa_4$}{kappa4}-subtraction identity}
 \label{sec:theory:algebra}
 
 The measured projected angle is a sum of independent deflections from the target,

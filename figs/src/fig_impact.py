@@ -36,7 +36,7 @@ def main():
     ctr = 0.5 * (bins[1:] + bins[:-1])
     bw = bins[1] - bins[0]
     fs.set_style()
-    fig, (axL, axR) = fs.plt.subplots(1, 2, figsize=(fs.FULL, fs.FULL * 0.46))
+    fig, (axL, axR) = fs.plt.subplots(1, 2, figsize=(fs.FULL, fs.FULL * 0.49))
 
     # ---- (a) normalised kink distributions, 0.1-sigma bins, log-y ----------------
     # visual hierarchy: rectilinear = hero (red, heavier); slab recedes (grey dashed);
@@ -49,6 +49,8 @@ def main():
                       color=fs.COLORS["rectilinear"], lw=1.7, ls="-", zorder=3)[0]
     g = np.exp(-0.5 * bins ** 2) / np.sqrt(2 * np.pi)
     h_g = axL.plot(bins, g, color=fs.FAINT, lw=1.0, ls=":", zorder=1)[0]
+    for lo, hi in ((-6, -3), (3, 6)):
+        axL.axvspan(lo, hi, color=fs.FAINT, alpha=0.10, lw=0, zorder=0)
 
     # the single figure legend (hero first), placed clear of curves and annotation
     axL.legend([h_rect, h_slab, h_g],
@@ -70,7 +72,7 @@ def main():
     axL.set_xlabel(r"$\theta_\mathrm{kink}/\sigma$")
     axL.set_ylabel(r"probability density")
     fs.despine(axL)
-    fs.panel(axL, "a")
+    fs.panel_title(axL, "a", "Same width, different shape")
 
     # ---- (b) tail fraction P(|theta| > k sigma) at integer k ---------------------
     ks = np.array([2, 3, 4, 5])
@@ -99,7 +101,7 @@ def main():
     axR.set_xlabel(r"$k$ (threshold in $\sigma$)")
     axR.set_ylabel(r"$P(|\theta_\mathrm{kink}| > k\sigma)$")
     fs.despine(axR)
-    fs.panel(axR, "b")
+    fs.panel_title(axR, "b", "Excess large-angle kinks")
 
     fs.save(fig, "fig_impact")
     return 0

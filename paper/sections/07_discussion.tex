@@ -1,7 +1,8 @@
 % =====================================================================
 % DISCUSSION. Framing locks: confirmation-not-measurement; slope (load-bearing) vs
 % prefactor (calibration-dependent); qualitative-foam-failure MSC-robust vs
-% precise-c_homog MSC-limited; voronoi demoted to qualitative; complete limitations
+% c_homog is a threshold-defined below-sweep extrapolation; voronoi demoted to
+% qualitative; complete limitations
 % subsection. Numbers sourced inline.
 % =====================================================================
 \section{Discussion}
@@ -27,38 +28,52 @@ count is accurate, the exponent is consistent with $-1$
 A second, calibration-dependent check is the transfer of the solid-calibrated scattering
 power to the structured targets' kurtosis: with
 $a_\mathrm{eff}/a_\mathrm{Highland}=0.843$, the pooled prefactor closure is
-$k_\mathrm{eff}\approx0.99$. The model-systematic separates these cleanly: under the
+$k_\mathrm{eff}\approx0.99$. This fit-derived pooled summary uses the same
+measured-path definition as the per-configuration $1.00\pm0.01$ result above and is
+numerically consistent with it; it is not a second definition of $k_\mathrm{eff}$.
+The model-systematic separates amplitude calibration from scaling: under the
 alternative MSC (Urban/option3) the prefactor closure shifts to $\approx0.80$ while the
-periodic exponent stays near $-1$. The calibration moves, the law does not.
+matched-periodic-subset exponent remains compatible with the derived $-1$ at both tested
+energies. The calibration moves; no exponent shift is resolved.
 % SOURCE: data/analysis/e5_msc_systematic.md (prefactor 0.98->0.80; periodic exponent
-%   near -1 under Urban, model-systematic subset)
+%   compatible with -1 under Urban, matched four-configuration subset)
 
 \subsection{Physics-model and print-realism systematics}
 \label{sec:systematics}
 \paragraph{MSC model}
-The collapse exponent is robust to the MSC model. Across 200, 500 and \SI{1000}{MeV} the
-periodic-lattice refit stays within a few percent of the derived $-1$
-(Figure~\ref{fig:systematics}a), and on byte-identical geometry it moves by less than $0.05$
-between the locked WentzelVI and the alternative Urban physics; the model changes the
-absolute scattering power, not the scaling. The absolute
-$\Delta\kappa_4$ carries a model band of
-$-40$ to $-70\%$: the $(a_\mathrm{eff}^\mathrm{alt}/a_\mathrm{eff})^2=(0.84)^2
-\approx-30\%$ rescaling of the geometric term, compounded by the $\sim\!3\times$
-lower Urban intrinsic floor entering the all-order deconvolution ($-40$ to $-49\%$
-on the periodic configurations; $-59$ to $-69\%$ on the floor-dominated Voronoi
-points). It is a systematic on the amplitude, not the exponent.
-% SOURCE: e5_msc_systematic.md (E5a: periodic refits -0.993/-1.030/-1.046/-1.002;
-%   a_alt/a_locked 0.837/0.840; per-config shifts -40..-49 periodic, -59/-69 voronoi)
+The exponent comparison is made on byte-identical geometry and the same four periodic
+configurations under both physics models. Recomputing the collapse coordinate with each
+model's own solid-calibrated $a_\mathrm{eff}$ gives, at \SI{200}{MeV}, slopes
+$-0.993\,[-1.298,-0.688]$ (WentzelVI) and $-1.030\,[-1.720,-0.340]$ (Urban), and at
+\SI{500}{MeV}, $-1.046\,[-1.270,-0.822]$ and
+$-1.002\,[-1.644,-0.359]$, respectively (Figure~\ref{fig:systematics}b). These are
+two-sided 95\% Student-$t$ OLS intervals with only four points and two residual degrees of
+freedom: all four intervals bracket the derived $-1$, while their breadth precludes a
+precision claim about a sub-$0.05$ model shift. The supported statement is compatibility
+of the exponent with $-1$ under a deliberately large MSC perturbation.
+
+The absolute $\Delta\kappa_4$ is substantially more model-dependent
+(Figure~\ref{fig:systematics}a). The Urban scattering power is smaller by $16\%$, so the
+geometric term alone rescales by
+$(a_\mathrm{eff}^\mathrm{alt}/a_\mathrm{eff})^2\simeq(0.84)^2$, compounded by the
+$\sim\!3\times$ lower Urban intrinsic floor entering the all-order deconvolution. Across
+the tested configurations the resulting Urban-vs-WentzelVI shift is $-40$ to $-49\%$ for
+the periodic subset and $-59$ to $-69\%$ for the floor-dominated Voronoi points. This is a
+systematic on the deconvolved amplitude, distinct from the exponent test.
+% SOURCE: e5_msc_systematic.json (matched four-config slopes recomputed in
+%   figs/src/fig_systematics.py; a_alt/a_locked 0.837/0.840; per-config shifts
+%   -40..-49 periodic and -59..-69 Voronoi)
 The qualitative foam-shape failure is likewise robust to the MSC model and anchored by
 Geant4: at the \SI{0.2}{mm} rectilinear foam cell the measured $\gamma_2$ is $1.97$ under
 WentzelVI and $0.90$ under Urban, both far above the homogeneous $\gamma_2=0$
-(Figure~\ref{fig:systematics}b). The precise
-magnitude and the precise $c_\mathrm{homog}$ carry an MSC systematic that the fine-cell
-regime does not let us bound cleanly: the transport scale-mixture closure degrades toward
+(Figure~\ref{fig:systematics}c). The absolute magnitude is MSC-model dependent, and
+the recovery scale is less constrained still: every rectilinear threshold crossing
+used for $c_\mathrm{homog}$ lies below the \SI{5}{\micro\metre} floor of the computed
+sweep and is extrapolated. The transport scale-mixture closure also degrades toward
 fine cells under Urban ($k_\mathrm{eff}\approx0.8$ at the \SI{2.5}{mm} printable cell to
-$\approx0.4$ at the \SI{0.2}{mm} foam cell), so $c_\mathrm{homog}$ is reported as
-$\sim\!\si{\micro\metre}$, transport-derived and sub-foam under both physics lists, with this
-stated limitation, not as a clean number.
+$\approx0.4$ at the \SI{0.2}{mm} foam cell). We therefore report only the
+threshold-defined envelope $c_\mathrm{homog}\lesssim\SI{1}{\micro\metre}$ and its
+separation from practical pores, not a resolved crossing or confidence band.
 % SOURCE: e5_msc_systematic.md (E5b: foam gamma2 1.97->0.90; k_eff 0.8->0.4); STATE.md
 
 \paragraph{The stochastic-Voronoi signal}
@@ -82,30 +97,35 @@ $\Delta\kappa_4$ magnitude that is qualitative, not the geometry effect itself.
 %   "voronoi proven unreliable, not floor-artifact-proven")
 
 \paragraph{Print realism}
-Under realistic fused-deposition artifacts the dominant
-systematic is dimensional tolerance (over- and under-extrusion), shifting $\Delta\kappa_4$ by
-up to $\sim\!10\!-\!18\%$, Geant4-confirmed on the rectilinear lattice; surface roughness and
-microporosity are sub-dominant ($\sim\!5\!-\!9\%$). Because $f$ and $\mathrm{Var}(t)$
-co-move under a tolerance offset, the collapse coordinate $N_\mathrm{eff}$ shifts by
-$\le\!10\%$: the points move along the $N_\mathrm{eff}^{-1}$ line, not off it, and the
-parameter-free exponent is not threatened (Figure~\ref{fig:systematics}c).
+The ray-traced fabrication sweep at the \SI{2.5}{mm} campaign cell gives cross-configuration
+response ranges of $-18$ to $+15\%$ for dimensional tolerance, $-9.3$ to $-7.9\%$ for
+surface roughness and layer lines, $-5.0$ to $-4.2\%$ for microporosity, and $-3.7$ to
+$+2.3\%$ for local infill variation (Figure~\ref{fig:systematics}a). These horizontal spans
+are scenario/configuration ranges, not statistical confidence intervals. Dedicated Geant4
+spot checks exist only for the dominant tolerance perturbation on the rectilinear
+$f=0.40$ target at \SI{200}{MeV}: under- and over-extrusion shift $\Delta\kappa_4$ by
+$-4.5\%$ and $+9.2\%$, respectively. They confirm the sign and order of the ray-traced
+response without being presented as its endpoints. Because $f$ and $\mathrm{Var}(t)$
+co-move under a tolerance offset, the collapse coordinate $N_\mathrm{eff}$ shifts by at
+most $10\%$: the points move approximately along the $N_\mathrm{eff}^{-1}$ line rather
+than away from it.
 % SOURCE: data/analysis/e4_print_realism.md; e4_validate.json (Geant4 -4.5/+9.2% on rect)
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{fig_systematics.pdf}
-  \caption{The systematics budget. (a) The periodic-only collapse exponent at
-  \SI{200}{}, \SI{500}{} and \SI{1000}{MeV} from the seeded campaign under the locked
-  WentzelVI physics; the line is the derived $-1$ and the band is the pooled
-  (200+500) all-topology fit CI. Where the straight-chord $N_\mathrm{eff}$ is
-  accurate (the periodic families) the exponent stays within a few percent of $-1$;
-  the shallower all-topology fit is the stochastic contribution.
-  (b) Foam-scale $\gamma_2$ at the \SI{0.2}{mm} rectilinear cell under both MSC
-  models (WentzelVI solid, Urban dashed edge). (c) Print realism: per-artifact shift of $\Delta\kappa_4$; dots are the
-  Geant4-anchored rectilinear $f=0.40$ values, whiskers the min--max over the three
-  $f=0.40$ configurations (rectilinear, gyroid, Voronoi), and the dimensional-tolerance
-  row (red, two-sided) dominates across configurations; the shaded band marks
-  $\pm10\%$ for reference.}
+  \caption{Selected model and fabrication robustness checks. (a) Fractional shift of
+  the deconvolved $\Delta\kappa_4$ on a common scale. The Urban-MSC spans are min--max
+  shifts relative to locked WentzelVI over the tested periodic configurations at
+  \SI{200}{} and \SI{500}{MeV} and the two Voronoi configurations at \SI{500}{MeV}.
+  Fabrication spans are ray-traced min--max responses over the rectilinear, gyroid and
+  Voronoi $f=0.40$ fields; diamonds are the separate Geant4 rectilinear tolerance spot
+  checks ($-4.5\%$, $+9.2\%$). All spans are scenario/configuration ranges, not confidence
+  intervals. (b) Collapse slopes for the same four periodic configurations under both
+  MSC models at each energy; error bars are two-sided 95\% Student-$t$ OLS intervals
+  ($n=4$), and the dashed line is the derived $-1$. (c) Geant4 excess kurtosis at the
+  \SI{0.2}{mm} rectilinear cell under WentzelVI and Urban; both remain above the
+  homogeneous value zero.}
   \label{fig:systematics}
 \end{figure}
 
@@ -114,9 +134,11 @@ The line-integral boundary $c_\mathrm{break}$ of Section~\ref{sec:break} is defi
 departure of the chord variance; its absolute location moves with that (arbitrary)
 tolerance. But $c_\mathrm{break}$ governs only whether the straight-chord
 approximation to $\mathrm{Var}(t)$ is accurate, not where the homogeneous (Gaussian)
-shape is recovered. That recovery is set by $c_\mathrm{homog}$, the cell where the
-excess kurtosis $\gamma_2\!\to\!0$, which lies two-to-three orders of magnitude finer, at the
-\si{\micro\metre} scale, below every detector-foam and printable feature. The practical
+shape is recovered. That recovery is summarised by $c_\mathrm{homog}$, the
+threshold-defined scale where the excess kurtosis becomes small. The threshold envelope
+is extrapolated below the \SI{5}{\micro\metre} sweep floor and has an upper edge near
+\SI{1}{\micro\metre}, at least two orders of magnitude below every detector-foam and
+printable feature. The practical
 consequence is therefore not a momentum-gated partition of foam scales but a broad failure:
 across the practical range ($\gtrsim\!\SI{100}{MeV}$), porous components of
 $\sim\!100\!-\!\SI{500}{\micro\metre}$ pore size carry a geometry-induced non-Gaussian tail
@@ -147,11 +169,12 @@ all practical momenta'' likewise means that the homogeneous shape returns only
 below cells of order a micron or at momenta of order tens of \si{MeV}, not that the
 approximation always fails.
 
-\emph{The shape boundary is transport-derived.} $c_\mathrm{homog}$ is
-threshold-sensitive (reported as $\sim\!\si{\micro\metre}$) and carries the MSC
-band above, with the $k_\mathrm{eff}$ closure degrading toward fine cells: the
-qualitative foam failure is Geant4-anchored, but the precise scale is not cleanly
-MSC-bounded. The clean \SI{0.2}{mm} Geant4 check inside the pore band is the
+\emph{The shape boundary is transport-extrapolated.} $c_\mathrm{homog}$ is a
+threshold-sensitive envelope reported as $\lesssim\SI{1}{\micro\metre}$, with all
+rectilinear crossings below the \SI{5}{\micro\metre} sweep floor. It is not a
+confidence band. The qualitative foam failure is Geant4-anchored, but the precise
+recovery scale inherits the MSC-model dependence described above. The clean
+\SI{0.2}{mm} Geant4 check inside the pore band is the
 rectilinear lattice; the smooth-TPMS foam-scale point is geometry-resolution-limited
 by the voxel-versus-step tension, which biases toward under-stating the
 failure.

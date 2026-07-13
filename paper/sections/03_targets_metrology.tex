@@ -19,36 +19,13 @@ PLA ($\mathrm{C_3H_4O_2}$, $\rho=\SI{1.24}{g/cm^3}$) is the solid phase.
   \includegraphics[width=\linewidth]{fig_geometry.pdf}
   \caption{The five two-phase (PLA/void) topologies
   (rectilinear strut, Schwarz-P, gyroid and diamond TPMS, and stochastic Voronoi foam)
-  as transverse slices of the as-built $f=0.40$ voxel geometry at the \SI{2.5}{mm} cell.
-  The solid fraction of a single slice plane varies with depth, while the volumetric
-  fill is $f=0.40$ for all five. The scale bar marks one \SI{2.5}{mm} unit cell; solid
-  (PLA) is dark, void is light.}
+  as matched isometric cutaways of the unfiltered as-built $f=0.40$ campaign voxel
+  fields. Each bounding cube is \SI{2.5}{mm} on a side and uses the same orthographic
+  camera; the shaded body is solid PLA, the open volume is void, and $+z$ is the beam
+  direction. The cube is one period for the four periodic lattices; for Voronoi,
+  \SI{2.5}{mm} is the nominal seed spacing rather than a periodic unit cell. The local
+  solid fraction of a displayed crop need not equal the full-field volumetric fill.}
   \label{fig:geometry}
-\end{figure}
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{fig_pipeline.pdf}
-  \caption{The analysis pipeline. One geometry description, an analytic material
-  field for the periodic lattices or a binary voxel block for the stochastic
-  Voronoi foam, feeds three flows. \emph{Top (Geant4 measurement, blue):} full
-  Geant4 transport (\texttt{FTFP\_BERT} with \texttt{G4EmStandardPhysics\_option4},
-  WentzelVI multiple scattering plus explicit single Coulomb scattering) with
-  per-proton scoring of the two projected kink angles and the solid path length
-  $t_\mathrm{pla}$, fourth cumulants inside the fixed acceptance window
-  $W(E)=5\,\sigma_\mathrm{core}$, an all-order solid-floor deconvolution
-  ($\kappa_M(t)=b\,t+b_2 t^2$ from the solid controls), and the matched-control
-  subtraction, yielding the measured $\Delta\kappa_4$. \emph{Middle (analytic
-  prediction, black):} the chord autocovariance $\Gamma(u)$ gives the line-integral
-  variance $\mathrm{Var}(t)$ and the straight-chord effective cell count
-  $N_\mathrm{eff}$, the parameter-free prediction tested against the measured
-  $\Delta\kappa_4$ at the $N_\mathrm{eff}^{-1}$ collapse. \emph{Bottom
-  (transport-aware ray-tracer, green):} a small-angle Monte-Carlo trajectory
-  ($20$ steps per cell) through the analytic field reaches cells below the Geant4
-  step regime and sets the $c_\mathrm{break}$ and $c_\mathrm{homog}$ boundaries.
-  The dashed link marks the ray-tracer validation against Geant4 at the
-  \SI{2.5}{}, \SI{1.0}{}, and \SI{0.5}{mm} cells (Figure~\ref{fig:validation}).}
-  \label{fig:pipeline}
 \end{figure}
 
 \subsection{As-built geometry and the effective cell count}
@@ -71,36 +48,41 @@ lattices $N_\mathrm{eff}$ is set by topology and is essentially cell-independent
 % SOURCE: STATE.md (E1/S4 finding: "periodic N_eff cell-independent, stochastic prop 1/cell")
 
 Figure~\ref{fig:pt} shows the object the theory runs through: the realised $p(t)$ of
-three topologies at $f=0.40$, measured from the campaign runs' per-proton path
-lengths. All three share the same mean $\langle t\rangle\approx fL$ (the width is
-blind, Result~1) while $\mathrm{Var}(t)$ differs by a factor $4.5$ (the shape
-signal, Result~2): the periodic lattices are near-discrete mixtures of
-wall-crossing counts, including a large void-channel atom at $t=0$, whereas the
-stochastic Voronoi is continuous and much narrower, which is the dichotomy above
-expressed at the distribution level.
-% SOURCE: data/analysis/pt_hist.json (tools/make_pt_hist.py; P7 seeded runs)
+three topologies at $f=0.40$, computed as straight chords through the same raw voxel
+fields used by the campaign. All three have nearly the same mean
+$\langle t\rangle\approx fL$ (the width is blind, Result~1) while
+$\mathrm{Var}(t)$ differs by a factor $4.5$ (the shape signal, Result~2): the
+periodic lattices are near-discrete mixtures of wall-crossing counts, including
+endpoint atoms at $t=0$ and $t=L$, whereas the stochastic Voronoi distribution is
+continuous and much narrower. This is the dichotomy above expressed directly at
+the geometric-distribution level.
+% SOURCE: tools/make_pt_hist.py -> data/analysis/pt_hist.json (campaign voxel fields)
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.62\linewidth]{fig_pt.pdf}
-  \caption{The line-integral distribution $p(t)$ for rectilinear, gyroid, and
-  Voronoi at $f=0.40$ and \SI{200}{MeV}, measured from the seeded campaign runs
-  ($3\times10^6$--$3\times10^7$ protons; \SI{0.2}{mm} display bins, linear
-  density scale per panel). All three
-  share the mean $\langle t\rangle=fL$ (dashed line) while
-  $\mathrm{Var}(t)$, and hence $N_\mathrm{eff}$ (labels), differs by a factor
-  $4.5$. The bold ticks at $t=0$ are the void-channel point masses, drawn with
-  their probabilities rather than as densities; the rectilinear
-  population at $t=L$ is the complementary through-solid fraction.}
+  \includegraphics[width=\linewidth]{fig_pt.pdf}
+  \caption{The straight-chord line-integral distribution $p(t)$ through the raw
+  rectilinear, gyroid, and Voronoi campaign voxel fields at $f=0.40$. The filled
+  steps are probability per fixed \SI{0.2}{mm} bin on one shared vertical scale;
+  the lollipops at $t=0$ and $t=L$ are literal endpoint probabilities on that same
+  scale. The dashed line is the common designed mean $fL=\SI{4}{mm}$; the
+  voxel-field means span only $3.97$--\SI{4.00}{mm}, while $\mathrm{Var}(t)$,
+  and hence $N_\mathrm{eff}$ (panel labels), differs by a factor $4.5$.}
   \label{fig:pt}
 \end{figure}
 
 \subsection{The equal-areal-density control}
-Every structured target is paired with a homogeneous solid control matched to its
-mean traversed material $\langle t\rangle = f\,L$, not to a fixed slab thickness:
-a lattice at infill $f$ is compared against a $t=f\,L$ PLA slab. This areal-density match
-is what isolates the geometry-induced contribution; an unmatched (fixed-thickness) control
-yields an unphysical (even negative) $\Delta\kappa_4$ for $f\neq0.40$.
+The simulated solid-control grid uses the \emph{designed} mean thickness $fL$:
+the four nominal infills are paired with $t=2$, $3$, $4$ and \SI{5}{mm} PLA
+slabs. Voxelisation and stochastic realisation make a target's as-built
+$\langle t_\mathrm{pla}\rangle$ differ slightly from $fL$. Accordingly, the width
+test uses the solid-control calibration $a_\mathrm{eff}$ to interpolate to that
+measured mean path (Eq.~\eqref{eq:width-closure}); the uncorrected designed-control
+comparison is retained separately to expose the mean-material mismatch. The
+fourth-cumulant deconvolution likewise averages the solid floor over each run's
+measured $t_\mathrm{pla}$ distribution. This distinction isolates geometry rather
+than voxel bookkeeping; comparison with one fixed-thickness control would give an
+unphysical, even negative, $\Delta\kappa_4$ for $f\neq0.40$.
 % SOURCE: data/analysis/CAMPAIGN_SIZING.md (areal-matched baseline finding); sim/campaign.py
 %   (SOLID_THICKS = {2,3,4,5} mm = f*L for f in {0.2,0.3,0.4,0.5})
 

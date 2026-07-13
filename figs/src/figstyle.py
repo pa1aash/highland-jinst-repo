@@ -1,4 +1,4 @@
-"""figstyle.py -- publication figure design system (v3, JINST).
+"""figstyle.py -- publication figure design system (v4, JINST).
 
 Single source of truth for the figure set. Renders through matplotlib's PGF/LaTeX
 backend so text and math are typeset in the SAME font family as the JINST body
@@ -15,12 +15,16 @@ Rules encoded here (used by every figure script):
     1000 MeV filled.  Use estyle(E, color).
   - Physics-list variants by marker EDGE STYLE: WentzelVI solid edge, Urban dashed
     edge.  Use phys_scatter(ax, ...).
-  - All text >= 8.5 pt at final size; no in-axes titles; captions in the .tex.
+  - All text >= 8.5 pt at final size.  ``save`` enforces this invariant.
+  - Multi-panel figures use a short descriptive header as well as a panel letter;
+    a reader should understand each panel before opening the caption.
   - ANNOTATION DOCTRINE (professional-clarity pass): panels carry at most two short
     in-axes labels (<= 4 words each); no sentences on the canvas (captions talk);
     no leader lines that cross data; at most ONE legend per figure; direct curve
     labels preferred for <= 3 series; one shaded band per panel, subtle; no
     half-empty axes (ranges follow the data).
+  - Colour is never the only curve encoding: topology curves also use fixed dash
+    patterns.  Markers retain the paper-wide topology shapes.
   - save() writes the vector PDF (paper) and a 300-dpi PNG preview under
     figs/preview/ (for review).
 """
@@ -56,6 +60,13 @@ COLORS = {
 }
 MARKERS = {"rectilinear": "o", "schwarzp": "s", "gyroid": "^",
            "voronoi": "v", "diamond": "d"}
+LINESTYLES = {
+    "rectilinear": "-",
+    "schwarzp": (0, (5.0, 2.0)),
+    "gyroid": (0, (4.0, 1.6, 1.2, 1.6)),
+    "voronoi": (0, (1.3, 1.5)),
+    "diamond": (0, (7.0, 2.2)),
+}
 TOPO_LABEL = {"rectilinear": "rectilinear", "schwarzp": "Schwarz-P",
               "gyroid": "gyroid", "voronoi": "Voronoi", "diamond": "diamond"}
 
@@ -81,6 +92,7 @@ MS_SMALL = 4.6
 REF = MUTE             # colour for reference lines and guides
 BAND = FAINT           # colour for reference/uncertainty bands (drawn faint, behind)
 DASH_FIT = (0, (5, 2.6))   # dash pattern for subordinate fit lines
+MIN_FONT_PT = 8.5
 
 
 def ebar(color):
@@ -115,7 +127,7 @@ def set_style():
         "pgf.preamble": r"\usepackage{newtxtext}\usepackage{newtxmath}"
                         r"\usepackage[T1]{fontenc}"
                         r"\usepackage{siunitx}",
-        "font.size": 9.5,
+        "font.size": 10,
         "axes.labelsize": 10, "axes.titlesize": 10,
         "xtick.labelsize": 9, "ytick.labelsize": 9,
         "legend.fontsize": 9, "legend.frameon": False,
@@ -147,6 +159,12 @@ def panel(ax, letter, dx=-0.0, dy=1.02):
             ha="right", va="bottom", fontsize=10.5)
 
 
+def panel_title(ax, letter, title, y=1.035):
+    """Left-aligned panel letter + concise descriptive header above an axis."""
+    ax.text(0.0, y, rf"\textbf{{({letter})}}\quad {title}", transform=ax.transAxes,
+            ha="left", va="bottom", fontsize=9.5, color=HERO)
+
+
 def faint_grid(ax, axis="y"):
     ax.grid(True, axis=axis, color=FAINT, lw=0.5, alpha=0.7, zorder=0)
     ax.set_axisbelow(True)
@@ -162,9 +180,20 @@ def loadr(*parts):
 
 
 def save(fig, stem):
+    # Publication figures are built at their exact display width.  A hard check is
+    # preferable to discovering 6--7 pt inset labels only after manuscript assembly.
+    import matplotlib.text as mtext
+    undersized = []
+    for artist in fig.findobj(match=mtext.Text):
+        if artist.get_text().strip() and artist.get_visible() and artist.get_fontsize() < MIN_FONT_PT:
+            undersized.append((artist.get_text(), artist.get_fontsize()))
+    if undersized:
+        details = ", ".join(f"{s!r} ({z:g} pt)" for s, z in undersized[:8])
+        raise ValueError(f"{stem}: text below {MIN_FONT_PT:g} pt: {details}")
     out = os.path.join(FIGS, stem + ".pdf")
-    fig.savefig(out)
+    fig.savefig(out, facecolor="white", transparent=False)
     os.makedirs(PREVIEW, exist_ok=True)
-    fig.savefig(os.path.join(PREVIEW, stem + ".png"), dpi=300)
+    fig.savefig(os.path.join(PREVIEW, stem + ".png"), dpi=300,
+                facecolor="white", transparent=False)
     print("wrote", out)
     return out

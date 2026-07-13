@@ -1,67 +1,78 @@
-# `paper/` LaTeX dependencies
+# `paper/` build dependencies
 
-Front-loaded in S1 so the full-manuscript compile (S9/S11) never blocks on a
-missing package. **Every package below was verified to compile together** — not
-just to resolve individually — via a probe document exercising each feature plus
-the full `elsarticle-num` → bibtex citation loop. `main.tex` loads this exact set
-in this exact order.
+The primary manuscript is the JINST build (`main.tex`); `main_nima.tex` is the
+NIM A fallback.  The repository vendors the official `jinstpub.sty`, `JHEP.bst`,
+and all publication PDFs.  Rebuilding the manuscript therefore needs no network
+access once the packages below are installed.
 
-## Status: ALL INSTALLED & VERIFIED ✅ (S1)
-
-| Package | Purpose | Resolves at | Notes |
-|---|---|---|---|
-| `elsarticle` (cls) | NIM A / JINST document class | `~/Library/texmf` (user) | installed S0 via `tlmgr --usermode`. Ships `elsarticle-num.bst`. |
-| `siunitx` | units, `\num`, `\SI` | `~/Library/texmf` (user) | installed S0 via `tlmgr --usermode`. |
-| `lmodern` | scalable Type-1 fonts | TeX Live base | **Required before `microtype`** — see gotcha below. |
-| `amsmath`, `amssymb` | math, symbols (`\mathbb`, `\lesssim`) | TeX Live base | |
-| `graphicx` | figure inclusion | TeX Live base | |
-| `booktabs` | `\toprule`/`\midrule`/`\bottomrule` tables | TeX Live base | |
-| `xcolor` | colors | TeX Live base | |
-| `microtype` | micro-typography (font expansion) | TeX Live base | **needs a scalable font** — load after `lmodern`. |
-| `subcaption` | sub-figures (`subfigure` env) | TeX Live base (in `caption`) | use this, not `subfig`. `subfig` also installed if preferred. |
-| `lineno` | referee line numbers (`\linenumbers`) | TeX Live base | |
-| `url` | `\url` | TeX Live base | |
-| `hyperref` | cross-refs / links | TeX Live base | **load last.** |
-| `elsarticle-num.bst` | numbered bib style | `~/Library/texmf` (user) | comes with `elsarticle`. Verified end-to-end with bibtex. |
-
-`caption`, `natbib`, `url` are pulled transitively / used by the above and are
-present. `subfig` is installed as an alternative to `subcaption`.
-
-## Gotcha (the reason this file exists)
-
-`microtype` + the **default Computer Modern bitmap fonts** triggers a *fatal*
-pdfTeX error:
-
-```
-! pdfTeX error (font expansion): auto expansion is only possible with scalable fonts
-==> Fatal error occurred, no output PDF file produced!
-```
-
-Fix: load `\usepackage{lmodern}` (scalable Type-1) **before** `microtype`.
-`main.tex` already does this. Do not reorder.
-
-## Reproducing the install on a fresh machine
-
-TeX Live here is `2026basic`, which lacks `elsarticle` + `siunitx`. Install into
-the user tree (no sudo):
+## Commands
 
 ```bash
-export TEXMFHOME=$HOME/Library/texmf   # the default on this machine
-tlmgr init-usertree                    # if not already initialised
-tlmgr --usermode install elsarticle siunitx
+cd paper
+make pdf                         # JINST manuscript
+make nima                        # NIM A fallback
+make figures                     # regenerate every publication figure
 ```
 
-Everything else is in the TeX Live base. After install, `cd paper && make pdf`
-needs **no** environment override (default `TEXMFHOME` is `~/Library/texmf`).
+`PYTHON`, `PDFLATEX`, and `LATEXMK` may be overridden on the make command line,
+for example `make figures PYTHON=/path/to/python`. On macOS the Makefile also
+detects the standard TinyTeX installation under
+`~/Library/TinyTeX/bin/universal-darwin`; elsewhere it falls back to the tools
+on `PATH`.
 
-## Verifying
+## TeX requirements
+
+| Component | Used for |
+|---|---|
+| `latexmk`, `pdftex`, `bibtex` | manuscript build and bibliography reruns |
+| `newtx` | the JINST/NewTX text and mathematics used in manuscript and figures |
+| `siunitx` | physical units in manuscript and geometry labels |
+| `amsmath`, `booktabs`, `microtype`, `longtable` | manuscript equations, multi-page tables, and typography |
+| `graphicx`, `xcolor`, `hyperref`, `natbib` | figures, colour, links, and citations (`jinstpub` loads several transitively) |
+| `standalone`, `pgf`, `pgfplots` | native TikZ mechanism figure |
+| `elsarticle` | NIM A fallback only |
+
+For a minimal TeX Live/TinyTeX installation, the non-base packages can be added
+with:
 
 ```bash
-cd paper && make pdf        # must exit 0 and produce main.pdf
-# or check each package resolves:
-for p in elsarticle.cls siunitx.sty lmodern.sty amsmath.sty amssymb.sty \
-         graphicx.sty booktabs.sty xcolor.sty microtype.sty subcaption.sty \
-         lineno.sty url.sty hyperref.sty elsarticle-num.bst; do
-  printf '%-18s %s\n' "$p" "$(kpsewhich $p || echo MISSING)"
+tlmgr install latexmk newtx siunitx booktabs microtype \
+  standalone pgf pgfplots elsarticle
+```
+
+The geometry figure uses Matplotlib's direct PDF backend with TeX labels.  A
+standard TeX installation supplies the `latex`/`dvips` support used by that
+backend.  `pdftoppm` (Poppler) is optional: when present it creates review PNGs
+and simultaneously checks the renderer commonly used by journal and arXiv
+preview systems.
+
+## Python requirements for figures
+
+Use the tracked Conda environment:
+
+```bash
+conda env create -f ../environment.yml   # first use
+conda activate g4highland
+```
+
+The non-graph geometry figure specifically requires NumPy, Matplotlib, and
+scikit-image (`skimage.measure.marching_cubes`).  `make figures` regenerates the
+five ignored campaign voxel blocks deterministically if they are absent.  The
+remaining graph scripts additionally use SciPy and the tracked reduced analysis
+products; the full package set is recorded in `environment.yml`.
+
+## Verification
+
+```bash
+for p in newtxtext.sty newtxmath.sty siunitx.sty standalone.cls \
+         tikz.sty pgfplots.sty elsarticle.cls; do
+  printf '%-18s %s\n' "$p" "$(kpsewhich "$p" || echo MISSING)"
 done
+
+cd paper
+make pdf
 ```
+
+A release build should also inspect `main.log` for undefined references and
+render `main.pdf` once with Poppler and once with Ghostscript.  This catches PDF
+transparency or soft-mask problems that are invisible in a single viewer.

@@ -1,56 +1,60 @@
 #!/usr/bin/env python3
-"""make_pt_hist.py -- derive the small, git-trackable input for the p(t) figure
-(fig_pt) from the seeded P7 campaign runs: the beam-direction material line-integral
-distribution p(t) for rectilinear, gyroid, and Voronoi at f = 0.40, 200 MeV, plus
-the void-channel mass P(t = 0), the realised mean and variance, and the run's seed
-from RUNLOG.csv. Output: data/analysis/pt_hist.json.
+"""make_pt_hist.py -- derive the compact input for the p(t) figure.
 
-The kink figure is not touched: this artifact backs the geometry figure only. The
-distributions are pure geometry probes (the tpla branch), independent of the
-scattering physics.
+The plotted quantity is the *straight-chord geometric* line integral through the
+as-built f=0.40 voxel fields, not Geant4's wandering ``tpla`` path.  This matches
+the definition in Eq. (2.2), keeps 0 <= t <= L exactly, and gives literal endpoint
+masses P(t=0) and P(t=L).  Output: data/analysis/pt_hist.json.
 """
 from __future__ import annotations
 import csv, json, os
 import numpy as np
-import uproot
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RUNS = {t: os.path.join(ROOT, "data", "runs", f"camp_{t}_f40_E200.root")
-        for t in ("rectilinear", "gyroid", "voronoi")}
+VOX = os.path.join(ROOT, "data", "geom_stats", "voxel")
 OUT = os.path.join(ROOT, "data", "analysis", "pt_hist.json")
 
-# seeds from RUNLOG (campaign_id P7_repro rows)
-seeds = {}
-with open(os.path.join(ROOT, "RUNLOG.csv")) as fh:
-    for row in csv.reader(fh):
-        if len(row) > 4 and row[0] == "P7_repro" and row[1].endswith("_f40_E200"):
-            seeds[row[1]] = int(row[3])
-
 BINS = np.linspace(0.0, 10.0, 101)      # 0.1 mm bins over the full depth L = 10 mm
-out = {"bins_mm": BINS.tolist(), "E_MeV": 200, "f_designed": 0.40, "L_mm": 10.0,
+out = {"bins_mm": BINS.tolist(), "f_designed": 0.40, "L_mm": 10.0,
+       "quantity": "straight-chord line integral through the as-built voxel field",
        "topologies": {}}
-for t, path in RUNS.items():
-    tpla = uproot.open(path)["kinks"]["tpla"].array(library="np")
-    h, _ = np.histogram(tpla, bins=BINS, density=True)
+for t in ("rectilinear", "gyroid", "voronoi"):
+    stem = os.path.join(VOX, f"{t}_f40_c2.5_camp_vox")
+    nx, ny, nz, voxel, cell = open(stem + ".raw.meta").read().split()
+    nx, ny, nz = int(nx), int(ny), int(nz)
+    voxel, cell = float(voxel), float(cell)
+    chi = np.fromfile(stem + ".raw", dtype=np.uint8).reshape(nx, ny, nz)
+    chords = chi.sum(axis=2, dtype=float).ravel() * voxel
+    counts, _ = np.histogram(chords, bins=BINS)
+    probability = counts / counts.sum()
+    h = probability / np.diff(BINS)
     out["topologies"][t] = {
         "density": h.tolist(),
-        "p_void": float(np.mean(tpla == 0.0)),
-        "mean_t_mm": float(tpla.mean()),
-        "var_t_mm2": float(tpla.var()),
-        "n": int(tpla.size),
-        "run": os.path.relpath(path, ROOT),
-        "seed": seeds.get(f"camp_{t}_f40_E200"),
+        "p_void": float(np.mean(chords == 0.0)),
+        "p_solid": float(np.mean(np.isclose(chords, out["L_mm"], atol=voxel / 2))),
+        "mean_t_mm": float(chords.mean()),
+        "var_t_mm2": float(chords.var()),
+        "n": int(chords.size),
+        "source": os.path.relpath(stem + ".raw", ROOT),
+        "voxel_mm": voxel,
+        "cell_mm": cell,
     }
-    print(f"{t:12s} n={tpla.size:.3g}  <t>={tpla.mean():.3f} mm  "
-          f"Var(t)={tpla.var():.3f} mm^2  P(t=0)={np.mean(tpla == 0.0):.4f}")
+    print(f"{t:12s} n={chords.size:.3g}  <t>={chords.mean():.3f} mm  "
+          f"Var(t)={chords.var():.3f} mm^2  P0={np.mean(chords == 0.0):.4f}  "
+          f"PL={out['topologies'][t]['p_solid']:.4f}")
 
 # realised-mean check for the width-invariance residuals (referee point): for every
 # available campaign run, the as-built mean line-integral relative to nominal fL.
 # The kappa2 width ratio tracks <t>_realised/(fL); the Fig-3 spread is as-built fill,
 # not a width-law violation.
 import glob
+try:
+    import uproot
+except ImportError:
+    uproot = None
 out["mean_t_over_fL"] = {}
-for path in sorted(glob.glob(os.path.join(ROOT, "data", "runs", "camp_*_E*.root"))):
+for path in ([] if uproot is None else
+             sorted(glob.glob(os.path.join(ROOT, "data", "runs", "camp_*_E*.root")))):
     tag = os.path.basename(path)[:-5]
     try:
         f_nom = int(tag.split("_f")[1].split("_")[0]) / 100.0

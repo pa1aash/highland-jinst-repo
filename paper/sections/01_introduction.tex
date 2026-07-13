@@ -21,10 +21,12 @@ are routinely treated, for scattering purposes, as a homogeneous slab of their
 mean areal density. This work asks when that homogenisation is valid for the
 angular-distribution shape, not merely its width, and finds it is
 exactly half-valid. The distribution width is geometry-blind at leading order.
-The second cumulant of a structured target equals that of its equal-mean-material
-solid control to within a few percent (Result~1), so every width-based
-material-budget measurement and every homogenised-slab transport model is safe for
-$\sigma$. The shape is not protected. The porosity imprints an excess fourth cumulant
+After normalising the width-equivalent fill by each run's realised mean path, all
+52 configurations close within $1.9\%$ (Result~1); the wider $7.9\%$
+nominal-control envelope is the independently measured as-built mean mismatch.
+Thus a width-based material-budget measurement or homogenised-slab transport model
+incurs no geometry-specific width bias once calibrated to the realised mean path.
+The shape is not protected. The porosity imprints an excess fourth cumulant
 $\Delta\kappa_4$ that a mean-density model cannot reproduce, governed by a universal,
 parameter-free law (Result~2) with quantitative cell-size validity boundaries.
 We present the width result as a protective result, the shape law
@@ -59,11 +61,12 @@ blind to at any statistics. We make the analogy precise
 (Section~\ref{sec:channel}) and quantify what it costs to read.
 
 With full Geant4 transport as the reference, we establish four results. First, a
-width-invariance result, confirmed directly with Geant4. The second cumulant
-of a structured target equals that of its equal-mean-material solid control to
-within a few percent, independent of topology, fill, energy, and
-(Section~\ref{sec:results}) orientation.
-% SOURCE: e2_results_combined.json (kappa2_struct/kappa2_solid@fL = 1.00, max dev 7.9%)
+width-invariance result, confirmed directly with Geant4. The realised-path width
+closure lies within $1.9\%$ of unity, independent of topology, fill, energy, and
+orientation (Section~\ref{sec:orientation}).
+% SOURCE: e2_results_combined.json + e2_results_m3_1000.json
+% (f_width/(tpla_mean/L) = 0.98095--1.00562 across 52 rows; nominal-fill
+% controls retain a 7.9% envelope from mean-material mismatch)
 Second, a universal, parameter-free shape law, confirmed directly with Geant4. The
 geometry imprints $\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$, which closes on the measured
 path-length variance to one percent, scaling as
@@ -74,10 +77,11 @@ energies, with the parameter-free $-1$ recovered in closure and within the perio
 % SOURCE: e2_results.md / e2_results_combined.md; theory.tex derivation.
 Third, two validity boundaries in cell size. Below $c_\mathrm{break}$ the
 straight-chord approximation for $\mathrm{Var}(t)$ fails, confirmed directly with
-Geant4 at \SI{100}{MeV}; below $c_\mathrm{homog}$ the Gaussian shape is
-recovered, predicted by the validated transport tool and far finer than any
-printable or foam scale.
-% SOURCE: e0_break.json (Geant4-confirmed 100 MeV); homog_boundary.md (transport-derived).
+Geant4 at \SI{100}{MeV}; a threshold-defined extrapolation of the validated
+transport tool places the Gaussian-shape recovery scale $c_\mathrm{homog}$ far
+below any printable or foam feature.
+% SOURCE: e0_break.json (Geant4-confirmed 100 MeV); homog_boundary.json
+% (threshold-defined crossings extrapolated below the 5 um sweep floor).
 Finally, we turn to the consequences, namely what the homogeneous-slab approximation costs
 a real track reconstruction (Section~\ref{sec:impact}), and what it would cost to read
 the fourth-cumulant channel as a microstructure probe (Section~\ref{sec:channel}).
@@ -96,7 +100,8 @@ imaging of detector material budget operates in the width
 channel, where the RMS scattering angle of a beam through a structured module yields its
 fractional radiation length, as in the ATLAS ITk and CMS Phase-2 measurements via
 positron MCS~\cite{koch2024,cmstracker2024,poley2021,jansen2018,arling2022}.
-Our Result~1 (the width is geometry-blind to within a few percent;
+Our Result~1 (the width is geometry-blind to within $1.9\%$ after the
+realised-path correction;
 Figure~\ref{fig:width_invariance}) is precisely what makes those measurements safe on
 structured modules, and what separates the fourth-moment channel proposed here from
 the established width channel.

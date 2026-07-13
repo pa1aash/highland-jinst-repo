@@ -1,5 +1,12 @@
 # REPRODUCTION — Phase 0 (committed vs reproduced)
 
+> **Historical checkpoint, not the current headline record.** This document preserves
+> the reduced-statistics Phase-0 audit as run on 2026-07-10. The final seeded campaign
+> supersedes its nominal width metric and deferred break status: realised-path width
+> closure is within 1.9% across 52 configurations, and the 100 MeV break onsets
+> were subsequently Geant4-confirmed to 1.3%. Current claims and sources are indexed in
+> `paper/claims_ledger.csv` and the manuscript Results section.
+
 Reproduction of the six headline numbers named in the work order, on a fresh build of
 `mcs_sim` (Geant4 11.3.2, `g4highland`). **Reduced statistics** for the Geant4-dependent
 numbers (the event `.root` files are gitignored/regenerable; full-stat re-derivation of

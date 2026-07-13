@@ -10,16 +10,24 @@ Table~\ref{tab:notation} lists the principal symbols. Quantities local to a sing
 derivation (for example the telegraph chord lengths $\Lambda_s$, $\Lambda_v$ of
 Section~\ref{sec:theory:limits}) are defined where used.
 
-\begin{table}[H]
-  \centering
-  \caption{Notation.}
-  \label{tab:notation}
-  \small
-  \setlength{\tabcolsep}{6pt}
-  \begin{tabular}{@{}l p{0.74\linewidth}@{}}
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{longtable}{@{}l p{0.74\linewidth}@{}}
+    \caption{Notation.}\label{tab:notation}\\
     \toprule
     Symbol & Meaning \\
     \midrule
+    \endfirsthead
+    \toprule
+    Symbol & Meaning \\
+    \midrule
+    \endhead
+    \midrule
+    \multicolumn{2}{r}{\footnotesize\itshape continued on next page}\\
+    \endfoot
+    \bottomrule
+    \endlastfoot
     \multicolumn{2}{@{}l}{\textit{Geometry and material field}}\\
     $z$ & beam-direction coordinate \\
     $\mathbf{r}_\perp$ & transverse position \\
@@ -35,7 +43,7 @@ Section~\ref{sec:theory:limits}) are defined where used.
     $c$ & lattice or foam cell size \\
     $c_\mathrm{break}$ & cell size below which the straight-chord model for $\mathrm{Var}(t)$ fails \\
     $\alpha$ & target tilt (incidence) angle \\
-    $c_\mathrm{homog}$ & cell size below which the homogeneous (Gaussian) shape is recovered \\
+    $c_\mathrm{homog}$ & threshold-defined cell scale where the Gaussian shape is recovered; reported as an extrapolated envelope below the transport sweep \\
     $y_\mathrm{rms}$ & transverse multiple-scattering wander over depth $L$ \\
     \addlinespace
     \multicolumn{2}{@{}l}{\textit{Scattering}}\\
@@ -53,10 +61,10 @@ Section~\ref{sec:theory:limits}) are defined where used.
     $\gamma_2=\Delta\kappa_4/\kappa_2^2$ & geometry excess kurtosis (intrinsic floor subtracted) \\
     $\kappa_M(t)=b\,t+b_2\,t^2$ & intrinsic Moli\`ere floor, the single-thickness fourth cumulant \\
     $\Delta\kappa_4=3a^2\,\mathrm{Var}(t)$ & geometry-induced excess fourth cumulant \\
-    $C$ & collapse ordinate $\Delta\kappa_4/[3a_\mathrm{eff}^2 f(1-f)L^2]$, theory value $N_\mathrm{eff}^{-1}$ \\
+    $C$ & straight-chord collapse ordinate $\Delta\kappa_4/[3a_\mathrm{eff}^2 f(1-f)L^2]$, theory value $N_\mathrm{eff}^{-1}$ \\
     $W(E)$ & fixed acceptance window for the windowed cumulants \\
-    $k_\mathrm{eff}=C\,N_\mathrm{eff}$ & scale-mixture closure ratio (unity when the law holds) \\
+    $k_\mathrm{eff}$ & measured-path closure $\Delta\kappa_4/[3a_\mathrm{eff}^2\,\mathrm{Var}(t_\mathrm{pla})]$ (unity when the scale-mixture law holds) \\
+    $C\,N_\mathrm{eff}$ & straight-chord consistency ratio (unity when the chord estimate and scale-mixture law both hold) \\
     $\sigma$ & tail-robust core width of the kink distribution \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+\end{longtable}
+\endgroup
