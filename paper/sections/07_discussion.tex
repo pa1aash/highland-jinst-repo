@@ -46,14 +46,14 @@ configurations under both physics models. Recomputing the collapse coordinate wi
 model's own solid-calibrated $a_\mathrm{eff}$ gives, at \SI{200}{MeV}, slopes
 $-0.993\,[-1.298,-0.688]$ (WentzelVI) and $-1.030\,[-1.720,-0.340]$ (Urban), and at
 \SI{500}{MeV}, $-1.046\,[-1.270,-0.822]$ and
-$-1.002\,[-1.644,-0.359]$, respectively (Figure~\ref{fig:systematics}b). These are
+$-1.002\,[-1.644,-0.359]$, respectively (Figure~\ref{fig:systematics}a). These are
 two-sided 95\% Student-$t$ OLS intervals with only four points and two residual degrees of
 freedom: all four intervals bracket the derived $-1$, while their breadth precludes a
 precision claim about a sub-$0.05$ model shift. The supported statement is compatibility
 of the exponent with $-1$ under a deliberately large MSC perturbation.
 
 The absolute $\Delta\kappa_4$ is substantially more model-dependent
-(Figure~\ref{fig:systematics}a). The Urban scattering power is smaller by $16\%$, so the
+(Table~\ref{tab:systematics}). The Urban scattering power is smaller by $16\%$, so the
 geometric term alone rescales by
 $(a_\mathrm{eff}^\mathrm{alt}/a_\mathrm{eff})^2\simeq(0.84)^2$, compounded by the
 $\sim\!3\times$ lower Urban intrinsic floor entering the all-order deconvolution. Across
@@ -66,7 +66,7 @@ systematic on the deconvolved amplitude, distinct from the exponent test.
 The qualitative foam-shape failure is likewise robust to the MSC model and anchored by
 Geant4: at the \SI{0.2}{mm} rectilinear foam cell the measured $\gamma_2$ is $1.97$ under
 WentzelVI and $0.90$ under Urban, both far above the homogeneous $\gamma_2=0$
-(Figure~\ref{fig:systematics}c). The absolute magnitude is MSC-model dependent, and
+(Figure~\ref{fig:systematics}b). The absolute magnitude is MSC-model dependent, and
 the recovery scale is less constrained still: every rectilinear threshold crossing
 used for $c_\mathrm{homog}$ lies below the \SI{5}{\micro\metre} floor of the computed
 sweep and is extrapolated. The transport scale-mixture closure also degrades toward
@@ -100,7 +100,7 @@ $\Delta\kappa_4$ magnitude that is qualitative, not the geometry effect itself.
 The ray-traced fabrication sweep at the \SI{2.5}{mm} campaign cell gives cross-configuration
 response ranges of $-18$ to $+15\%$ for dimensional tolerance, $-9.3$ to $-7.9\%$ for
 surface roughness and layer lines, $-5.0$ to $-4.2\%$ for microporosity, and $-3.7$ to
-$+2.3\%$ for local infill variation (Figure~\ref{fig:systematics}a). These horizontal spans
+$+2.3\%$ for local infill variation (Table~\ref{tab:systematics}). These horizontal spans
 are scenario/configuration ranges, not statistical confidence intervals. Dedicated Geant4
 spot checks exist only for the dominant tolerance perturbation on the rectilinear
 $f=0.40$ target at \SI{200}{MeV}: under- and over-extrusion shift $\Delta\kappa_4$ by
@@ -111,21 +111,42 @@ most $10\%$: the points move approximately along the $N_\mathrm{eff}^{-1}$ line 
 than away from it.
 % SOURCE: data/analysis/e4_print_realism.md; e4_validate.json (Geant4 -4.5/+9.2% on rect)
 
+\begin{table}[t]
+  \centering
+  \caption{Model and fabrication systematics on the deconvolved $\Delta\kappa_4$.
+  Entries are scenario/configuration min--max spans, not statistical confidence
+  intervals. Urban-MSC spans are relative to locked WentzelVI over the tested periodic
+  configurations (\SI{200}{} and \SI{500}{MeV}) and the two \SI{500}{MeV} Voronoi
+  configurations; fabrication spans are ray-traced responses over the rectilinear,
+  gyroid and Voronoi $f=0.40$ fields.}
+  \label{tab:systematics}
+  \footnotesize
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabular}{@{}llr@{}}
+    \toprule
+    Source & Type & $\Delta\kappa_4$ shift \\
+    \midrule
+    Urban MSC, periodic subset      & model       & $-49$ to $-40\%$ \\
+    Urban MSC, Voronoi              & model       & $-69$ to $-59\%$ \\
+    Wall tolerance (ray trace)      & fabrication & $-18$ to $+15\%$ \\
+    \quad Geant4 spot check         & fabrication & $-4.5\%,\ +9.2\%$ \\
+    Roughness / layer lines         & fabrication & $-9.3$ to $-7.9\%$ \\
+    Microporosity                   & fabrication & $-5.0$ to $-4.2\%$ \\
+    Infill variation                & fabrication & $-3.7$ to $+2.3\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{fig_systematics.pdf}
-  \caption{Selected model and fabrication robustness checks. (a) Fractional shift of
-  the deconvolved $\Delta\kappa_4$ on a common scale. The Urban-MSC spans are min--max
-  shifts relative to locked WentzelVI over the tested periodic configurations at
-  \SI{200}{} and \SI{500}{MeV} and the two Voronoi configurations at \SI{500}{MeV}.
-  Fabrication spans are ray-traced min--max responses over the rectilinear, gyroid and
-  Voronoi $f=0.40$ fields; diamonds are the separate Geant4 rectilinear tolerance spot
-  checks ($-4.5\%$, $+9.2\%$). All spans are scenario/configuration ranges, not confidence
-  intervals. (b) Collapse slopes for the same four periodic configurations under both
-  MSC models at each energy; error bars are two-sided 95\% Student-$t$ OLS intervals
-  ($n=4$), and the dashed line is the derived $-1$. (c) Geant4 excess kurtosis at the
-  \SI{0.2}{mm} rectilinear cell under WentzelVI and Urban; both remain above the
-  homogeneous value zero.}
+  \caption{Model robustness of the fourth-cumulant results. (a) Collapse slopes for the
+  same four periodic configurations under both MSC models at each energy; error bars are
+  two-sided 95\% Student-$t$ OLS intervals ($n=4$), and the dashed line is the derived
+  $-1$. (b) Geant4 excess kurtosis at the \SI{0.2}{mm} rectilinear cell under WentzelVI
+  and Urban; both remain above the homogeneous value zero. The magnitude budget of the
+  model and fabrication systematics on $\Delta\kappa_4$ is given in
+  Table~\ref{tab:systematics}.}
   \label{fig:systematics}
 \end{figure}
 

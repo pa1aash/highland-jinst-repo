@@ -95,20 +95,8 @@ def main():
             ha="center", va="bottom", fontsize=9.5, color=topo_color(topo)
         )
 
-    max_row = max(width_rows, key=lambda r: abs(corrected_width(r) - 1.0))
-    max_fill = round(max_row["f_designed"], 2)
-    max_x = point_x[(max_row["topology"], max_fill, int(max_row["E"]))]
-    max_y = corrected_width(max_row)
-    axA.annotate(
-        rf"max ${100 * abs(max_y - 1):.1f}\%$",
-        xy=(max_x, max_y), xytext=(max_x + 3.0, 0.9792),
-        fontsize=8.5, color=topo_color(max_row["topology"]),
-        ha="left", va="top",
-        arrowprops=dict(
-            arrowstyle="-", color=topo_color(max_row["topology"]),
-            lw=0.7, shrinkA=2, shrinkB=3
-        ),
-    )
+    # The +/-2% band plus the caption's exact "within 1.9%" carry the closure
+    # bound; no per-point deviation label is needed on the canvas.
     axA.text(
         0.012, 1.0158, r"$\pm2\%$ reference", transform=axA.get_yaxis_transform(),
         fontsize=8.5, color=fs.MUTE, ha="left", va="center"

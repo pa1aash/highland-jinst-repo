@@ -111,11 +111,6 @@ def main():
             C_hi * row["N_eff"], row, RES_YMIN
         )
 
-    ax.text(
-        7.0, 0.132, r"pooled fit", color=fs.MUTE, fontsize=8.5,
-        rotation=-26, rotation_mode="anchor", ha="center", va="top"
-    )
-
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlim(XMIN, XMAX)
@@ -153,11 +148,23 @@ def main():
     # Seven entries per column (Matplotlib fills columns top-to-bottom).
     handles = [header("Energy"), *energy_h, blank, blank, blank,
                header("Topology / QC"), *topo_h, diamond_h, window_h]
-    ax.legend(
+    leg_main = ax.legend(
         handles=handles, ncol=2, loc="upper right", fontsize=8.5,
         columnspacing=1.0, handletextpad=0.42, labelspacing=0.25,
         borderaxespad=0.25,
     )
+    ax.add_artist(leg_main)
+    # The two reference lines are labelled here (horizontally) rather than with
+    # rotated in-plot text.
+    line_handles = [
+        Line2D([], [], color=fs.HERO, lw=2.0, ls="-",
+               label=r"derived $C=N_\mathrm{eff}^{-1}$"),
+        Line2D([], [], color=fs.MUTE, lw=fs.LW_FIT, ls=fs.DASH_FIT,
+               label=r"pooled fit"),
+    ]
+    ax.legend(handles=line_handles, loc="lower left", fontsize=8.5,
+              frameon=False, handlelength=2.6, labelspacing=0.3,
+              borderaxespad=0.6)
 
     axr.axhspan(0.9, 1.1, color=fs.FAINT, alpha=0.28, lw=0, zorder=0)
     axr.axhline(1.0, color=fs.HERO, lw=1.3, zorder=1)

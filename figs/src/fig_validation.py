@@ -44,8 +44,8 @@ def main():
 
     # ------------------------- (a) Highland trend -------------------------
     axA.axhline(0, color=fs.REF, lw=fs.LW_REF, zorder=1)
-    endpoint_y = {200: -2.82, 1000: -3.32, 500: -3.93}
     energy_ls = {200: "-", 500: (0, (4.5, 2.0)), 1000: (0, (1.4, 1.5))}
+    handles = []
     for E in (200, 500, 1000):
         t, residual = HRES[E]
         t = np.asarray(t, float)
@@ -55,16 +55,16 @@ def main():
             t, residual, fs.MARKERS["rectilinear"], ms=fs.MS, mew=1.1,
             zorder=3, **fs.estyle(E, fs.HERO)
         )
-        axA.annotate(
-            rf"\SI{{{E}}}{{MeV}}: ${residual[-1]:.2f}\%$",
-            xy=(16, residual[-1]), xytext=(18.0, endpoint_y[E]),
-            fontsize=8.5, color=fs.HERO, ha="left", va="center",
-            arrowprops=dict(
-                arrowstyle="-", color=fs.MUTE, lw=0.6, shrinkA=2, shrinkB=3
-            ),
-        )
+        handles.append(Line2D(
+            [0], [0], color=fs.HERO, lw=1.3, ls=energy_ls[E],
+            marker=fs.MARKERS["rectilinear"], ms=fs.MS, mew=1.1,
+            **fs.estyle(E, fs.HERO)))
+    axA.legend(handles, [r"\SI{200}{MeV}", r"\SI{500}{MeV}", r"\SI{1000}{MeV}"],
+               loc="upper right", bbox_to_anchor=(0.99, 0.86), fontsize=8.5,
+               frameon=False, handlelength=2.6, labelspacing=0.35,
+               borderaxespad=0.0)
     axA.set_xscale("log")
-    axA.set_xlim(2.5, 31)
+    axA.set_xlim(2.5, 19)
     axA.set_ylim(-5.65, 0.35)
     axA.set_xticks([3, 4, 8, 16])
     axA.set_xticklabels(["3", "4", "8", "16"])
@@ -112,14 +112,17 @@ def main():
 
     rect_h = Line2D([], [], marker=fs.MARKERS["rectilinear"], ls="none", ms=6,
                     mfc="white", mec=fs.COLORS["rectilinear"], mew=1.1,
-                    label=r"rectilinear $\Delta\kappa_4$")
+                    label=r"rectilinear")
     gyr_h = Line2D([], [], marker=fs.MARKERS["gyroid"], ls="none", ms=6,
                    mfc="white", mec=fs.COLORS["gyroid"], mew=1.1,
-                   label=r"gyroid $\Delta\kappa_4$")
+                   label=r"gyroid")
     foam_h = Line2D([], [], marker=fs.MARKERS["rectilinear"], ls="none", ms=6,
                     mfc=fs.COLORS["rectilinear"], mec=fs.COLORS["rectilinear"],
-                    label=r"foam path variance")
-    axB.legend(handles=[rect_h, gyr_h, foam_h], loc="lower right", fontsize=8.5)
+                    label=r"foam")
+    # placed in the empty bottom-left corner (all data sits at cell >= 0.5 mm).
+    axB.legend(handles=[rect_h, gyr_h, foam_h], loc="lower left", fontsize=8.5,
+               frameon=False, handletextpad=0.4, labelspacing=0.3,
+               borderaxespad=0.4)
     fs.despine(axB)
     fs.panel_title(axB, "b", "Transport closure")
 

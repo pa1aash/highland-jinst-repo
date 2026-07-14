@@ -41,9 +41,9 @@ of $0.868$.
   \caption{Engine and transport-tool validation. (a) Solid-slab Highland check:
   the tail-robust core-width residual $\sigma_\mathrm{core}/\theta_0-1$ against
   control-slab thickness $t$, for \SI{200}{}, \SI{500}{} and \SI{1000}{MeV} (marker
-  fill encodes energy).  The residual spans $-5.21\%$ to $-3.07\%$ and has a visible
-  thickness trend that is stable against the maximum-step scan; the \SI{16}{mm}
-  values are labelled. (b) Geant4-to-transport closure at \SI{200}{MeV}.  Open
+  fill and line style encode energy; see legend).  The residual spans $-5.21\%$ to
+  $-3.07\%$ and has a visible thickness trend that is stable against the
+  maximum-step scan. (b) Geant4-to-transport closure at \SI{200}{MeV}.  Open
   markers show the geometry-induced $\Delta\kappa_4$ at the rectilinear and gyroid
   validation cells (\SI{0.5}{}, \SI{1.0}{} and \SI{2.5}{mm}); error bars are Geant4
   bootstrap 95\% confidence intervals and unity is exact closure.  The filled
@@ -193,7 +193,7 @@ The collapse is thus a confirmation of the central-limit-theorem-derived $-1$
 exponent through the closure of an exactly-holding law, not a precision measurement of the
 free slope (Section~\ref{sec:discussion}).
 
-\begin{figure}[t]
+\begin{figure}[tbp]
   \centering
   \includegraphics[width=\linewidth]{fig_neff_collapse_3energy.pdf}
   \caption{The $N_\mathrm{eff}^{-1}$ collapse of the geometry-induced excess fourth
@@ -216,7 +216,7 @@ free slope (Section~\ref{sec:discussion}).
   \label{fig:neff_collapse}
 \end{figure}
 
-\begin{table}[t]
+\begin{table}[tbp]
   \centering
   \caption{The $N_\mathrm{eff}^{-1}$ collapse exponent per energy from the seeded campaign.
   OLS is the primary estimator with a Birge-inflated bootstrap 95\% CI. Every energy excludes
@@ -345,7 +345,7 @@ threshold crossing, which remains the extrapolation stated above.
   band. The $100\!-\!\SI{500}{\micro\metre}$ foam/print band lies at least two
   orders of magnitude above its upper edge at every energy. WentzelVI physics
   throughout; the foam-scale MSC-model systematic is shown in
-  Figure~\ref{fig:systematics}c.}
+  Figure~\ref{fig:systematics}b.}
   \label{fig:boundary}
 \end{figure}
 

@@ -17,14 +17,20 @@ PLA ($\mathrm{C_3H_4O_2}$, $\rho=\SI{1.24}{g/cm^3}$) is the solid phase.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{fig_geometry.pdf}
-  \caption{The five two-phase (PLA/void) topologies
-  (rectilinear strut, Schwarz-P, gyroid and diamond TPMS, and stochastic Voronoi foam)
-  as matched isometric cutaways of the unfiltered as-built $f=0.40$ campaign voxel
-  fields. Each bounding cube is \SI{2.5}{mm} on a side and uses the same orthographic
-  camera; the shaded body is solid PLA, the open volume is void, and $+z$ is the beam
-  direction. The cube is one period for the four periodic lattices; for Voronoi,
-  \SI{2.5}{mm} is the nominal seed spacing rather than a periodic unit cell. The local
-  solid fraction of a displayed crop need not equal the full-field volumetric fill.}
+  \caption{The solid path length seen by the beam, for the five two-phase (PLA/void)
+  topologies (rectilinear strut, Schwarz-P, gyroid and diamond TPMS, and stochastic
+  Voronoi foam). Each map is $t(x,y)$, the PLA line-integral a beam-direction ($+z$)
+  proton crosses as a function of transverse entry point, through one \SI{2.5}{mm} cell
+  of the unfiltered as-built $f=0.40$ campaign voxel field: white is an open channel
+  ($t\!\approx\!0$) and dark is a full \SI{2.5}{mm} of solid. This is the geometric input
+  to the scale-mixture law -- the distribution $p(t)$ (Figure~\ref{fig:pt}) is its
+  histogram. For the four periodic lattices the map mean equals $f$ times the cell depth
+  (\SI{1.0}{mm} at $f=0.40$) and the cell is one period; the topologies differ only in the
+  \emph{spatial variance} of $t$ (small and near-uniform for diamond, strongly bimodal for
+  rectilinear, Schwarz-P and Voronoi), which sets $\mathrm{Var}(t)$ and hence
+  $N_\mathrm{eff}$ (Eq.~\ref{eq:neff}). For Voronoi, \SI{2.5}{mm} is the nominal seed
+  spacing rather than a periodic unit cell, and the crop's as-built fill need not equal
+  the nominal value.}
   \label{fig:geometry}
 \end{figure}
 

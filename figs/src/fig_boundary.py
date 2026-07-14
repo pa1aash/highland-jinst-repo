@@ -46,10 +46,16 @@ J = fs.load("e2_results_combined.json")
 g4_25 = {r["topology"]: r["dk4"] / r["k2"] ** 2 for r in J["rows"]
          if r["E"] == 200 and abs(r["f_designed"] - 0.40) < 1e-9
          and r["topology"] in ("rectilinear", "gyroid")}
+# white halo so open markers punch cleanly out of the foam/print band.
+def _halo(ax, x, y, marker):
+    ax.scatter(x, y, s=95, marker=marker, facecolor="white",
+               edgecolor="none", zorder=4)
 for t, g in g4_25.items():
+    _halo(axA, [2500], [g], fs.MARKERS[t])
     fs.phys_scatter(axA, [2500], [g], fs.COLORS[t], "WentzelVI",
                     marker=fs.MARKERS[t], size=38, zorder=5, filled=False)
 g_w = E5["foam"]["locked_gamma2_g4"]     # 1.965, 0.2 mm rectilinear
+_halo(axA, [200], [g_w], fs.MARKERS["rectilinear"])
 fs.phys_scatter(axA, [200], [g_w], fs.COLORS["rectilinear"], "WentzelVI",
                 marker=fs.MARKERS["rectilinear"], size=38, zorder=5, filled=False)
 
@@ -88,7 +94,10 @@ fs.despine(axA); fs.panel_title(axA, "a", "Shape persists across practical cells
 
 # ---------- (b) boundary map: x = energy, y = cell ----------
 axB.set_yscale("log")
-axB.set_ylim(1.3e-3, 1.6e3)
+# Crop the empty extrapolation tail: the shape-recovery region only matters up to
+# its ~1 um upper edge, so showing it as a labelled strip (rather than 3 empty
+# decades) gives the c_break-vs-foam-band message most of the panel.
+axB.set_ylim(7e-2, 1.3e3)
 axB.set_ylabel(r"cell size $c$ [\si{\micro\metre}]")
 axB.axhspan(*FOAM_UM, color=fs.FOAM, alpha=0.32, lw=0, zorder=0)
 Pm = np.array(B["momenta_MeV"], float)
@@ -106,19 +115,27 @@ for t in ("rectilinear", "gyroid"):
     axB.plot(Pm, cb[t], ls=fs.LINESTYLES[t], color=fs.COLORS[t], lw=1.8, zorder=4)
     fs.phys_scatter(axB, [100], [cb[t][0]], fs.COLORS[t], "WentzelVI",
                     marker=fs.MARKERS[t], size=34, zorder=6, filled=False)
-# leader binds the label to the open-marker pair (G6: no floating attribution)
-axB.annotate(r"Geant4, \SI{100}{MeV}", xy=(102, 660), xytext=(108, 880),
-             fontsize=9, color=fs.MUTE, ha="left", va="bottom",
-             arrowprops=dict(arrowstyle="-", color=fs.MUTE, lw=0.6,
-                             shrinkA=1, shrinkB=1))
-# name the pair once, and identify each line by topology (colours reused from
-# panel a) so panel (b) is self-contained without importing (a)'s key
 axB.text(1040, 57, r"$c_\mathrm{break}$", fontsize=10, color="#3a3a3a",
          ha="left", va="center")
-axB.text(255, 300, "rectilinear", fontsize=8.5, color=fs.COLORS["rectilinear"],
-         ha="center", va="bottom", zorder=7)
-axB.text(255, 132, "gyroid", fontsize=8.5, color=fs.COLORS["gyroid"],
-         ha="center", va="top", zorder=7)
+# One organised legend for panel (b): the two c_break curves (by topology) and
+# the shared Geant4 100 MeV onset markers, in the clear zone above the floor.
+g4_rb = Line2D([0], [0], color="none", marker=fs.MARKERS["rectilinear"],
+               mfc="white", mec=fs.COLORS["rectilinear"], mew=1.1, ms=6)
+g4_gb = Line2D([0], [0], color="none", marker=fs.MARKERS["gyroid"],
+               mfc="white", mec=fs.COLORS["gyroid"], mew=1.1, ms=6)
+cb_handles = [
+    Line2D([0], [0], color=fs.COLORS["rectilinear"],
+           ls=fs.LINESTYLES["rectilinear"], lw=1.8),
+    Line2D([0], [0], color=fs.COLORS["gyroid"],
+           ls=fs.LINESTYLES["gyroid"], lw=1.8),
+    (g4_rb, g4_gb),
+]
+cb_labels = ["rectilinear", "gyroid", r"Geant4, \SI{100}{MeV}"]
+axB.legend(cb_handles, cb_labels, loc="upper left", bbox_to_anchor=(0.02, 0.74),
+           fontsize=8.5, frameon=True, framealpha=0.92, edgecolor="#cfcfcf",
+           handlelength=2.1, labelspacing=0.4, handletextpad=0.6,
+           borderaxespad=0.0,
+           handler_map={tuple: HandlerTuple(ndivide=None, pad=0.5)})
 
 # Shape-recovery estimate: the full envelope of the rectilinear gamma2=1 to 0.1
 # threshold crossings.  This is a definition range and extrapolation, not a CI.
@@ -129,8 +146,9 @@ axB.axhspan(rec_lo, rec_hi, facecolor="#eeeeee", edgecolor=fs.MUTE,
 axB.axhline(5.0, color=fs.MUTE, lw=0.8, ls=(0, (3, 2)), zorder=2)
 axB.text(104, 6.4, r"\SI{5}{\micro\metre} sweep floor", fontsize=8.5,
          color=fs.MUTE, ha="left", va="bottom")
-axB.text(105, 0.015, "shape recovery\n(extrapolated)", fontsize=8.5,
-         color=fs.MUTE, ha="left", va="bottom")
+axB.text(105, 0.12, "shape recovery (extrapolated)", fontsize=8.5,
+         color=fs.MUTE, ha="left", va="bottom",
+         bbox=dict(facecolor="#ededed", edgecolor="none", pad=2.0, alpha=0.92))
 
 # the payoff: the >= 2-decade gap between the pore band and c_homog (dark = hero)
 axB.annotate("", xy=(340, rec_hi), xytext=(340, FOAM_UM[0]),
