@@ -24,12 +24,27 @@ enters the Highland reference.
 \subsection{Geometry realisation, beam, and scoring}
 The detector geometry is selectable as a homogeneous slab, a tessellated STL unit cell,
 or a binary voxel field; the campaign uses the voxel path (geometry-consistency validated
-against the ray-tracer to $<\!1\%$ in $f$ and $\mathrm{Var}(t)$), with a voxel pitch
-of one $48$th of the cell ($\approx\SI{52}{\micro\metre}$ at the \SI{2.5}{mm}
-campaign cell). The stochastic Voronoi fields are single seeded realisations per
-fill fraction, reproducible from the recorded seeds.
+against the ray-tracer to $<\!1\%$ in $f$ and $\mathrm{Var}(t)$), with a
+topology-dependent voxel pitch: the rectilinear lattice, whose thin struts need finer
+sampling, uses one $48$th of the cell ($\approx\SI{52}{\micro\metre}$ at the \SI{2.5}{mm}
+campaign cell), while the smooth TPMS (gyroid, Schwarz-P, diamond) and the stochastic Voronoi
+use one $32$nd ($\approx\SI{78}{\micro\metre}$). The stochastic Voronoi fields are single
+seeded realisations per fill fraction, reproducible from the recorded seeds.
+Ray-tracing $f$ and $\mathrm{Var}(t)$ across the pitch range \SIrange{21}{78}{\micro\metre}
+at the campaign cell, the four load-bearing topologies are converged to $<\!1\%$ in both
+$f$ and $\mathrm{Var}(t)$ at their operating pitch (rectilinear at \SI{52}{\micro\metre};
+gyroid, Schwarz-P, and Voronoi at \SI{78}{\micro\metre}), so the geometric input to
+$N_\mathrm{eff}$ is pitch-stable at the resolution used. The diamond field, the
+$N_\mathrm{eff}\!\to\!\infty$ consistency corner whose near-zero $\mathrm{Var}(t)$ is
+excluded from every fit, is the sole exception: its smooth surface is under-resolved at
+\SI{78}{\micro\metre}, but it carries no quantitative weight.
 % SOURCE: STATE.md (S5.5 GEOMETRY CONSISTENCY PASS); data/analysis/geom_consistency.md;
-%   data/geom_stats/voxel/*.raw.meta (pitch 0.0521 mm); geom/make_campaign_voxels.py
+%   data/geom_stats/voxel/*.raw.meta; geom/make_campaign_voxels.py (RES_BY_TOPO rect=48,
+%   default=32); geom/pitch_convergence.py -> data/geom_stats/pitch_convergence.md (Phase 2:
+%   rect@52um f -0.77%/Var -0.36%; gyroid@78um -0.59%/-0.18%; schwarzp@78um -0.12%/+0.13%;
+%   voronoi@78um -0.00%/+0.07%; diamond@78um Var +29.5% -- near-zero-Var corner, excluded.
+%   This is GEOMETRY-input convergence; the Geant4-transport Delta_kappa4-vs-pitch bracketing
+%   is a deferred check requiring the compute box.)
 The beam is a monoenergetic proton pencil in direction, sampled uniformly over one
 transverse lattice cell (\SI{2.5}{mm}), which by periodicity realises the
 unit-cell ensemble average of Section~\ref{sec:theory:setup}; per traversing proton we

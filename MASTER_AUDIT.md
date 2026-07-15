@@ -54,6 +54,47 @@ but not substantively resolved, and Fable's objections stand against the disclos
 
 ---
 
+## B2. Phase-1 close-out status (2026-07-16, commit `117a378`)
+
+Phase 1 ("full compute-free fix set", Tasks A–L) is committed. Living status of every item:
+
+**CLOSED in `117a378`** (fixed + verified; `make pdf`/`make nima` compile clean, 0 undefined
+refs): ABS-EXPONENT, ABS-SIMONLY, ABS-1PCT, MSC-ROBUST-OVERSTATE, RESULT1-NUANCE, RECON-SETUP,
+CITE-KRAH, CITE-KIM, CITE-FIORETTI, CITE-STOLZENBERG, CITE-PREPRINTS, CITE-FEHER, AT-BOUND,
+MATTRANSFER, DUP-SENTENCE, PERIODIC-COMMENT, AEFF-ROUND, DEAD-JSON-REF, PREFACTOR-K, WIDTH-79,
+COUNT-52-50, AFFORD-208, STALE-SCRIPTS, STALE-CAPTIONS, LEDGER-COMPLETE, LEDGER-COMMIT,
+LANG-G4REPEAT, LANG-CONNECTIVE, NEFF-COMMENS, CHANNEL-THIN, DOC-STALE-PRIORART, SMOKE-TEST.
+Also **verified-already-closed**: COST-CONV (bridge present at `channel.tex:129–133`);
+**reviewed, no change needed**: LANG-ANTITHESIS (every "X, not Y" is a load-bearing scope limit).
+
+**FALSE POSITIVE — no defect, no fix:** **FIG-MECHANISM**. The audit's figure agent compared the
+caption against the archival Python prototype `figs/src/fig_mechanism.py`; the manuscript figure is
+built from `figs/src/fig_mechanism.tex` (TikZ), which *does* draw panel (a)'s bars at t=2.2/5.0/9.5
+(mean 4.63) — the caption is correct as-is. The prototype was neutralized (renamed output) so it can
+never overwrite the real figure. **This drops the catalogue from 44 to 43 real issues** (and the
+"genuinely new" count from 18 to 17).
+
+**CLOSED BY DOCUMENTED DECISION (not a gap):** CITE-MEDICAL — the zero-medical-terms constraint was
+reviewed and reaffirmed (`DECISION_LOG.md`, `docs/USER_INPUT_NEEDED.md`); Stolzenberg (non-medical)
+was added. Future audits should read this as "closed by decision", not "open oversight".
+
+**OPEN — carried forward, with reason:**
+- **FLOOR-3FORM** — OPEN-CARRIED-FORWARD. Cannot run compute-free: the third-form refit needs the
+  raw solid-control κ4 values and per-proton `tpla` arrays, which live only in `data/runs/*.root`
+  (gitignored; absent from any checkout without Geant4 output). Phase 1 wrote a ready-to-run scaffold
+  `analysis/e2_floor_thirdform.py` instead of fabricating a number. Enabled/executed in Phase 2 Task 5
+  on the compute box.
+- **CONV-PITCH** — the pitch-wording half + the Δκ4-vs-pitch convergence study are **Phase 2** (this
+  session): geometry-only convergence runs locally; the Geant4 bracketing needs the pod.
+- **DIAMOND**, **VORONOI-SEED** — **AB-MAX** (new Geant4 statistics). Gated behind Phase 2's pitch
+  resolution (they reuse the same voxel fields).
+- **NOVELTY-VU** — needs the Vu & Kiedrowski 2021 full text read (new phase; not compute).
+- **DOI (deposit)** — the `[REPOSITORY URL / DOI]` placeholder stays until a real public deposit
+  exists (later packaging phase). The computing-acknowledgment draft + smoke test are done.
+- **LENGTH** — logged for Phase 5 packaging (`docs/FIGURE_CHANGELOG.md`).
+
+---
+
 ## C. Task 1 crosswalk — did each prior-flagged item land?
 
 Every Fable numbered issue and every R0 diagnostic item, with a verdict. (Master-table ID in
@@ -164,7 +205,7 @@ Agent legend: **G4**=Geant4-compute-session · **AN**=analysis-only-CC · **CV**
 | **PREFACTOR-K** | Same dead-ref comment claims "prefactor_k 0.977–0.987 across energies"; committed per-energy prefactors are 0.908/0.913/0.979/1.393 — not reproduced. | **[NEW]** Task-2 | UNVERIFIED (resolvable only by the missing `e2_results.json`) — `05_results.tex:160` | analysis/provenance | AN | P1 |
 | **WIDTH-79** | The "7.9%" nominal-control envelope is not a stored value in either cited JSON; it is recompute-traceable (as-built ⟨t⟩/fL max 1.0787 → 7.9%) but not persisted. | **[NEW]** Task-2 | value correct via recompute, provenance thin — `claims_ledger.csv` row 3; `05_results.tex:74–75` | ledger/provenance | AN | P1 |
 | **COUNT-52-50** | The text says "52 configurations" (verified: width closure genuinely spans 52 rows) but the appendix `tab:configs` lists only 50 (diamond f=0.40 & 0.50 at 200 MeV absent), while its caption claims to cover the width_invariance figure. | **[NEW]** Task-2 | OPEN — `05_results.tex:70,99` vs `appendix_configs.tex:33–82`; n=52 confirmed in data | structural/number | AN | P1 |
-| **FIG-MECHANISM** | Caption states panel (a)'s bars equal panel (b)'s discrete lengths (2.2/5.0/9.5, weighted mean 4.63); the code draws panel (a) geometrically as ≈0/0.84/3.01/4.81 with a mean line at 2.164. Mitigated — figure is explicitly "schematic; illustrative values." | **[NEW]** Task-2 | OPEN — `theory.tex:109–112` vs `figs/src/fig_mechanism.py:74–75,117,122,139–140` | figure-caption-fix | AN/LP | P1 |
+| **FIG-MECHANISM** | ~~Caption states panel (a)'s bars equal panel (b)'s discrete lengths…~~ **FALSE POSITIVE (closed, no fix):** the audit compared the caption against the archival prototype `fig_mechanism.py`; the manuscript builds from `fig_mechanism.tex` (TikZ), which *does* use 2.2/5.0/9.5 (mean 4.63). Caption is correct as-is; prototype neutralized in `117a378`. | **[NEW]** Task-2 | FALSE POSITIVE — caption verified against `figs/src/fig_mechanism.tex:36–42,126–134` | figure-caption-fix | AN/LP | P1 |
 | **LEDGER-COMPLETE** | Some load-bearing numbers are not ledgered: Highland residual span (−5.21…−3.07%), a_eff/a=0.843, print-realism spans, the MSC per-model exponent intervals. `check_ledger.py --scan-tex` lists them as advisory "numbers-not-in-ledger." | **[NEW]** Task-2 | OPEN — `paper/claims_ledger.csv` (31 rows); advisory scan hits `05_results.tex`, `08_conclusions.tex` | ledger | AN | P1 |
 | **LEDGER-COMMIT** | `last_verified_commit` is the literal string "working" for 26 of 31 ledger rows (only 5 pinned to a real hash) — provenance column mostly un-pinned. | **[NEW]** Task-2 | OPEN — `paper/claims_ledger.csv` | packaging/ledger-hygiene | AN | P1 |
 | **STALE-SCRIPTS** | 8 unused `figs/src/*.py` (their PDFs are never `\includegraphics`'d). Two are hazards: `fig_homog_boundary.py` reads `foam_spotcheck.json` (γ2=1.923, ratio 0.836) — *different numbers* from the committed record (γ2=1.965) the included figures use; `fig_neff_collapse_campaign.py` is broken (reads the nonexistent `e2_results.json`). | **[NEW]** Task-2 | OPEN — `figs/src/{fig_boundary_map,fig_break,fig_break_boundary,fig_floor_correction,fig_homog_boundary,fig_neff_collapse,fig_neff_collapse_2energy,fig_pipeline}.py` | hygiene | AN | P1 |
@@ -274,13 +315,14 @@ the Titt author-order ambiguity noted in SOURCE-3.
 
 ## H. Summary
 
-- **Total distinct issues: 44** — **10 blocking**, **9 strengthens**, **25 cosmetic**
-  (+3 separately-tracked packaging items: SMOKE-TEST, USER-INPUT, CT-PARKED).
-- **Genuinely new (found only in Tasks 2–4, absent from Fable and R0): 18** —
-  AEFF-ROUND, DEAD-JSON-REF, PREFACTOR-K, WIDTH-79, COUNT-52-50, FIG-MECHANISM, LEDGER-COMPLETE,
+- **Total distinct issues: 43** — **10 blocking**, **9 strengthens**, **24 cosmetic**
+  (+3 separately-tracked packaging items: SMOKE-TEST, USER-INPUT, CT-PARKED). *(Was 44; corrected to
+  43 after FIG-MECHANISM proved a false positive — see Section B2.)*
+- **Genuinely new (found only in Tasks 2–4, absent from Fable and R0): 17** —
+  AEFF-ROUND, DEAD-JSON-REF, PREFACTOR-K, WIDTH-79, COUNT-52-50, LEDGER-COMPLETE,
   LEDGER-COMMIT, STALE-SCRIPTS, STALE-CAPTIONS, 500-EXP-VARIANTS, AFFORD-208, CITE-FEHER,
   CITE-VUENERGY, LANG-ANTITHESIS, LANG-G4REPEAT, LANG-CONNECTIVE, and the 78 µm/pitch-wording half of
-  CONV-PITCH.
+  CONV-PITCH. *(FIG-MECHANISM removed — false positive.)*
 - **Prior items that resolved on inspection:** the exponent double-value (direction settled in favour
   of body+ledger; only a stale comment is wrong), the koch2024 doc conflict (already wired), and the
   two-cost-conventions minor (bridging note already present).
