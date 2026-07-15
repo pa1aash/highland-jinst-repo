@@ -96,6 +96,21 @@ $\Delta\kappa_4$ magnitude that is qualitative, not the geometry effect itself.
 % SOURCE: data/analysis/e5a_rawk4_check.md (voronoi geom ~6% of kappa4; k_eff 1.0->0.5;
 %   "voronoi proven unreliable, not floor-artifact-proven")
 
+\paragraph{Floor functional form}
+The all-order floor $\kappa_M(t)$ is a quadratic through the origin (Section~\ref{sec:sim}).
+Refitting the periodic collapse under two alternative floor forms fit to the same six solid
+controls---a constrained cubic $b\,t+c\,t^2+d\,t^3$ and a non-parametric monotone (PCHIP)
+spline through the control points---moves the periodic mean closure $k_\mathrm{eff}$ by less
+than $0.5\%$ under the cubic ($0.994$/$1.009$ at $200$/\SI{500}{MeV} against the quadratic
+$0.990$/$1.009$) and by at most $\approx\!1\%$ under the spline ($1.001$/$1.014$; $+1.04\%$ at
+\SI{200}{MeV}, $+0.48\%$ at \SI{500}{MeV}). This floor-form sensitivity is comparable to the
+$\pm0.01$ per-configuration closure uncertainty itself, so the periodic result does not rest
+on the floor functional form---in contrast to the stochastic Voronoi, whose small deconvolved
+signal swings with the floor (above).
+% SOURCE: analysis/e2_floor_thirdform.py on regenerated solid controls + periodic runs
+%   (pod, 2026-07-16): periodic mean k_eff quadratic/cubic/pchip = 0.990/0.994/1.001 (200 MeV),
+%   1.009/1.009/1.014 (500 MeV). Data: data/analysis/floor_thirdform.md.
+
 \paragraph{Print realism}
 The ray-traced fabrication sweep at the \SI{2.5}{mm} campaign cell gives cross-configuration
 response ranges of $-18$ to $+15\%$ for dimensional tolerance, $-9.3$ to $-7.9\%$ for

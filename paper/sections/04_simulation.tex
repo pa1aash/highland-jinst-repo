@@ -38,6 +38,14 @@ $N_\mathrm{eff}$ is pitch-stable at the resolution used. The diamond field, the
 $N_\mathrm{eff}\!\to\!\infty$ consistency corner whose near-zero $\mathrm{Var}(t)$ is
 excluded from every fit, is the sole exception: its smooth surface is under-resolved at
 \SI{78}{\micro\metre}, but it carries no quantitative weight.
+Full Geant4 confirms this at the transport level: bracketing the operating pitch with a
+coarser and a finer voxel field (rectilinear at \SI{62}{} and \SI{31}{\micro\metre} about its
+\SI{52}{\micro\metre}; gyroid at \SI{104}{} and \SI{52}{\micro\metre} about its
+\SI{78}{\micro\metre}; $f=0.40$, \SI{200}{MeV}, campaign statistics) leaves the deconvolved
+$\Delta\kappa_4$ stable within the bootstrap $95\%$ confidence interval at both topologies
+(rectilinear $\Delta\kappa_4$ spread $\le\!5\%$, gyroid $\le\!4\%$ across the bracketed
+pitches), so the Geant4-transport output, not only the geometric input, is pitch-converged at
+the campaign resolution.
 % SOURCE: STATE.md (S5.5 GEOMETRY CONSISTENCY PASS); data/analysis/geom_consistency.md;
 %   data/geom_stats/voxel/*.raw.meta; geom/make_campaign_voxels.py (RES_BY_TOPO rect=48,
 %   default=32); geom/pitch_convergence.py -> data/geom_stats/pitch_convergence.md (Phase 2:
