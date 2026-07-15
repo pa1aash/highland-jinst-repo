@@ -29,5 +29,13 @@ author decision; none affects the reported results or figure set.
    outlook sentence, and a primacy sentence remain omitted because they require evidence
    or author intent not present in the repository. The paper is complete without them.
 
+7. **Proton-therapy / medical literature (zero-medical-terms constraint) — REAFFIRMED.**
+   The porous-lung and modulation-power proton-therapy literature (Titt 2008/2015,
+   Ringb\ae{}k 2017, Baumann 2020) was reviewed again in the Phase-1 fix pass (2026-07-16)
+   and deliberately NOT added, to respect the standing zero-medical-terms constraint (see
+   `docs/REFEREE_CHECKLIST.md` Round-2). This is a reaffirmed decision, not an oversight;
+   revisit only on explicit author instruction. The non-medical methodological parent
+   Stolzenberg et al. 2017 (NIM A 845) was added instead.
+
 The retired pipeline schematic is deliberately excluded. The active publication set is
 the eleven figures listed in `figs/README.md` and `paper/Makefile`.

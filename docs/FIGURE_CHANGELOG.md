@@ -160,3 +160,12 @@ sentences on the canvas, small type, half-empty axes, legend/label overload.
 - fig_geometry: schematic tag shortened, ray crossings heavier (3.4pt).
 - fig_affordability: per-anchor "measured" labels, larger dots.
 All eleven figures rebuilt; every one re-inspected at 300 dpi.
+
+---
+
+## Phase-5 packaging flag (logged 2026-07-16, audit ID LENGTH)
+
+The manuscript carries 11 included figures + two appendix longtables — at the upper edge of
+JINST norms. NO action taken this phase (content is not cut). Phase 5's final packaging pass
+should reconsider whether 1–2 supporting figures (e.g. fig_systematics or fig_rocking) could
+move to supplementary material to bring the count down, rather than cutting content now.

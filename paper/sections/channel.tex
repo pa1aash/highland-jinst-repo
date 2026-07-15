@@ -103,6 +103,9 @@ the matched subtraction removes.) Three configurations survive the dilution:
   integral grows as $1/\cos\alpha$ while a surrounding silicon budget does not, raising
   $\kappa_2^\mathrm{elem}/\kappa_2^\mathrm{tot}$ (Section~\ref{sec:orientation}).
 \end{enumerate}
+These are illustrative applications of the channel as a methods contribution rather than an
+established measurement need; the first, dedicated coupon metrology with no dilution, is the
+cleanest and the natural setting for a first demonstration.
 
 \subsection{Recovery of \texorpdfstring{$N_\mathrm{eff}$ and $f$}{N-eff and f} from the cumulants}
 \label{sec:metrology}
@@ -116,7 +119,9 @@ posterior width of
 $(f,N_\mathrm{eff})$; the point estimates land on the as-built values
 ($f=0.296$, $N_\mathrm{eff}=2.12$ against the ray-traced $2.08$).
 % SOURCE: analysis/n3_bayes.py -> results/N3/posterior.json (rect f0.30 @200, P7 seeded
-%   run; genuine per-size resamples, D9 rework)
+%   run; genuine per-size resamples, D9 rework). The point estimate f=0.296, N_eff=2.12 is
+%   from posterior.json; the ray-traced as-built N_eff=2.08 is the N_eff of
+%   camp_rectilinear_f30_E200 in data/analysis/e2_results_combined.json (2.0815).
 The two channels separate cleanly (Figure~\ref{fig:affordability}b): $f$, the width
 (second-moment)
 observable, is recovered to $0.8\%$ already at $N=10^5$, while $N_\mathrm{eff}$, the

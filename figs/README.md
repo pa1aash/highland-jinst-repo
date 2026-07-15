@@ -42,5 +42,5 @@ only.  They are intentionally absent from the manuscript and from `make figures`
 - PDFs have opaque white backgrounds and are checked for raster soft masks.
 
 Authoritative captions live in `paper/sections/*.tex`.  The design history is in
-[`docs/FIGURE_CHANGELOG.md`](../docs/FIGURE_CHANGELOG.md); `CAPTIONS.md` is retained
-only as an older design record.
+[`docs/FIGURE_CHANGELOG.md`](../docs/FIGURE_CHANGELOG.md).  The superseded `CAPTIONS.md`
+was removed in the Phase-1 hygiene pass.

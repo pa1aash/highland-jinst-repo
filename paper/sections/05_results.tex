@@ -78,7 +78,14 @@ as-built $\langle t\rangle/(fL)=1.079$ measured from the same run's path lengths
 and the rectilinear ratios similarly follow their under-rendered strut fill.  The
 sampling uncertainty on either width ratio is below $0.1\%$ at the campaign
 statistics.  Correcting to the realised mean removes this bookkeeping effect and
-leaves the $1.9\%$ closure above.
+leaves the $1.9\%$ closure above.  Two caveats bound this result. First, the $1.9\%$
+closure is a self-consistency of a single Geant4 physics model: $a_\mathrm{eff}$ is
+calibrated from the solid controls in the same model and acceptance window, so the number
+tests the topology-independence of the width, not the absolute width against an external
+reference. Second, the $7.9\%$ envelope reads as bookkeeping only when the realised mean
+path is known; for a homogenised-slab transport model or a detector design that assumes the
+\emph{nominal} fill (Section~\ref{sec:impact}), the as-built mean-material mismatch is the
+practically relevant width bias, not a dismissible artefact.
 % SOURCE: data/analysis/pt_hist.json (mean_t_over_fL: voronoi_f30 1.0787 vs width
 %   ratio 1.080; rectilinear f20 0.972 vs 0.955-0.960)
 The distribution width therefore carries no geometry information beyond the mean
@@ -138,26 +145,33 @@ the weighted least squares estimator agrees ($-0.924\,[-0.959,-0.886]$), the pre
 estimator-dependence having closed with the seeded campaign. The parameter-free $-1$ is
 recovered in closure rather than in the free slope: the pooled $C\,N_\mathrm{eff}$ has
 geometric mean $1.01$, and a fit with the slope fixed at $-1$ returns intercept $0.00\pm0.01$.
-% SOURCE: e2_results_combined.json / e2_results_200.json / e2_results.json (exponent_fit,
+% SOURCE: e2_results_combined.json / e2_results_200.json / e2_results.md (exponent_fit,
 %   slope + slope_wls); C*N_eff geomean 1.007; forced-(-1) intercept 0.00
 The few-percent shallowness of the free slope is carried by the stochastic foam, whose
 realised path variance exceeds its straight-chord estimate at high fill (below), not by the
 periodic lattices: refitting the periodic families alone gives $-0.97$, $-0.89$ and $-1.02$
-at $200$, $500$ and \SI{1000}{MeV}, straddling $-1$, and the \SI{1000}{MeV} campaign, the one
+at $200$, $500$ and \SI{1000}{MeV}, straddling $-1$; pooled over $200$ and \SI{500}{MeV} the
+periodic families give $-0.932\,[-0.992,-0.872]$, and the \SI{1000}{MeV} campaign, the one
 energy with no stochastic target, brackets $-1$ directly ($-1.016\,[-1.119,-0.914]$;
 Table~\ref{tab:collapse}). Every per-energy fit excludes $-1/2$ and $-2$.
-% SOURCE: e2_results_m3_1000.json (1000 MeV full-floor -1.016); periodic-only refits
-%   -0.958/-0.907/-1.016 at 200/500/1000 (blind refit A, geometry-cluster bootstrap)
+% SOURCE: e2_results_m3_1000.json (1000 MeV full-floor -1.016); periodic-only per-energy
+%   refits -0.9735/-0.8908/-1.0156 at 200/500/1000 and periodic-only pooled(200+500)
+%   -0.932 [-0.992,-0.872] -- reproduced 2026-07-16 from e2_results_combined.json rows via the
+%   collapse_fit routine (OLS primary, Birge-inflated bootstrap CI). Supersedes the earlier
+%   blind-refit-A -0.958/-0.907, which were NOT reproducible from the committed data.
 The \SI{200}{}, \SI{500}{}, and \SI{1000}{MeV} points fall on one line: the law is
 energy-universal across a factor of five in kinetic energy.
 With the Geant4-effective scattering power calibrated from the solid controls
-($a_\mathrm{eff}/a_\mathrm{Highland}=0.843$ at \SI{500}{MeV}; $a_\mathrm{eff}$ is the
+($a_\mathrm{eff}/a_\mathrm{Highland}=0.844$ at \SI{500}{MeV}; $a_\mathrm{eff}$ is the
 windowed-$\kappa_2$ slope over the $t=2\!-\!\SI{16}{mm}$ controls, a variance
 calibration distinct by construction from the tail-robust core-width residuals of
 Section~\ref{sec:validation}), the absolute prefactor
 transfers to the structured targets with a pooled closure ratio
-$k_\mathrm{eff}\approx0.99$.
-% SOURCE: e2_results.json (a_eff/a=0.843; prefactor_k 0.977-0.987 across energies)
+$k_\mathrm{eff}\approx1.00$.
+% SOURCE: e2_results_combined.json (a_eff/a=0.844 @500 MeV; pooled prefactor closure
+%   mean k_eff=1.00, geomean C*N_eff=1.01, n=28; per-energy OLS prefactor_k
+%   0.908/0.913/0.979 at 200/500/1000). Recomputed 2026-07-16 from the committed rows;
+%   supersedes the earlier dead-file ref and the non-reproducible "prefactor_k 0.977-0.987".
 
 % --- the dichotomy (geometric, drives the N_eff span) ---
 The span in $N_\mathrm{eff}$ realised by the campaign reflects the periodic-vs-stochastic
@@ -388,10 +402,10 @@ $N_\mathrm{eff}(\alpha)$; quoted $\gamma_2$ values are for normal incidence, the
 case. Geant4 tilt points are shown for $\alpha\!\le\!\SI{10}{\degree}$, where the tilted
 rays remain inside the simulated voxel block; the displayed $N_\mathrm{eff}(\alpha)$
 curve from \SIrange{10}{18}{\degree} is transport-predicted. The structure in the gyroid curve above
-$\sim\!\SI{12}{\degree}$ is chord-lattice commensurability: near
+$\sim\!\SI{12}{\degree}$ is consistent with chord-lattice commensurability: near
 $\tan\alpha\approx1/4$ a tilted chord averages over an integer number of cell phases,
-sharply raising $N_\mathrm{eff}$. It is converged against the integrator's ray density
-but not probed with Geant4.
+which would sharply raise $N_\mathrm{eff}$. This feature is a transport-tool prediction,
+converged against the integrator's ray density but not probed with Geant4.
 
 \begin{figure}[t]
   \centering
@@ -401,7 +415,7 @@ but not probed with Geant4.
   gyroid lattices from the tilted-chord prediction; the bottom rug marks the angles at
   which Geant4 was run, and the shaded region ($\alpha>\SI{10}{\degree}$, shown to
   \SI{18}{\degree}) is
-  transport prediction only. The gyroid peak sits exactly at the chord-lattice
+  transport prediction only; the predicted gyroid peak sits at the chord-lattice
   commensurability condition $\tan\alpha=1/4$ (Section~\ref{sec:orientation}).
   (b) The collapse prefactor $C\,N_\mathrm{eff}(\alpha)$ from the Geant4
   tilt scan with bootstrap 95\% errors; the dashed line is unity.}
@@ -421,11 +435,12 @@ collapses onto the same $C=N_\mathrm{eff}^{-1}$ line with only the carbon $a_\ma
 substituted: the periodic-gyroid closure is $C\,N_\mathrm{eff}=0.97$ and $1.11$ at
 $f=0.05$ and $0.30$, consistent with the PLA campaign value of $\approx\!0.99$, while the
 stochastic-Voronoi points sit low ($0.31$ and $0.66$), the floor-dominated small-signal
-behaviour already excluded from quantitative use (Section~\ref{sec:discussion}). The width
-invariance and the periodic-lattice collapse therefore transfer directly from printed
-polymer to detector carbon foam; the stochastic-Voronoi points remain qualitative only,
-consistent with the floor-dominated small-signal behaviour excluded from quantitative use
-(Section~\ref{sec:discussion}).
+behaviour already excluded from quantitative use (Section~\ref{sec:discussion}). This
+confirms the material transfer for the gyroid at these two carbon fills only; it was not
+tested for the rectilinear, Schwarz-P, or diamond topologies, and a broader
+material-transfer check across the topology set is left to future work. Within that scope
+the width invariance and the periodic-gyroid collapse carry over from printed polymer to
+detector carbon foam with only the scattering power rescaled.
 % SOURCE: analysis/m4_carbon.py -> results/M4/carbon.json
 
 \subsection{Beam systematics}

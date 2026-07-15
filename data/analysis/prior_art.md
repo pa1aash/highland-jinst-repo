@@ -1,5 +1,13 @@
 # prior_art.md — S7B novelty / prior-art audit
 
+> **UPDATE (2026-07-16, Phase-1 fix pass):** the must-cite / must-distinguish items surfaced
+> below have since been WIRED INTO the manuscript. In particular `koch2024` (ATLAS ITk material
+> budget via positron MCS) is now present in `paper/references.bib` and cited in the
+> Introduction, so the "NOT CITED, MUST-CITE" labels below are STALE. `docs/LIT_DELTA.md` is the
+> current, authoritative reference-status record — read it, not the status flags in this file.
+> Stolzenberg et al. 2017 was also added this phase; the only deliberately-unwired item is the
+> optional Vu–Kiedrowski 2021 energy-straggling companion.
+
 Surfacing pass (NOT a substitute for a field-expert search — see Limitations). Engines:
 Consensus connector, web search, Crossref API, arXiv API. Goal: surface obvious prior art,
 assemble the must-cite / must-distinguish set, and flag anything that PRE-EMPTS a core claim.

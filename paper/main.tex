@@ -56,15 +56,20 @@ the mean traversed mass and is independent of topology, confirmed across the Gea
 campaign to $1.9\%$ after correcting for the realised mean path; width-based
 material-budget methods are therefore geometry-safe. The
 distribution shape is not protected. Porosity imprints an excess fourth cumulant
-$\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$, which Geant4 confirms to $1\%$ and which follows
-the parameter-free $N_\mathrm{eff}^{-1}$ scaling in the effective cell count set by the
-structure's chord autocovariance (fitted exponent $-0.92$). A threshold-defined transport
+$\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$, whose functional form Geant4 confirms to $1\%$
+(the absolute magnitude carries a disclosed factor-of-two multiple-scattering-model
+dependence) and which follows the parameter-free $N_\mathrm{eff}^{-1}$ scaling in the
+effective cell count set by the structure's chord autocovariance (periodic-family pooled
+exponent $-0.93$; the all-topology fit runs shallower, carried by the stochastic foam,
+not by the periodic law). A threshold-defined transport
 extrapolation places Gaussian-shape recovery at or below micron-scale cells, so printable
 and foam structures carry an excess kurtosis
 $\gamma_2\approx1\!-\!2.2$ at all practical proton momenta, and a homogeneous-model track fit
-through them keeps the width but gains a $1.3\!-\!1.7\times$ excess of large-angle kinks and
-up to $2.35\times$ the track loss. The excess fourth cumulant is a charged-particle analogue
-of X-ray dark-field contrast.}
+through them keeps the width but, for a representative six-plane telescope and fixed quality
+cuts, gains a $1.3\!-\!1.7\times$ excess of large-angle kinks and up to $2.35\times$ the track
+loss. The excess fourth cumulant is a charged-particle analogue of X-ray dark-field contrast.
+All results are established in Geant4 transport simulation; the fourth-cumulant channel is
+proposed and costed here, not yet measured in a beam.}
 
 \keywords{Detector modelling and simulations I (interaction of radiation with matter,
 interaction of photons with matter, interaction of hadrons with matter, etc);
@@ -88,9 +93,15 @@ materials}
 \input{sections/07_discussion}
 \input{sections/08_conclusions}
 
+% --- ACKNOWLEDGMENTS (DRAFT; uncomment \acknowledgments and the sentences below to
+%     activate). The computing sentence is filled from RUNLOG.csv (sum of wall_s x threads
+%     over 243 recorded runs = ~63 core-hours); funding, colleagues, and the facility/cluster
+%     name are placeholders for author input. ---
 % \acknowledgments
-% [ACKNOWLEDGEMENTS: user input needed --- uncomment \acknowledgments above and add
-%  the text (funding, computing resources, colleagues).]
+% The Geant4 transport campaign and the analysis reported here used approximately
+% 63 core-hours of computation with Geant4 11.3.2 under the recorded software environment
+% (\texttt{environment.yml}), on [COMPUTING FACILITY / CLUSTER --- fill in].
+% [FUNDING --- fill in.] We thank [COLLEAGUES --- fill in].
 % [OPTIONAL, gated on user approval --- code availability statement, e.g.:
 %  "The simulation, analysis, and figure code supporting this study is available
 %   at <repository URL>."]

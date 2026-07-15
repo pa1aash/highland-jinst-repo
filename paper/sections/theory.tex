@@ -431,10 +431,22 @@ proxy.
 \label{sec:theory:validity}
 
 The derivation is leading order in $t/X_0\lesssim0.05$. Three approximations are
-carried explicitly. (1) The scattering power $a$ is treated as constant; its
-Highland logarithmic $t$-dependence is a higher-order correction, and the residual
-it leaves on Result~1 is quantified as the Highland-validation residual against the
-solid-slab Geant4 width. (2) The intrinsic floor $\kM(t)$ is taken linear in $t$;
+carried explicitly. (1) The scattering power $a$ is treated as constant, neglecting two
+$t$-dependences. Its Highland logarithmic $t$-dependence is a higher-order correction whose
+residual on Result~1 is quantified as the Highland-validation residual against the
+solid-slab Geant4 width. Its energy-loss $t$-dependence---a proton crossing a thicker solid
+chord loses more energy and scatters more strongly downstream, correlating $a$ with
+$t$---is bounded analytically at the worst case (\SI{200}{MeV}): over the mean solid chord
+($\langle t\rangle=fL=\SI{4}{mm}$ at $f=0.40$) the proton loses $\approx\SI{2.2}{MeV}$
+(PLA collision stopping power $\approx4.5~\mathrm{MeV\,cm^2\,g^{-1}}$, water-equivalent), about
+$1.1\%$ of its kinetic energy, raising $a\propto(\beta c p)^{-2}$ by $\approx\!2\%$
+($\approx\!5\%$ over the deepest all-solid \SI{10}{mm} chord). Because $a$ enters
+$\Delta\kappa_4=3a^2\,\mathrm{Var}(t)$ quadratically and the mean-energy-loss shift is
+common to the structured target and its matched control (cancelling in the subtraction),
+the residual $a(t)$--$t$ correlation contributes a fractional $\Delta\kappa_4$ shift
+$\lesssim\!4\%$, subdominant to the $\pm10$--$18\%$ print-realism band and roughly an order
+of magnitude below the $-40$ to $-70\%$ MSC-model band (Section~\ref{sec:systematics}).
+(2) The intrinsic floor $\kM(t)$ is taken linear in $t$;
 its second-order curvature leaves the subtraction residual
 $\tfrac12\kM''(\langle t\rangle)\mathrm{Var}(t)$ of Eq.~\eqref{eq:floorresidual}.
 (3) The straight-chord assumption (that geometry enters only through $p(t)$)

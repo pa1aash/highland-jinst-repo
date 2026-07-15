@@ -183,3 +183,17 @@ side of a given nozzle/pore size) is threshold- and momentum-dependent. The
 criterion reading is real and strong — it is held as the secondary interpretation
 because its operational punchline ("breaks at printable scale") does not survive
 the 5–20% threshold sweep for a directly-confirmed point.
+
+---
+
+## 2026-07-16 — Phase-1 fix pass: zero-medical-terms constraint REAFFIRMED (CITE-MEDICAL)
+
+The MASTER_AUDIT flagged the missing proton-therapy porous-lung / modulation-power
+literature (Titt 2008/2015, Ringbaek 2017, Baumann 2020) as a Fable "missing citations"
+item. Reviewed this phase and **deliberately NOT added**, to respect the standing
+zero-medical-terms constraint (docs/REFEREE_CHECKLIST.md Round-2). This is a documented,
+reaffirmed decision — not a silent gap — and should be re-flagged as "closed by decision,"
+not "open oversight," by any future audit. The one non-medical member of that literature
+cluster, Stolzenberg et al. 2017 (NIM A 845, the high-resolution-telescope
+radiation-length-imaging method), WAS added and wired into the Introduction width-channel
+paragraph. Revisit the medical-literature decision only on explicit author instruction.

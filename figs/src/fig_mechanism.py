@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""fig_mechanism.py -- the scale-mixture mechanism (concept figure, no data).
+"""fig_mechanism.py -- ARCHIVAL PROTOTYPE, NOT the manuscript source.
+
+The figure included in the paper is built from fig_mechanism.tex (TikZ); see
+paper/Makefile 'figures' and figs/README.md. This Python prototype uses DIFFERENT
+illustrative panel-(a) values (geometric chord lengths, not the (2.2,5.0,9.5) of the
+TikZ figure) and writes to fig_mechanism_prototype.pdf so it can never overwrite the
+real fig_mechanism.pdf. Kept for design history only; do not cite its numbers.
+
+the scale-mixture mechanism (concept figure, no data).
 
 (a) A proton pencil enters a porous slab; rays at different transverse positions
     accumulate different solid line-integrals t, drawn from p(t) with the SAME mean
@@ -184,7 +192,7 @@ def main():
     axi.set_title(r"heavy tails", fontsize=7.8, pad=2)
     fs.despine(axi)
 
-    fs.save(fig, "fig_mechanism")
+    fs.save(fig, "fig_mechanism_prototype")   # never overwrite the real TikZ figure
     return 0
 
 

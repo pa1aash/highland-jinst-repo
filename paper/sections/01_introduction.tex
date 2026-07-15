@@ -14,8 +14,8 @@ parametrisation~\cite{highland1975,lynchdahl1991,pdg2024} captures
 its width through the traversed material thickness in radiation lengths.
 % SOURCE (textbook): highland1975, lynchdahl1991, pdg2024
 Two-phase porous components, meaning the 3D-printed lattices and reticulated carbon
-foams used as low-mass mechanical
-supports~\cite{atlasibl2018,its3_2022,feher2022} and the additively-manufactured
+foams~\cite{feher2024} used as low-mass mechanical
+supports~\cite{atlasibl2018,its3_2022} and the additively-manufactured
 active detector volumes now under development~\cite{hohlmann2013,weber2025,kose2024},
 are routinely treated, for scattering purposes, as a homogeneous slab of their
 mean areal density. This work asks when that homogenisation is valid for the
@@ -67,22 +67,24 @@ orientation (Section~\ref{sec:orientation}).
 % SOURCE: e2_results_combined.json + e2_results_m3_1000.json
 % (f_width/(tpla_mean/L) = 0.98095--1.00562 across 52 rows; nominal-fill
 % controls retain a 7.9% envelope from mean-material mismatch)
-Second, a universal, parameter-free shape law, confirmed directly with Geant4. The
+Second, a universal, parameter-free shape law, likewise Geant4-confirmed. The
 geometry imprints $\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$, which closes on the measured
 path-length variance to one percent, scaling as
 $N_\mathrm{eff}^{-1}$ in an effective cell count
 $N_\mathrm{eff}=f(1-f)L^2/\mathrm{Var}(t)$ computable from the structure's chord
-autocovariance; the fitted collapse exponent is $-0.92$ across five topologies and three
-energies, with the parameter-free $-1$ recovered in closure and within the periodic families.
+autocovariance; the periodic-family pooled collapse exponent is $-0.93$, with the
+parameter-free $-1$ recovered in the measured-path closure. The all-topology fit ($-0.92$)
+runs shallower because the stochastic foam's realised path variance exceeds its straight-chord
+estimate at high fill, not because the periodic law is imprecise.
 % SOURCE: e2_results.md / e2_results_combined.md; theory.tex derivation.
 Third, two validity boundaries in cell size. Below $c_\mathrm{break}$ the
-straight-chord approximation for $\mathrm{Var}(t)$ fails, confirmed directly with
-Geant4 at \SI{100}{MeV}; a threshold-defined extrapolation of the validated
+straight-chord approximation for $\mathrm{Var}(t)$ fails, Geant4-confirmed
+at \SI{100}{MeV}; a threshold-defined extrapolation of the validated
 transport tool places the Gaussian-shape recovery scale $c_\mathrm{homog}$ far
 below any printable or foam feature.
 % SOURCE: e0_break.json (Geant4-confirmed 100 MeV); homog_boundary.json
 % (threshold-defined crossings extrapolated below the 5 um sweep floor).
-Finally, we turn to the consequences, namely what the homogeneous-slab approximation costs
+Finally, we quantify the consequences: what the homogeneous-slab approximation costs
 a real track reconstruction (Section~\ref{sec:impact}), and what it would cost to read
 the fourth-cumulant channel as a microstructure probe (Section~\ref{sec:channel}).
 Throughout, we state for each quantitative claim whether it is confirmed directly
@@ -98,8 +100,10 @@ check only; Table~\ref{tab:tiers} collects the claims and their evidence.
 This work sits alongside several adjacent literatures. The scattering-based
 imaging of detector material budget operates in the width
 channel, where the RMS scattering angle of a beam through a structured module yields its
-fractional radiation length, as in the ATLAS ITk and CMS Phase-2 measurements via
-positron MCS~\cite{koch2024,cmstracker2024,poley2021,jansen2018,arling2022}.
+fractional radiation length, the high-resolution-telescope radiation-length-imaging method
+introduced by Stolzenberg et al.~\cite{stolzenberg2017} and applied in the ATLAS ITk and
+CMS Phase-2 measurements via positron
+MCS~\cite{koch2024,cmstracker2024,poley2021,jansen2018,arling2022}.
 Our Result~1 (the width is geometry-blind to within $1.9\%$ after the
 realised-path correction;
 Figure~\ref{fig:width_invariance}) is precisely what makes those measurements safe on
@@ -119,9 +123,10 @@ Effective-medium and homogenisation-breakdown criteria for stochastic media exis
 scalar radiative and neutron transport (opacity, reaction rate, beam
 moments)~\cite{gao2024,levermore1986,su1996}, a different transported quantity than
 the MCS angular
-distribution. Proton computed tomography handles non-Gaussian scattering and energy-loss
-distributions through continuous heterogeneous material, with skew and kurtosis
-dominated by nuclear tails~\cite{krah2020}, distinct from the porosity-induced geometric
+distribution. Proton computed tomography works with the non-Gaussian scattering and
+energy-loss distributions of continuous heterogeneous material and uses the scattering
+signal itself for reconstruction~\cite{krah2020}; that non-Gaussianity arises from nuclear
+and single-scattering tails in bulk material, distinct from the porosity-induced geometric
 excess studied here.
 Two recent muon-tomography works are the closest adjacent uses of scattering-angle
 statistics. Yu et al.~\cite{yu2024mst} reconstruct with a ``big-voxel and angle-capping''
