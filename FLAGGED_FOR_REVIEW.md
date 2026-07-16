@@ -53,8 +53,8 @@ cif_theta0 and is correct.
 
 ## FLAG 4 — author e-mail domain + school-name spelling — RESOLVED (2026-07-16)
 Author-confirmed and applied repo-wide: the school is "Jayshree Periwal International School"
-(single-l), and the correct e-mail domain is jpischool.com. P. Bharti's address was corrected to
-pbharti@jpischool.com to match D. Punjabi's already-correct jpischool.com. Fixed in paper/main.tex,
+(single-l), and the correct e-mail domain is jpischool.com. Palash Bharti's address was corrected to
+pbharti@jpischool.com to match Dhruv Punjabi's already-correct jpischool.com. Fixed in paper/main.tex,
 docs/ZENODO.md, and the (out-of-scope, factual-only) author lines of paper/main_nima.tex; the stale
 gitignored submission/ package is regenerated from the corrected source. No remaining author-metadata
 discrepancy.

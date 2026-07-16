@@ -42,15 +42,15 @@ Stolzenberg / Frey / Schwenker (radiation-length imaging), Kiedrowski (binary-me
 Jansen / Schütze (scattering tomography), Koch / Moser (ATLAS ITk material via MCS).
 
 ## ⚠ AUTHOR ACTION REQUIRED BEFORE SUBMISSION (flagged, not filled — do not guess)
-1. **D. Punjabi** — e-mail and ORCID absent (`paper/main.tex:48`). Needed for the author block and
-   corresponding-author metadata.
-2. **R. Mendiratta** — no ORCID (author block; `ZENODO.md`). Optional for the byline, requested for
-   the Zenodo deposit.
-3. **Acknowledgments** — drafted but commented out (`paper/main.tex:100–109`): fill computing
-   facility, funding, colleagues, then uncomment `\acknowledgments`.
-4. **Zenodo DOI / repository URL / arXiv id** — mint at deposit, then replace the `[DOI --- fill in]`
-   / `[REPOSITORY URL / DOI --- fill in]` placeholders in `paper/sections/08_conclusions.tex` and
-   `ZENODO.md`, and set `\arxivnumber{}` in `paper/main.tex:79` after arXiv posts.
+All author metadata is now complete: all four authors carry full first + last names, ORCIDs, and
+e-mails (Palaash Gang, Raunav Mendiratta, Palash Bharti, Dhruv Punjabi). Two items remain:
+1. **Acknowledgments** — the funding / facility / personal-thanks content is a clearly marked
+   placeholder inside the active `\acknowledgments` block in `paper/main.tex` (the AI-disclosure
+   paragraph there is already complete); fill it in.
+2. **Zenodo DOI / arXiv id** — mint the Zenodo DOI at deposit, then replace the
+   `[ZENODO DOI --- AUTHOR TO COMPLETE AFTER DEPOSIT]` placeholder in
+   `paper/sections/08_conclusions.tex` (and `docs/ZENODO.md`), and set `\arxivnumber{}` in
+   `paper/main.tex` after arXiv posts.
 
 ## Figure-count note (P3 Stage 5)
 11 figures / 40 pp is at the upper edge of JINST norms but within its (no-hard-cap) limits. If a

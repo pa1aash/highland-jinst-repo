@@ -19,11 +19,8 @@ pipeline, every figure-generation script, and the LaTeX manuscript.
 |---|---|
 | Palaash Gang (corresponding) | [0009-0006-7448-9488](https://orcid.org/0009-0006-7448-9488) |
 | Raunav Mendiratta | [0009-0003-4426-2088](https://orcid.org/0009-0003-4426-2088) |
-| P. Bharti | [0009-0000-8926-5520](https://orcid.org/0009-0000-8926-5520) |
-| D. Punjabi | [0009-0002-6678-6192](https://orcid.org/0009-0002-6678-6192) |
-
-> The full first names of P. Bharti and D. Punjabi are pending author confirmation for the
-> journal record (JINST requires full names); initials are used here as on file.
+| Palash Bharti | [0009-0000-8926-5520](https://orcid.org/0009-0000-8926-5520) |
+| Dhruv Punjabi | [0009-0002-6678-6192](https://orcid.org/0009-0002-6678-6192) |
 
 ## Installation
 
@@ -133,7 +130,7 @@ Exact pins from `environment.yml` (conda-forge):
 
 ## How to cite
 
-- **Paper:** P. Gang, R. Mendiratta, P. Bharti, D. Punjabi, *Multiple Coulomb Scattering in
+- **Paper:** P. Gang, R. Mendiratta, Palash Bharti, Dhruv Punjabi, *Multiple Coulomb Scattering in
   Lattice and Foam Detector Structures Beyond the Homogeneous-Slab Approximation*, Journal of
   Instrumentation (JINST), forthcoming — **[VOLUME/PAGE — pending acceptance]**.
 - **Software and data:** archived on Zenodo — **[ZENODO CONCEPT DOI — pending deposit]**.

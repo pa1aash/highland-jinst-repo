@@ -14,11 +14,10 @@ authors:
   - given-names: Raunav
     family-names: Mendiratta
     orcid: "https://orcid.org/0009-0003-4426-2088"
-  # given-names below are initials pending author confirmation of full first names.
-  - given-names: "P."
+  - given-names: "Palash"
     family-names: Bharti
     orcid: "https://orcid.org/0009-0000-8926-5520"
-  - given-names: "D."
+  - given-names: "Dhruv"
     family-names: Punjabi
     orcid: "https://orcid.org/0009-0002-6678-6192"
 version: "1.0.0"
@@ -44,10 +43,10 @@ preferred-citation:
     - given-names: Raunav
       family-names: Mendiratta
       orcid: "https://orcid.org/0009-0003-4426-2088"
-    - given-names: "P."
+    - given-names: "Palash"
       family-names: Bharti
       orcid: "https://orcid.org/0009-0000-8926-5520"
-    - given-names: "D."
+    - given-names: "Dhruv"
       family-names: Punjabi
       orcid: "https://orcid.org/0009-0002-6678-6192"
   journal: "Journal of Instrumentation"
