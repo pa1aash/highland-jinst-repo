@@ -93,6 +93,21 @@ was added. Future audits should read this as "closed by decision", not "open ove
   exists (later packaging phase). The computing-acknowledgment draft + smoke test are done.
 - **LENGTH** — logged for Phase 5 packaging (`docs/FIGURE_CHANGELOG.md`).
 
+### Pod-run close-out (2026-07-16, RunPod + Geant4 11.3.2 built from scratch; commits 77582eb + this)
+Real Geant4 compute (the local checkout has no `.root`) closed four items:
+- **FLOOR-3FORM — CLOSED.** 3-form refit on regenerated data: cubic <0.5%, PCHIP spline ≤1.04%
+  (within the ±0.01 closure uncertainty; floor does not carry the periodic signal). Honest §8.2
+  paragraph; PCHIP threshold-crossing flagged. `data/analysis/floor_thirdform.md`.
+- **CONV-PITCH — CLOSED (geometry + transport).** Δκ4-vs-pitch bracketing: deconvolved Δκ4 stable
+  within bootstrap CI at both topologies (rect ≤5%, gyroid ≤4%). §4.2 transport confirmation.
+  `data/analysis/pitch_bracketing.md`.
+- **DIAMOND — CLOSED (ran, resolved, kept excluded).** A-MAX 3e7 (30× original): signal resolves
+  above zero for f≤0.40, C·N_eff on-line at 500 MeV / 10–30% low at 200 MeV; kept a consistency
+  corner (NOT promoted). Retires Fable 3.2's "couldn't fail because it couldn't run." Appendix
+  diamond rows updated to 3e7. `data/analysis/abmax_summary.md`.
+- **VORONOI-SEED — CLOSED (demotion quantified).** B-MAX +4 seeds: realization scatter 2.5–6×
+  the per-proton CI (±20–45% in C·N_eff); demotion confirmed with a measured number (Fable 3.5).
+
 ---
 
 ## C. Task 1 crosswalk — did each prior-flagged item land?

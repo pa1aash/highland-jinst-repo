@@ -37,7 +37,9 @@ gyroid, Schwarz-P, and Voronoi at \SI{78}{\micro\metre}), so the geometric input
 $N_\mathrm{eff}$ is pitch-stable at the resolution used. The diamond field, the
 $N_\mathrm{eff}\!\to\!\infty$ consistency corner whose near-zero $\mathrm{Var}(t)$ is
 excluded from every fit, is the sole exception: its smooth surface is under-resolved at
-\SI{78}{\micro\metre}, but it carries no quantitative weight.
+\SI{78}{\micro\metre}, so the high-statistics diamond rerun (Section~\ref{sec:collapse}) uses a
+finer \SI{31}{\micro\metre} (one-eightieth-cell) field, though diamond carries no quantitative
+weight in the fit regardless.
 Full Geant4 confirms this at the transport level: bracketing the operating pitch with a
 coarser and a finer voxel field (rectilinear at \SI{62}{} and \SI{31}{\micro\metre} about its
 \SI{52}{\micro\metre}; gyroid at \SI{104}{} and \SI{52}{\micro\metre} about its
@@ -60,8 +62,8 @@ score the two projected kink angles and the realised solid
 path length $t_\mathrm{pla}$ (the geometry probe).
 % SOURCE: sim/campaign.py (/mcs/gun/spotXY = CELL); sim/src/RunAction.cc (ntuple)
 Campaign statistics per configuration and energy: $3\times10^6$ protons
-(rectilinear, Schwarz-P), $6\times10^6$ (gyroid), $10^6$ (diamond), and
-$3\times10^7$ (Voronoi, the small-signal family), with $10^7$ per solid control
+(rectilinear, Schwarz-P), $6\times10^6$ (gyroid), and $3\times10^7$ (diamond and Voronoi,
+the small-signal families at high $N_\mathrm{eff}$), with $10^7$ per solid control
 ($t=2\!-\!\SI{16}{mm}$) and $3\times10^6$ empty-frame events; all runs carry
 recorded seeds. Statistical intervals on $\Delta\kappa_4$ are bootstrap estimates
 ($300$ resamples of $4\times10^5$-event subsamples scaled by the moment-estimator
