@@ -51,12 +51,10 @@ CIs (cif_theta0/cif_k4raw); refresh by running analysis/e3_affordability.py (REP
 voronoi) on the compute box where the .root files live. Text ratio ~10^5x uses the signal-independent
 cif_theta0 and is correct.
 
-## FLAG 4 — author e-mail domain + school-name spelling need author confirmation (referee Task-4)
-Do NOT guess-fix; the author must confirm. Two internal inconsistencies for the two Jayshree
-Perliwal International School co-authors (paper/main.tex:40-47):
-- **E-mail domain mismatch:** P. Bharti = pbharti@jpisschool.com (double 's'); D. Punjabi =
-  dpunjabi@jpischool.com (single 's', as supplied by the author). Same school, two spellings ---
-  one is a typo. Author must state the correct domain; then align both.
-- **School-name spelling:** manuscript uses "Jayshree Perliwal International School"; a referee
-  flagged "Periwal" vs "Perliwal". Author must confirm the correct spelling.
-Left as-is in the manuscript pending author input (both wrappers + docs/ZENODO.md carry the same).
+## FLAG 4 — author e-mail domain + school-name spelling — RESOLVED (2026-07-16)
+Author-confirmed and applied repo-wide: the school is "Jayshree Periwal International School"
+(single-l), and the correct e-mail domain is jpischool.com. P. Bharti's address was corrected to
+pbharti@jpischool.com to match D. Punjabi's already-correct jpischool.com. Fixed in paper/main.tex,
+docs/ZENODO.md, and the (out-of-scope, factual-only) author lines of paper/main_nima.tex; the stale
+gitignored submission/ package is regenerated from the corrected source. No remaining author-metadata
+discrepancy.

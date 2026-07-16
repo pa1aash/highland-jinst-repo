@@ -236,3 +236,25 @@ paper's correctness here is simply that it makes no claim requiring that defence
 **Deliberate, recorded — not a silent gap.** Any future audit should read this as
 **closed-by-decision**, not closed-by-verification, and not as an open oversight. Revisit only
 if the source later becomes accessible or an author instructs otherwise.
+
+---
+
+## 2026-07-16 — FLAG 3 (affordability .root regen) CLOSED BY DECISION (accepted limitation)
+
+**Item.** `data/analysis/e3_affordability.md`'s fitted-Voronoi cost re-anchor (referee M2) uses
+the committed `e2_results_combined.json` for the beam-time figures (`N@10% = N_have*(cif/0.10)^2`,
+fully valid from committed data) and the signal-independent width-channel `cif_theta0` for the
+cost ratio. The RATIO TABLE's Voronoi rows still carry the earlier f=0.30 `.root`-derived
+`cif_theta0`/`cif_k4raw`; refreshing them for f=0.40/0.50 needs a rerun of
+`analysis/e3_affordability.py` (its `REP` is already updated to the fitted points) against the raw
+`.root` campaign files.
+
+**Decision.** Close by decision, not by regeneration. The raw `.root` files are gitignored and no
+compute box is currently provisioned; the manuscript text (~5--8e7 protons, ~10^5x) and
+`fig_affordability` are confirmed correct as displayed (beam-time and figure use only the committed
+`cif_dk4` + `N`). The stale ratio-table cells are an internal-provenance nicety, not a manuscript
+number. This is accepted as a **known, disclosed limitation** (FLAGGED_FOR_REVIEW.md FLAG 3),
+recorded here rather than pursued further, by explicit author decision. Do not spin up compute to
+resolve it; regenerate only if a compute box is provisioned for other reasons.
+
+**Audit posture.** Read as CLOSED-BY-DECISION (like NOVELTY-VU), not an open oversight.

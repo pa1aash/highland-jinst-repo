@@ -125,6 +125,25 @@ energy-loss distributions of continuous heterogeneous material and uses the scat
 signal itself for reconstruction~\cite{krah2020}; that non-Gaussianity arises from nuclear
 and single-scattering tails in bulk material, distinct from the porosity-induced geometric
 excess studied here.
+
+The closest existing \emph{experimental} analogue to the line-integral-variance mechanism
+developed here lies in the proton-therapy literature on porous and heterogeneous media.
+Bragg-peak degradation in lung-equivalent and porous materials is driven by the variance of
+the traversed material line integral---the same $\mathrm{Var}(t)$ that sets the excess kurtosis
+here---and it has been measured directly: Sawakuchi et al.~\cite{sawakuchi2008} relate the
+distal fall-off to density heterogeneities and multiple Coulomb and nuclear scattering, Titt et
+al.~\cite{titt2015} attribute depth-dose degradation to lung microstructure, and Ringb{\ae}k et
+al.~\cite{ringbaek2017} define a \emph{modulation power} for porous materials---applied to
+lung-tissue Bragg-peak degradation in patients by Baumann et al.~\cite{baumann2020}. That work
+is measurement-based where ours is simulation-only, and it reads the \emph{energy-loss} channel
+(the longitudinal straggling of the Bragg peak) rather than the angular-kurtosis channel
+developed here. Modulation power and the angular excess fourth cumulant $\Delta\kappa_4$ are
+related but distinct observables---an energy-loss moment against an angular fourth cumulant---so
+this is not a prior confirmation of the specific $N_\mathrm{eff}$/$\Delta\kappa_4$ formalism.
+It is, rather, direct evidence that the underlying $\mathrm{Var}(t)$ line-integral mechanism is
+physically real and already measured in an adjacent channel, and a natural cross-validation
+opportunity for the angular channel proposed here.
+
 Two recent muon-tomography works are the closest adjacent uses of scattering-angle
 statistics. Yu et al.~\cite{yu2024mst} reconstruct with a ``big-voxel and angle-capping''
 scheme that treats long-tail scattering events as noise to be capped; part of that
