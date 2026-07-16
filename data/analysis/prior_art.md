@@ -134,7 +134,7 @@ kurtosis effective cell count".
 `kiedrowski2024` lists the second author as **"Vu, Eric H."** — the correct name is
 **Emily H. Vu** (arXiv:2412.19359; Trans. ANS 125). Fix in the S8 reference pass.
 
-## Flag — the single residual pre-emption risk (NOT a STOP this session)
+## Flag — the single residual pre-emption risk → CLOSED BY DECISION (2026-07-16)
 The **Vu–Kiedrowski 2021 angular-deflection** paper computes the same observable class (angular
 deflection in two-phase stochastic media). Its full text is a **paywalled 1-page ANS Transactions
 summary** that this automated sweep could not read. The companion 2024 transit-length paper "stays
@@ -144,6 +144,19 @@ express the periodic cell-independence dichotomy), so the pre-emption risk to C1
 Vu's Michigan thesis) and confirm it does NOT derive a 4th-moment / N_eff kurtosis scaling. If it
 does, C1 must be repositioned (we would extend the electron-stochastic result to proton-MCS +
 periodic lattices + the homogeneous-shape boundary, which remain ours regardless).
+
+> **RESOLUTION (2026-07-16) — CLOSED BY DECISION, not by verification.** Access exhausted:
+> the full text could not be obtained through arXiv, ANS's own listing, ResearchGate, Google
+> Scholar, or the authors' Michigan pages (members-only Transactions proceeding). Rather than
+> leave the item pending, the decision is to **assert no primacy** on the kurtosis-scaling
+> result, permanently. The gated primacy placeholder in `01_introduction.tex` is removed; the
+> related-work paragraph distinguishes the Kiedrowski–Vu line on structural grounds
+> (Markovian-media = stochastic-only, cannot express the periodic-vs-stochastic dichotomy),
+> which does not depend on the unread text. Residual unverified risk is scoped to whether that
+> one paper's **stochastic-case** angular derivation alone overlaps the N_eff⁻¹ law; it does
+> not touch the periodic dichotomy or the foam-shape boundary. Full rationale + referee-response
+> posture: `DECISION_LOG.md`, entry 2026-07-16 (NOVELTY-VU). See also `MASTER_AUDIT.md`
+> (CLOSED-BY-DECISION).
 
 ## Limitations (honest scope)
 This is a **non-exhaustive, non-expert surfacing pass.** It cannot replace a field-expert search:

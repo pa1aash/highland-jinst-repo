@@ -197,3 +197,42 @@ not "open oversight," by any future audit. The one non-medical member of that li
 cluster, Stolzenberg et al. 2017 (NIM A 845, the high-resolution-telescope
 radiation-length-imaging method), WAS added and wired into the Introduction width-channel
 paragraph. Revisit the medical-literature decision only on explicit author instruction.
+
+---
+
+## 2026-07-16 — NOVELTY-VU gate CLOSED BY DECISION (no primacy claim; access exhausted)
+
+**Item.** `vu2021angular` — Vu & Kiedrowski 2021, "Angular Deflection Distribution for
+Condensed History Electron Transport in Binary Markovian Media," Trans. Am. Nucl. Soc. 125,
+427 (DOI 10.13182/t130-36565). Tracked since Phase 0 as the single residual pre-emption risk
+to the kurtosis-scaling result (C1–C3).
+
+**Access attempt (genuine, exhausted).** The full text could not be obtained. It is a
+members-only 1-page ANS *Transactions* proceeding; checked arXiv, ANS's own listing,
+ResearchGate, Google Scholar, and the authors' University of Michigan pages — none hosts an
+open copy. Access is therefore treated as exhausted, not merely deferred.
+
+**Decision.** Close the gate **by decision, not by verification.** We make **no primacy claim**
+on the MCS-angular-kurtosis N_eff⁻¹ scaling law — permanently, not pending. The gated
+placeholder + blocking comments in `01_introduction.tex` are removed; the related-work
+paragraph already distinguishes the Kiedrowski–Vu line on structural grounds
+(Markovian/binary-stochastic media is stochastic-only by construction and cannot express the
+periodic-vs-stochastic cell-independence dichotomy that is central here, nor the
+homogeneous-shape foam boundary), and that argument does **not** depend on the unread paper's
+specific content.
+
+**Residual risk (scoped, accepted).** The one unverified possibility is narrow: whether that
+single paper's angular-deflection derivation for the **stochastic/Markovian case alone**
+overlaps our N_eff⁻¹ law. It does **not** threaten the periodic-vs-stochastic dichotomy or the
+foam-shape boundary, which lie structurally outside a Markovian-media-only framework. Because
+the manuscript asserts no primacy, nothing in the paper needs defending on this point.
+
+**Referee-response posture.** If a referee raises this specific paper, the honest answer is
+"we could not access it and do not rely on it; our positioning distinguishes the
+Kiedrowski–Vu line on structural grounds and claims no priority." No access-difficulty
+explanation is placed in the manuscript body — that would be an odd defensive aside; the
+paper's correctness here is simply that it makes no claim requiring that defence.
+
+**Deliberate, recorded — not a silent gap.** Any future audit should read this as
+**closed-by-decision**, not closed-by-verification, and not as an open oversight. Revisit only
+if the source later becomes accessible or an author instructs otherwise.

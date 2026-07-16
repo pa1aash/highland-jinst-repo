@@ -88,7 +88,9 @@ was added. Future audits should read this as "closed by decision", not "open ove
   session): geometry-only convergence runs locally; the Geant4 bracketing needs the pod.
 - **DIAMOND**, **VORONOI-SEED** — **AB-MAX** (new Geant4 statistics). Gated behind Phase 2's pitch
   resolution (they reuse the same voxel fields).
-- **NOVELTY-VU** — needs the Vu & Kiedrowski 2021 full text read (new phase; not compute).
+- **NOVELTY-VU** — CLOSED-BY-DECISION (2026-07-16): full text inaccessible (members-only ANS
+  Transactions, access exhausted); closed by asserting no primacy, gated placeholder removed from
+  `01_introduction.tex`. Not closed-by-verification. See `DECISION_LOG.md` + `prior_art.md` Flag.
 - **DOI (deposit)** — the `[REPOSITORY URL / DOI]` placeholder stays until a real public deposit
   exists (later packaging phase). The computing-acknowledgment draft + smoke test are done.
 - **LENGTH** — logged for Phase 5 packaging (`docs/FIGURE_CHANGELOG.md`).
@@ -126,7 +128,7 @@ brackets links to Section D.)
 ### Fable — major
 | Fable | Item | Verdict | Evidence |
 |---|---|---|---|
-| 4.1 | Novelty margin thin vs Kiedrowski–Vu | **OPEN** [NOVELTY-VU] | primacy GATED `01_introduction.tex:92–96`; Vu-2021 full text unread (`data/analysis/prior_art.md:129–138`) |
+| 4.1 | Novelty margin thin vs Kiedrowski–Vu | **CLOSED-BY-DECISION** [NOVELTY-VU] | no primacy asserted; gated placeholder removed from `01_introduction.tex`; Vu-2021 full text inaccessible, access exhausted (`DECISION_LOG.md` 2026-07-16; `prior_art.md` Flag) |
 | 4.2 | Floor deconvolution validated only by a correlation | **OPEN** [FLOOR-3FORM] | quadratic floor `04_simulation.tex:75`; ρ=0.80 correlation `:85–87`; 3rd form untried (R0-6) |
 | 4.3 | a(t) energy-loss correlation asserted higher-order, unquantified | **OPEN** [AT-BOUND] | `theory.tex:70–72, 436–439`; exit-E not scored (R0-2) |
 | 4.4 | No voxelization convergence for Δκ4 | **OPEN + worse** [CONV-PITCH] | verified: no Δκ4-vs-pitch at campaign cell; see [CONV-PITCH] |
@@ -191,7 +193,7 @@ Agent legend: **G4**=Geant4-compute-session · **AN**=analysis-only-CC · **CV**
 | **CITE-KRAH** | `krah2020` ("Scattering proton CT", an FBP reconstruction paper) cited for "skew and kurtosis dominated by nuclear tails" — a characterization it does not make (verified false this session + Fable). | Fable [32] + SOURCE-3 | OPEN — `01_introduction.tex:124`; `references.bib:227` | citation-fix | CV (replacement) / AN (rescope) | P1 |
 | **CITE-KIM** | `kim2015` ("Validation test of Geant4 simulation of **electron backscattering**") cited as "published Geant4 **proton-MCS** validation literature." | Fable [45] | OPEN — `04_simulation.tex:128`; `references.bib:409–422` | citation-fix | AN | P1 |
 | **CONV-PITCH** | No Δκ4- or γ2-vs-voxel-pitch convergence at the campaign 2.5 mm cell. Rect pitch (spc=48, 52 µm) sits in the untested gap between the failed spc=40 (62.5 µm) and first-converged spc=60 (41.7 µm); the **other four topologies run at res=32 = 78 µm, coarser than the entire tested range**; and the paper states the pitch as a uniform "≈52 µm." | Fable 4.4; R0-1; **[NEW]** 78 µm/wording | OPEN + worse — `geom/resolution_convergence.py:28` (f/Var only); `geom/make_campaign_voxels.py:32–33`; paper wording `04_simulation.tex:27` | new-compute + methods-correction | G4 + AN | P2 (amend) |
-| **NOVELTY-VU** | Novelty margin depends on Vu & Kiedrowski 2021 (angular deflection in binary Markovian media) NOT reaching a 4th-moment/N_eff scaling; its full text is unread (1-page ANS transactions, paywalled). Primacy sentence is GATED. Residual pre-emption risk to C1–C3. | Fable 4.1; R0-3; `prior_art.md` Flag | OPEN — `01_introduction.tex:92–96,112`; `data/analysis/prior_art.md:129–138` | citation-verification + structural | CV | NEW |
+| **NOVELTY-VU** | Novelty margin depends on Vu & Kiedrowski 2021 (angular deflection in binary Markovian media) NOT reaching a 4th-moment/N_eff scaling; its full text is inaccessible (1-page ANS transactions, members-only). No primacy asserted; residual risk scoped to a stochastic-case overlap only, not the periodic dichotomy or foam-shape boundary. | Fable 4.1; R0-3; `prior_art.md` Flag | **CLOSED-BY-DECISION** (2026-07-16) — access exhausted; primacy placeholder removed from `01_introduction.tex`; `DECISION_LOG.md` + `prior_art.md` Flag | citation-verification + structural | CV | NEW |
 | **DIAMOND** | Diamond given 1/30th of Voronoi statistics (1e6 vs 3e7) and then excluded as the unresolved consistency corner — "a test that couldn't fail because it couldn't run." | Fable 3.2; R0-9 | OPEN — `04_simulation.tex:40–42`; `appendix_configs.tex:69–74` (CIs cross zero) | new-compute (honest-reversal branch) | G4 | AB |
 | **VORONOI-SEED** | Voronoi fields are single-seed realisations, yet feed the pooled abstract exponent. Mitigated by the §8.2 demotion of Voronoi to qualitative, but the abstract still leads with the pooled (Voronoi-inclusive) value. | Fable 3.5; R0-10 | OPEN (partly mitigated) — `04_simulation.tex:29`; demoted `07_discussion.tex:79–97,223–227` | new-compute (+4 seeds/fill) | G4 | AB |
 
@@ -291,7 +293,7 @@ sentence for the remainder.
 [CITE-VUENERGY].
 **Unrefereed preprints/white-papers** [CITE-PREPRINTS].
 **Weak fit:** `feher2022` [CITE-FEHER].
-**Residual pre-emption risk:** `vu2021angular` full text unread [NOVELTY-VU].
+**Residual pre-emption risk:** `vu2021angular` full text inaccessible — CLOSED-BY-DECISION, no primacy asserted [NOVELTY-VU] (`DECISION_LOG.md` 2026-07-16).
 **Everything else** (Molière/Bethe/Highland/PDG/Geant4 trio/dark-field set/stochastic-transport
 lineage/statistics background) reads as apt for its sentence — no further structurally-odd citation
 found. This was a title/venue sweep, not a full-text re-verification; the flagged items above still
@@ -318,8 +320,9 @@ the Titt author-order ambiguity noted in SOURCE-3.
   STALE-SCRIPTS / STALE-CAPTIONS / LEDGER-COMMIT / LEDGER-COMPLETE / PERIODIC-COMMENT / WIDTH-79 and
   the language items). Phase 1 also cannot mechanically resolve CITE-MEDICAL (constraint conflict).
 - **No phase home (NEEDS-NEW-PHASE-ITEM):**
-  1. **NOVELTY-VU** — obtain and read Vu & Kiedrowski 2021 (Trans. ANS 125, 427) full text; confirm
-     it does not derive a 4th-moment/N_eff scaling before any primacy wording.
+  1. **NOVELTY-VU** — RESOLVED 2026-07-16 CLOSED-BY-DECISION (not verification): full text
+     inaccessible (members-only ANS Transactions, access exhausted); closed by asserting no
+     primacy — gated placeholder removed from `01_introduction.tex`. See `DECISION_LOG.md`.
   2. **CITE-MEDICAL** — author decision on the zero-medical-terms constraint vs adding the
      porous-lung/modulation-power literature.
   3. **A provenance/hygiene cleanup pass** — most of it Phase-1-absorbable, but currently unassigned
