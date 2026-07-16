@@ -17,6 +17,7 @@
 \usepackage{url}
 \usepackage{longtable}   % multi-page per-configuration appendix table
 \usepackage{hyperref}
+\usepackage{orcidlink}   % ORCID iD icon + hyperlink in the author byline
 
 \emergencystretch=4em
 
@@ -29,11 +30,24 @@
 \title{Multiple Coulomb scattering in lattice and foam detector structures
 beyond the homogeneous-slab approximation}
 
-% [AUTHOR BLOCK --- user input needed before submission.]
-\author[inst1]{Palaash Gang}
-\author[inst1]{Raunav Mendiratta}
-\affiliation[inst1]{organization={TBD},
-            country={TBD}}
+% Author block synced to main.tex (JINST). Initials match the JINST byline; ORCIDs,
+% e-mails, and affiliations are identical across both wrappers.
+\author[inst1]{P.~Gang\corref{cor1}\,\orcidlink{0009-0006-7448-9488}}
+\ead{palaash.gang@indusschoolpune.com}
+\author[inst2]{R.~Mendiratta}
+\ead{raunav.mendiratta@icloud.com}
+\author[inst3]{P.~Bharti\,\orcidlink{0009-0000-8926-5520}}
+\ead{pbharti@jpisschool.com}
+\author[inst3]{D.~Punjabi}
+% [USER INPUT STILL NEEDED: D. Punjabi's e-mail and ORCID (given as "idk").]
+\cortext[cor1]{Corresponding author}
+\affiliation[inst1]{organization={Indus International School},
+            city={Pune}, country={India}}
+\affiliation[inst2]{organization={Westview High School},
+            addressline={13500 Camino Del Sur}, city={San Diego},
+            state={CA}, postcode={92129}, country={USA}}
+\affiliation[inst3]{organization={Jayshree Perliwal International School},
+            city={Jaipur}, country={India}}
 
 \begin{abstract}
 Low-mass detector structures such as 3D-printed lattices and reticulated
@@ -45,15 +59,20 @@ the mean traversed mass and is independent of topology, confirmed across the Gea
 campaign to $1.9\%$ after correcting for the realised mean path; width-based
 material-budget methods are therefore geometry-safe. The
 distribution shape is not protected. Porosity imprints an excess fourth cumulant
-$\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$, which Geant4 confirms to $1\%$ and which follows
-the parameter-free $N_\mathrm{eff}^{-1}$ scaling in the effective cell count set by the
-structure's chord autocovariance (fitted exponent $-0.92$). A threshold-defined transport
+$\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$, whose functional form Geant4 confirms to $1\%$
+(the absolute magnitude carries a disclosed factor-of-two multiple-scattering-model
+dependence) and which follows the parameter-free $N_\mathrm{eff}^{-1}$ scaling in the
+effective cell count set by the structure's chord autocovariance (periodic-family pooled
+exponent $-0.93$; the all-topology fit runs shallower, carried by the stochastic foam,
+not by the periodic law). A threshold-defined transport
 extrapolation places Gaussian-shape recovery at or below micron-scale cells, so printable
 and foam structures carry an excess kurtosis
 $\gamma_2\approx1\!-\!2.2$ at all practical proton momenta, and a homogeneous-model track fit
-through them keeps the width but gains a $1.3\!-\!1.7\times$ excess of large-angle kinks and
-up to $2.35\times$ the track loss. The excess fourth cumulant is a charged-particle analogue
-of X-ray dark-field contrast.
+through them keeps the width but, for a representative six-plane telescope and fixed quality
+cuts, gains a $1.3\!-\!1.7\times$ excess of large-angle kinks and up to $2.35\times$ the track
+loss. The excess fourth cumulant is a charged-particle analogue of X-ray dark-field contrast.
+All results are established in Geant4 transport simulation; the fourth-cumulant channel is
+proposed and costed here, not yet measured in a beam.
 \end{abstract}
 
 \begin{keyword}
