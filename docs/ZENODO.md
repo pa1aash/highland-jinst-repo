@@ -16,13 +16,12 @@ Software (code + derived-data products; raw `.root` are regenerable, not deposit
 | author | ORCID | affiliation |
 |--|--|--|
 | P. Gang (corresponding) | 0009-0006-7448-9488 | Indus International School, Pune, India |
-| R. Mendiratta | **MISSING — flag** | Westview High School, San Diego, CA, USA |
+| R. Mendiratta | 0009-0003-4426-2088 | Westview High School, San Diego, CA, USA |
 | P. Bharti | 0009-0000-8926-5520 | Jayshree Perliwal International School, Jaipur, India |
-| D. Punjabi | **MISSING — flag** | Jayshree Perliwal International School, Jaipur, India |
+| D. Punjabi | 0009-0002-6678-6192 | Jayshree Perliwal International School, Jaipur, India |
 
-> **FLAG for author (do not guess):** D. Punjabi's e-mail and ORCID are still absent
-> (`paper/main.tex:48`), and R. Mendiratta has no ORCID. These are needed for the deposit and
-> for the JINST/NIM A submission corresponding-author block. Everything else is final.
+> All four authors now have complete ORCID + e-mail in `paper/main.tex` (applied 2026-07-16);
+> the earlier missing-metadata flag is resolved. D. Punjabi's e-mail is dpunjabi@jpischool.com.
 
 ## Version
 `v1.0.0` — the P3-consolidated, submission-ready state (git tag to be created at deposit;
