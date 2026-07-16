@@ -439,8 +439,8 @@
    "mle_alpha": 0.7773016246056631,
    "var_t": 1.280827734375,
    "N_eff": 12.465547029371569,
-   "k4_stable": true,
-   "thin": false
+   "k4_stable": false,
+   "thin": true
   },
   {
    "tag": "camp_diamond_f30_E200",
@@ -470,8 +470,8 @@
    "mle_alpha": 0.9245525514791562,
    "var_t": 1.10109375,
    "N_eff": 19.07194550872712,
-   "k4_stable": true,
-   "thin": false
+   "k4_stable": false,
+   "thin": true
   },
   {
    "tag": "camp_diamond_f40_E200",
@@ -501,8 +501,8 @@
    "mle_alpha": 0.9474229554660798,
    "var_t": 0.5327027343749999,
    "N_eff": 45.032091655245694,
-   "k4_stable": true,
-   "thin": false
+   "k4_stable": false,
+   "thin": true
   },
   {
    "tag": "camp_diamond_f50_E200",
@@ -1059,8 +1059,8 @@
    "mle_alpha": 0.8613658688031013,
    "var_t": 1.280827734375,
    "N_eff": 12.465547029371569,
-   "k4_stable": true,
-   "thin": false
+   "k4_stable": false,
+   "thin": true
   },
   {
    "tag": "camp_diamond_f30_E500",
@@ -1090,8 +1090,8 @@
    "mle_alpha": 0.9259149365770029,
    "var_t": 1.10109375,
    "N_eff": 19.07194550872712,
-   "k4_stable": true,
-   "thin": false
+   "k4_stable": false,
+   "thin": true
   },
   {
    "tag": "camp_diamond_f40_E500",
@@ -1121,8 +1121,8 @@
    "mle_alpha": 1.010969174945403,
    "var_t": 0.5327027343749999,
    "N_eff": 45.032091655245694,
-   "k4_stable": true,
-   "thin": false
+   "k4_stable": false,
+   "thin": true
   },
   {
    "tag": "camp_diamond_f50_E500",
