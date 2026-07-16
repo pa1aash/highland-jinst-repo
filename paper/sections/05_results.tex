@@ -206,7 +206,13 @@ deconvolved excess now resolves above zero for $f\le0.40$, with $C\,N_\mathrm{ef
 the derived unity at \SI{500}{MeV} ($1.00$--$1.12$) and running $10$--$30\%$ low at
 \SI{200}{MeV} in the deepest small-signal regime. It is retained as a consistency corner rather
 than a fit anchor---the highest-$N_\mathrm{eff}$ points remain floor-dominated and are excluded
-from the exponent fit---but the test is no longer statistics-limited.
+from the exponent fit---but the test is no longer statistics-limited. The \SI{200}{MeV}
+shortfall is floor-sensitivity: the geometry there is only $1$--$6\%$ of diamond's raw fourth
+cumulant (against $2$--$8\%$ at \SI{500}{MeV}), because the intrinsic floor grows slightly faster
+than the geometric $3a^2\mathrm{Var}(t)$ toward lower energy, so the struct-minus-floor
+deconvolution is more floor-model-sensitive there; the deviation tracks floor-dominance across
+fill, largest at $f=0.40$ where the floor is $\sim\!90\times$ the signal. This is the same
+mechanism as the stochastic Voronoi (Section~\ref{sec:systematics}).
 % SOURCE: A-MAX 3e7 diamond rerun (spc=80 field), data/analysis/abmax_results.json:
 %   dk4 excludes zero f0.20-0.40 both energies; C*N_eff E500 1.08/1.00/1.12, E200 0.87/0.90/0.70;
 %   f0.50 = N_eff->inf corner, crosses zero. See data/analysis/abmax_summary.md.
