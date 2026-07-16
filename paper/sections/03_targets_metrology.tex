@@ -5,11 +5,11 @@
 \label{sec:targets}
 
 \subsection{Topologies and infills}
-We study five two-phase (PLA / void) topologies spanning periodic and stochastic
-geometry: a rectilinear strut lattice; the gyroid, Schwarz-P and diamond triply-periodic
-minimal surfaces (TPMS); and a stochastic Voronoi foam (Figure~\ref{fig:geometry}). Each is
-realised at four nominal solid fractions $f\in\{0.20,0.30,0.40,0.50\}$ at a campaign unit
-cell of \SI{2.5}{mm} over a target depth $L=\SI{10}{mm}$.
+We study five two-phase (PLA / void) topologies spanning periodic and stochastic geometry: a
+rectilinear strut lattice; the gyroid, Schwarz-P and diamond triply-periodic minimal
+surfaces (TPMS); and a stochastic Voronoi foam (Figure~\ref{fig:geometry}). Each is realised
+at four nominal solid fractions $f\in\{0.20,0.30,0.40,0.50\}$ at a campaign unit cell of
+\SI{2.5}{mm} over a target depth $L=\SI{10}{mm}$.
 % SOURCE: sim/campaign.py (TOPOS, INFILLS, CELL=2.5, DEPTH=10); STATE.md (E1/S4)
 PLA ($\mathrm{C_3H_4O_2}$, $\rho=\SI{1.24}{g/cm^3}$) is the solid phase.
 % SOURCE: STATE.md / VALIDATION.md (X0 from GetRadlen below)
@@ -43,25 +43,24 @@ effective cell count
   \label{eq:neff}
 \end{equation}
 % SOURCE: theory.tex (B7); analysis/lib/theory.py
-which we compute by ray-tracing the as-built field (the same voxel block the
-Geant4 transport sees for the stochastic Voronoi; the analytic field for the periodic
-topologies), so that $N_\mathrm{eff}$ reflects the realised, not nominal, geometry.
+which we compute by ray-tracing the as-built field (the same voxel block the Geant4
+transport sees for the stochastic Voronoi; the analytic field for the periodic topologies),
+so that $N_\mathrm{eff}$ reflects the realised, not nominal, geometry.
 % SOURCE: analysis/e2_analysis.py (geom_asbuilt; raytrace.stats_from_chi)
-A central geometric finding is a periodic-vs-stochastic dichotomy: for the periodic
-lattices $N_\mathrm{eff}$ is set by topology and is essentially cell-independent
-(at fixed depth), whereas for the stochastic Voronoi $N_\mathrm{eff}\propto 1/\text{cell}$
-(its consequences for the collapse span are visible in Figure~\ref{fig:neff_collapse}).
+A central geometric finding is a periodic-vs-stochastic dichotomy: for the periodic lattices
+$N_\mathrm{eff}$ is set by topology and is essentially cell-independent (at fixed depth),
+whereas for the stochastic Voronoi $N_\mathrm{eff}\propto 1/\text{cell}$ (its consequences
+for the collapse span are visible in Figure~\ref{fig:neff_collapse}).
 % SOURCE: STATE.md (E1/S4 finding: "periodic N_eff cell-independent, stochastic prop 1/cell")
 
-Figure~\ref{fig:pt} shows the object the theory runs through: the realised $p(t)$ of
-three topologies at $f=0.40$, computed as straight chords through the same raw voxel
-fields used by the campaign. All three have nearly the same mean
-$\langle t\rangle\approx fL$ (the width is blind, Result~1) while
-$\mathrm{Var}(t)$ differs by a factor $4.5$ (the shape signal, Result~2): the
-periodic lattices are near-discrete mixtures of wall-crossing counts, including
-endpoint atoms at $t=0$ and $t=L$, whereas the stochastic Voronoi distribution is
-continuous and much narrower. This is the dichotomy above expressed directly at
-the geometric-distribution level.
+Figure~\ref{fig:pt} shows the object the theory runs through: the realised $p(t)$ of three
+topologies at $f=0.40$, computed as straight chords through the same raw voxel fields used
+by the campaign. All three have nearly the same mean $\langle t\rangle\approx fL$ (the width
+is blind, Result~1) while $\mathrm{Var}(t)$ differs by a factor $4.5$ (the shape signal,
+Result~2): the periodic lattices are near-discrete mixtures of wall-crossing counts,
+including endpoint atoms at $t=0$ and $t=L$, whereas the stochastic Voronoi distribution is
+continuous and much narrower. This is the dichotomy above expressed directly at the
+geometric-distribution level.
 % SOURCE: tools/make_pt_hist.py -> data/analysis/pt_hist.json (campaign voxel fields)
 
 \begin{figure}[t]
@@ -78,16 +77,15 @@ the geometric-distribution level.
 \end{figure}
 
 \subsection{The equal-areal-density control}
-The simulated solid-control grid uses the \emph{designed} mean thickness $fL$:
-the four nominal infills are paired with $t=2$, $3$, $4$ and \SI{5}{mm} PLA
-slabs. Voxelisation and stochastic realisation make a target's as-built
-$\langle t_\mathrm{pla}\rangle$ differ slightly from $fL$. Accordingly, the width
-test uses the solid-control calibration $a_\mathrm{eff}$ to interpolate to that
-measured mean path (Eq.~\eqref{eq:width-closure}); the uncorrected designed-control
-comparison is retained separately to expose the mean-material mismatch. The
-fourth-cumulant deconvolution likewise averages the solid floor over each run's
-measured $t_\mathrm{pla}$ distribution. This distinction isolates geometry rather
-than voxel bookkeeping; comparison with one fixed-thickness control would give an
+The simulated solid-control grid uses the \emph{designed} mean thickness $fL$: the four
+nominal infills are paired with $t=2$, $3$, $4$ and \SI{5}{mm} PLA slabs. Voxelisation and
+stochastic realisation make a target's as-built $\langle t_\mathrm{pla}\rangle$ differ
+slightly from $fL$. Accordingly, the width test uses the solid-control calibration
+$a_\mathrm{eff}$ to interpolate to that measured mean path (Eq.~\eqref{eq:width-closure});
+the uncorrected designed-control comparison is retained separately to expose the
+mean-material mismatch. The fourth-cumulant deconvolution likewise averages the solid floor
+over each run's measured $t_\mathrm{pla}$ distribution. This distinction isolates geometry
+rather than voxel bookkeeping; comparison with one fixed-thickness control would give an
 unphysical, even negative, $\Delta\kappa_4$ for $f\neq0.40$.
 % SOURCE: data/analysis/CAMPAIGN_SIZING.md (areal-matched baseline finding); sim/campaign.py
 %   (SOLID_THICKS = {2,3,4,5} mm = f*L for f in {0.2,0.3,0.4,0.5})

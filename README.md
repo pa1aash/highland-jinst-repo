@@ -1,84 +1,146 @@
-# MCS in porous / additively-manufactured low-mass structures
+# Multiple Coulomb Scattering in Lattice and Foam Detector Structures Beyond the Homogeneous-Slab Approximation
 
-A **Geant4 study + closed-form criterion** for when a porous or 3D-printed
-low-mass detector structure can be treated as ordinary homogeneous Highland
-material — and when its internal geometry makes the multiple-Coulomb-scattering
-(MCS) kink-angle distribution measurably non-Gaussian.
+Simulation, analysis, and manuscript source for a Geant4 study of how multiple Coulomb
+scattering (MCS) in porous low-mass detector structures — 3D-printed lattices and reticulated
+carbon foams — departs from the homogeneous equal-areal-density slab that is routinely assumed.
+Using a validated Geant4 11.3.2 transport campaign over **five topologies** (rectilinear,
+Schwarz-P, gyroid, diamond, and stochastic Voronoi) across a range of infills and proton
+energies, the paper shows the slab approximation is only *half* valid: the kink-angle
+distribution **width** is geometry-blind (topology-independent to 1.9 % after the realised-path
+correction), but the distribution **shape** is not — porosity imprints an excess fourth cumulant
+that follows a parameter-free `N_eff^-1` scaling in an effective cell count set by the structure's
+chord autocovariance. The repository contains the Geant4 application, the analytic and voxel
+geometry generators, a transport-aware ray-tracer, the cumulant-analysis and deconvolution
+pipeline, every figure-generation script, and the LaTeX manuscript.
 
-This repo is **dual-natured**: it is both a *simulation/analysis codebase* and
-the *manuscript* it produces. The whole study is built from scratch across a
-13-session series; there is no pre-existing code or data. See `ROADMAP.md` for
-the checkbox-tracked plan, `ROADMAP_SOURCE.md` for the full reasoning, and
-`STATE.md` for live session state and the numbers as they land.
+## Authors
 
-Provenance note: after Phase 0 some transient figure-input JSONs were
-reconstructed from the committed results tables; the mapping is recorded in
-`DEVIATIONS.md` (D7), and the 200+500 MeV headline campaign was subsequently
-re-run fresh with deterministic seeds (`sim/run_p7_repro.py`) so every figure
-input regenerates from tracked artifacts.
-
-## The claim (four falsifiable sub-claims)
-
-1. **Width invariance** — RMS kink angle matches Highland for the mean areal
-   density, independent of topology (we quantify the residual).
-2. **Scale-mixture shape law + N_eff** — the geometry-induced excess fourth
-   cumulant follows a Gaussian scale mixture, governed by
-   `N_eff = L / (2·ℓ_int)` (the chord-autocorrelation correlation length).
-3. **The break** — full Geant4 transport departs from the line-integral
-   prediction below a cell size set by lateral scattering; we locate that
-   boundary and give the validity criterion as a formula.
-4. **Affordability (honest)** — the track count to *measure* the shape at fixed
-   areal density vs the ~10⁸-track width-imaging scale.
-
-Target venue: **JINST** (primary), with NIM A as a maintained fallback. The
-primary manuscript uses the vendored official `jinstpub` style; the fallback
-uses `elsarticle`. arXiv (physics.ins-det) is planned before journal submission.
-
-## Layout
-
-| Dir | What |
+| Author | ORCID |
 |---|---|
-| `sim/` | Geant4 application (gun → target slab → scoring planes; kink angles out). |
-| `geom/` | Five topology generators (STL/GDML) + the ray-tracer for `p(t)`, `S2`, `ℓ_int`, `N_eff`. |
-| `data/` | `runs/` (Geant4 output), `geom_stats/` (ray-tracer output), `analysis/` (cumulants, MLE, affordability). |
-| `analysis/` | `lib/` — shared cumulant-deconvolution / mixture-MLE / GoF utilities. |
-| `figs/` | Eleven active publication figures, their vector/TikZ or Python sources, and review previews. |
-| `paper/` | Primary JINST wrapper `main.tex`, shared sections, references, official style, fallback wrapper, and build files. |
+| Palaash Gang (corresponding) | [0009-0006-7448-9488](https://orcid.org/0009-0006-7448-9488) |
+| Raunav Mendiratta | [0009-0003-4426-2088](https://orcid.org/0009-0003-4426-2088) |
+| P. Bharti | [0009-0000-8926-5520](https://orcid.org/0009-0000-8926-5520) |
+| D. Punjabi | [0009-0002-6678-6192](https://orcid.org/0009-0002-6678-6192) |
 
-## From-scratch build order
+> The full first names of P. Bharti and D. Punjabi are pending author confirmation for the
+> journal record (JINST requires full names); initials are used here as on file.
 
-The series builds bottom-up, then writes:
+## Installation
 
-1. **S1** — Geant4 app (`sim/`): single track through a slab.
-2. **S2** — geometry generators + ray-tracer (`geom/`) → **E1** geometry stats.
-3. **S3** — theory: cumulant deconvolution + `N_eff` derivation; Highland
-   validation residual.
-4. **S4** — **E0** find the break (matched-pair cell-size/momentum sweep). This
-   decides the paper's spine.
-5. **S5** — full 5×4×3 campaign + baselines → `data/runs/`.
-6. **S6** — **E2** re-analysis (Δκ₄ + CIs, collapse); set the **HEADLINE BRANCH**.
-7. **S7** — **E3** affordability.
-8. **S8** — **E4** print-realism.
-9. **S9** — **E5** MSC-model systematic (one point + scans).
-10. **S10** — publication figures and visual review.
-11. **S11** — paper draft §1–§8.
-12. **S12** — finalize, polish, arXiv prep, submit.
-
-## Build the paper
+Everything runs inside a single Conda environment (name of record `g4highland`):
 
 ```bash
-cd paper
-make figures              # regenerate the eleven active publication figures
-make pdf                  # → paper/main.pdf (latexmk + jinstpub)
-make nima                 # optional NIM A fallback
+conda env create -f environment.yml
+conda activate g4highland
 ```
 
-Requires the TeX and Python package stacks documented in `paper/TEXDEPS.md` and
-`environment.yml`. The repository vendors the JINST style, bibliography style,
-tracked analysis products, and publication PDFs; no network access is needed for
-a release rebuild once those dependencies are installed.
+This provides Geant4 11.3.2 (from conda-forge, with its data files), the C++17 toolchain to
+build the simulation, and the full Python analysis stack. No manual or out-of-band installations
+are required. The **fast reproduction path below needs only the Python subset** (NumPy, SciPy,
+Matplotlib, scikit-image, pytest) — no Geant4 — and was verified from a clean environment.
 
-## Licensing
+## Reproduce
 
-- **Code** — MIT (`LICENSE`).
-- **Data** — CC-BY-4.0 (`LICENSE-data`); applies to `data/` and released datasets.
+Run from the repository root (`make help` lists everything):
+
+| Command | What it does | Needs Geant4 / new compute? |
+|---|---|---|
+| `make figures` | Regenerate all 11 publication figures from the committed `data/analysis` outputs (data plots) plus deterministic voxel geometry (the geometry panel) | No |
+| `make pdf` | Build the JINST manuscript `paper/main.pdf` | No |
+| `make all` | `figures` + `pdf` — the complete no-new-compute reproduction | No |
+| `make test` | Run the analytic unit tests (`analysis/lib/test_theory.py`, 21 checks of the theory identities) | No |
+| `make audit` | Independently re-verify every headline number against committed data via the claims ledger (`tools/check_ledger.py`) | No |
+| `make smoke` | One-shot reproduction smoke test (ledger + collapse re-fit + config table + AB-MAX sanity) | No |
+| `make campaign` | Prints the **full Monte-Carlo campaign** entry points (`sim/run_campaign.sh`, `sim/campaign.py`, the high-statistics escalations) that produce the raw `.root` output | **Yes** |
+
+## Computational requirements
+
+- **Fast / cached path** (`make figures test audit all`): no special hardware. Runs in **minutes**
+  on any laptop from the committed reduced data; produces every figure and re-verifies every
+  headline number without any simulation.
+- **Full simulation campaign** (`make campaign`): the Geant4 transport is single-threaded per
+  event, **embarrassingly parallel** across dozens of independent (topology × fill × energy)
+  jobs, and totals **approximately 310 core-hours** in aggregate (the figure recorded in the
+  manuscript's computing acknowledgment: ~63 core-hours for the original seeded campaign plus
+  ~245 for the high-statistics diamond/Voronoi and pitch/floor reruns). A compute-optimized cloud
+  instance (dozens of cores) is recommended for full reproduction — this is **not** a laptop-scale
+  job. The raw per-event `.root` output is regenerable and is **not** committed (see below).
+
+## Results artifacts
+
+All reduced/derived outputs needed to regenerate the figures and tables are committed. Key files:
+
+| File | Contents |
+|---|---|
+| `data/analysis/e2_results_combined.json` | Headline 200 + 500 MeV per-configuration campaign: deconvolved excess `Δκ4` with bootstrap CIs, `N_eff`, `k_eff`, and width ratios (drives the collapse and width figures) |
+| `data/analysis/e2_results_m3_1000.json` | 1000 MeV periodic-family collapse points |
+| `data/analysis/abmax_results.json` | AB-MAX high-statistics (3×10⁷) diamond rerun and four-seed Voronoi realisation scatter |
+| `data/analysis/transport_vs_g4.json` | Transport-aware ray-tracer vs full-Geant4 `Δκ4`/`Var(t)` closure |
+| `data/analysis/e5_msc_systematic.json` | WentzelVI-vs-Urban multiple-scattering-model systematic |
+| `data/analysis/e3_affordability.json` | Shape-channel proton budget and beam-time cost |
+| `data/analysis/pt_hist.json` | Per-configuration `p(t)` line-integral distributions and mean-path ratios |
+| `data/analysis/homog_boundary.json` | Homogenisation-boundary (`c_break`) data |
+| `data/analysis/w_sensitivity.json` | Acceptance-window sensitivity of `Δκ4`/`γ2` |
+| `data/analysis/confirm_100mev.json`, `e0_break.json` | 100 MeV break onset and the cell-break map |
+| `data/analysis/e4_print_realism.json`, `e4_validate.json` | Print-realism (roughness, microporosity) stress tests |
+| `data/analysis/foam_spotcheck.json`, `e5a_rawk4_check.json`, `geom_consistency.json` | Foam-scale replication, raw-`κ4` floor-sensitivity, voxel-vs-tessellation consistency |
+| `results/M1/` | Reconstruction-impact study (track loss, large-angle-tail and impact-parameter excesses) |
+| `results/M2/` | Orientation/tilt scan (`neff_theta.json`, `collapse_theta.json`) |
+| `results/M3/` | Wide-cell scale-invariance (`collapse_wide.json`) |
+| `results/M4/` | Carbon material-transfer check (`carbon.json`) |
+| `results/N2/` | Wandering-path-length variance |
+| `results/N3/` | Bayesian `N_eff`/`f` recovery posterior |
+| `results/N4/` | Beam-optics/momentum-spread systematics |
+| `results/phase0_repro/` | Fresh-seed reproduction of the 500 MeV headline campaign |
+| `paper/claims_ledger.csv` | Machine-checked ledger tying every manuscript number to its source file |
+| `RUNLOG.csv` | Per-run provenance (seeds, configuration) for the seeded campaign |
+
+## Data and provenance
+
+This project generates its own geometry and simulation data — **no external datasets are fetched**.
+
+- **Physics:** Geant4 11.3.2, physics list `FTFP_BERT` + `G4EmStandardPhysics_option4` with the
+  WentzelVI + single-Coulomb multiple-scattering model (`sim/src/PhysicsList.cc`), locked and
+  recorded per run.
+- **Geometry:** the lattice/foam/TPMS structures are generated analytically and voxelised by the
+  `geom/` scripts; nothing is downloaded.
+- **Raw output:** per-event `.root` ntuples land in `data/runs/` and are **gitignored** (large and
+  fully regenerable from the recorded seeds). All **reduced/derived** analysis outputs (the
+  `data/analysis/*.json` and `results/**` above) **are** committed and are sufficient to regenerate
+  every figure and table via the fast path.
+- **Reproducibility record:** the 200 + 500 MeV headline campaign was re-run fresh with
+  deterministic seeds (`sim/run_p7_repro.py`; see `results/phase0_repro/` and `DEVIATIONS.md`), so
+  every figure input regenerates from tracked artifacts.
+
+## Pinned environment
+
+Exact pins from `environment.yml` (conda-forge):
+
+| Package | Version |
+|---|---|
+| python | 3.12 |
+| geant4 | 11.3.2 |
+| numpy | 2.4.* |
+| scipy | 1.17.* |
+| matplotlib | 3.10.* |
+| uproot | 5.7.* |
+| awkward | 2.9.* |
+| scikit-image | 0.26.* |
+| trimesh | (latest on solve) |
+| pytest | (latest on solve) |
+| cmake | ≥ 3.16 |
+| clang | C++17 (macOS arm64: clang 18) |
+
+## How to cite
+
+- **Paper:** P. Gang, R. Mendiratta, P. Bharti, D. Punjabi, *Multiple Coulomb Scattering in
+  Lattice and Foam Detector Structures Beyond the Homogeneous-Slab Approximation*, Journal of
+  Instrumentation (JINST), forthcoming — **[VOLUME/PAGE — pending acceptance]**.
+- **Software and data:** archived on Zenodo — **[ZENODO CONCEPT DOI — pending deposit]**.
+
+See `CITATION.cff` for machine-readable citation metadata.
+
+## License
+
+- **Code** — MIT License (`LICENSE`).
+- **Data products** — Creative Commons Attribution 4.0 International, CC BY 4.0 (`LICENSE-data`).

@@ -8,58 +8,54 @@
 \section{Introduction}
 \label{sec:intro}
 
-Multiple Coulomb scattering (MCS) of charged particles is, to leading order, a
-Gaussian process. The central-limit theorem renders the projected kink-angle
-distribution Gaussian in its core, and the standard Highland
-parametrisation~\cite{highland1975,lynchdahl1991,pdg2024} captures
-its width through the traversed material thickness in radiation lengths.
+Multiple Coulomb scattering (MCS) of charged particles is, to leading order, a Gaussian
+process. The central-limit theorem renders the projected kink-angle distribution Gaussian in
+its core, and the standard Highland
+parametrisation~\cite{highland1975,lynchdahl1991,pdg2024} captures its width through the
+traversed material thickness in radiation lengths.
 % SOURCE (textbook): highland1975, lynchdahl1991, pdg2024
 Two-phase porous components, meaning the 3D-printed lattices and reticulated carbon
-foams~\cite{feher2024} used as low-mass mechanical
-supports~\cite{atlasibl2018,its3_2022} and the additively-manufactured
-active detector volumes now under development~\cite{hohlmann2013,weber2025,kose2024},
-are routinely treated, for scattering purposes, as a homogeneous slab of their
-mean areal density. This work asks when that homogenisation is valid for the
-angular-distribution shape, not merely its width, and finds it is
-exactly half-valid. The distribution width is geometry-blind at leading order.
-After normalising the width-equivalent fill by each run's realised mean path, all
+foams~\cite{feher2024} used as low-mass mechanical supports~\cite{atlasibl2018,its3_2022}
+and the additively-manufactured active detector volumes now under
+development~\cite{hohlmann2013,weber2025,kose2024}, are routinely treated, for scattering
+purposes, as a homogeneous slab of their mean areal density. This work asks when that
+homogenisation is valid for the angular-distribution shape, not merely its width, and finds
+it is exactly half-valid. The distribution width is geometry-blind at leading order. After
+normalising the width-equivalent fill by each run's realised mean path, all
 52 configurations close within $1.9\%$ (Result~1); the wider $7.9\%$
-nominal-control envelope is the independently measured as-built mean mismatch.
-Thus a width-based material-budget measurement or homogenised-slab transport model
-incurs no geometry-specific width bias once calibrated to the realised mean path.
-The shape is not protected. The porosity imprints an excess fourth cumulant
-$\Delta\kappa_4$ that a mean-density model cannot reproduce, governed by a universal,
-parameter-free law (Result~2) with quantitative cell-size validity boundaries.
-We present the width result as a protective result, the shape law
-and its boundaries as design rules, and the fourth cumulant itself as a
-microstructure-sensitive channel, with an explicit accounting of its cost.
+nominal-control envelope is the independently measured as-built mean mismatch. Thus a
+width-based material-budget measurement or homogenised-slab transport model incurs no
+geometry-specific width bias once calibrated to the realised mean path. The shape is not
+protected. The porosity imprints an excess fourth cumulant $\Delta\kappa_4$ that a
+mean-density model cannot reproduce, governed by a universal, parameter-free law (Result~2)
+with quantitative cell-size validity boundaries. We present the width result as a protective
+result, the shape law and its boundaries as design rules, and the fourth cumulant itself as
+a microstructure-sensitive channel, with an explicit accounting of its cost.
 
 The MCS distribution is known to be non-Gaussian in its tails from the heavy
-single-scattering (Rutherford) component, an interaction-level effect present already
-in a homogeneous medium~\cite{moliere1947,moliere1948,bethe1953,fruhwirth2001}.
+single-scattering (Rutherford) component, an interaction-level effect present already in a
+homogeneous medium~\cite{moliere1947,moliere1948,bethe1953,fruhwirth2001}.
 % SOURCE: moliere1947/1948, bethe1953, fruhwirth2001, pdg2024
-A distinct, geometry-induced non-Gaussianity arises when a structured target's
-pore scale is large enough that individual particles traverse different amounts of
-material. The spread in beam-direction material line-integral then imprints an excess in
-the fourth cumulant that a mean-density (homogeneous) model cannot reproduce. The
-central questions are the cell scale at which this geometric excess appears, how it
-scales with the structure, and where the homogeneous shape is recovered.
+A distinct, geometry-induced non-Gaussianity arises when a structured target's pore scale is
+large enough that individual particles traverse different amounts of material. The spread in
+beam-direction material line-integral then imprints an excess in the fourth cumulant that a
+mean-density (homogeneous) model cannot reproduce. The central questions are the cell scale
+at which this geometric excess appears, how it scales with the structure, and where the
+homogeneous shape is recovered.
 
-There is a close photon-side analogue. X-ray dark-field imaging reads
-sub-resolution microstructure and porosity from the small-angle-scattering signal.
-The classic von Nardroff relation ties angular broadening to the number of
-structures traversed, directional dark-field extends it to anisotropic
-texture~\cite{vonnardroff1926,pfeiffer2008,wang2015}, and quantitative dark-field
-theory maps the signal onto the material's autocorrelation function at a tunable
-correlation length~\cite{lynch2011,strobl2014}.
-That channel is built entirely on the second moment. For charged particles the
-second moment is already spent on areal density (Highland), so any sub-resolution
-texture information is forced into higher cumulants. Photons take texture from the
-second moment; charged particles must pay in the fourth. That single contrast frames
-the geometry-induced $\Delta\kappa_4$ as the charged-particle analogue of dark-field
-contrast, a channel sensitive to internal microstructure that the width channel is
-blind to at any statistics. We make the analogy precise
-(Section~\ref{sec:channel}) and quantify what it costs to read.
+There is a close photon-side analogue. X-ray dark-field imaging reads sub-resolution
+microstructure and porosity from the small-angle-scattering signal. The classic von Nardroff
+relation ties angular broadening to the number of structures traversed, directional
+dark-field extends it to anisotropic texture~\cite{vonnardroff1926,pfeiffer2008,wang2015},
+and quantitative dark-field theory maps the signal onto the material's autocorrelation
+function at a tunable correlation length~\cite{lynch2011,strobl2014}. That channel is built
+entirely on the second moment. For charged particles the second moment is already spent on
+areal density (Highland), so any sub-resolution texture information is forced into higher
+cumulants. Photons take texture from the second moment; charged particles must pay in the
+fourth. That single contrast frames the geometry-induced $\Delta\kappa_4$ as the
+charged-particle analogue of dark-field contrast, a channel sensitive to internal
+microstructure that the width channel is blind to at any statistics. We make the analogy
+precise (Section~\ref{sec:channel}) and quantify what it costs to read.
 
 With full Geant4 transport as the reference, we establish four results. First, a
 width-invariance result, confirmed directly with Geant4. The realised-path width
@@ -68,60 +64,54 @@ orientation (Section~\ref{sec:orientation}).
 % SOURCE: e2_results_combined.json + e2_results_m3_1000.json
 % (f_width/(tpla_mean/L) = 0.98095--1.00562 across 52 rows; nominal-fill
 % controls retain a 7.9% envelope from mean-material mismatch)
-Second, a universal, parameter-free shape law, likewise Geant4-confirmed. The
-geometry imprints $\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$, which closes on the measured
-path-length variance to one percent, scaling as
-$N_\mathrm{eff}^{-1}$ in an effective cell count
+Second, a universal, parameter-free shape law, likewise Geant4-confirmed. The geometry
+imprints $\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$, which closes on the measured path-length
+variance to one percent, scaling as $N_\mathrm{eff}^{-1}$ in an effective cell count
 $N_\mathrm{eff}=f(1-f)L^2/\mathrm{Var}(t)$ computable from the structure's chord
 autocovariance; the periodic-family pooled collapse exponent is $-0.93$, with the
-parameter-free $-1$ recovered in the measured-path closure ($k_\mathrm{eff}=1.00$) rather than
+parameter-free $-1$ recovered in the measured-path closure ($k_\mathrm{eff}=1.00$) rather
+than
 in the free slope. The free slope's residual shallowness is a small ($\sim\!5$--$7\%$),
 topology-ordered spread of the straight-chord $N_\mathrm{eff}$
 (Section~\ref{sec:slope_prefactor}), and the all-topology fit ($-0.92$) runs shallower still
 because the stochastic foam's realised path variance exceeds its straight-chord estimate at
 high fill.
 % SOURCE: e2_results.md / e2_results_combined.md; theory.tex derivation.
-Third, two validity boundaries in cell size. Below $c_\mathrm{break}$ the
-straight-chord approximation for $\mathrm{Var}(t)$ fails, Geant4-confirmed
-at \SI{100}{MeV}; a threshold-defined extrapolation of the validated
-transport tool places the Gaussian-shape recovery scale $c_\mathrm{homog}$ far
-below any printable or foam feature.
+Third, two validity boundaries in cell size. Below $c_\mathrm{break}$ the straight-chord
+approximation for $\mathrm{Var}(t)$ fails, Geant4-confirmed at \SI{100}{MeV}; a
+threshold-defined extrapolation of the validated transport tool places the Gaussian-shape
+recovery scale $c_\mathrm{homog}$ far below any printable or foam feature.
 % SOURCE: e0_break.json (Geant4-confirmed 100 MeV); homog_boundary.json
 % (threshold-defined crossings extrapolated below the 5 um sweep floor).
-Finally, we quantify the consequences: what the homogeneous-slab approximation costs
-a real track reconstruction (Section~\ref{sec:impact}), and what it would cost to read
-the fourth-cumulant channel as a microstructure probe (Section~\ref{sec:channel}).
-Throughout, we state for each quantitative claim whether it is confirmed directly
-with Geant4, predicted by the validated transport tool, or shown as a consistency
-check only; Table~\ref{tab:tiers} collects the claims and their evidence.
+Finally, we quantify the consequences: what the homogeneous-slab approximation costs a real
+track reconstruction (Section~\ref{sec:impact}), and what it would cost to read the
+fourth-cumulant channel as a microstructure probe (Section~\ref{sec:channel}). Throughout,
+we state for each quantitative claim whether it is confirmed directly with Geant4, predicted
+by the validated transport tool, or shown as a consistency check only; Table~\ref{tab:tiers}
+collects the claims and their evidence.
 
-This work sits alongside several adjacent literatures. The scattering-based
-imaging of detector material budget operates in the width
-channel, where the RMS scattering angle of a beam through a structured module yields its
-fractional radiation length, the high-resolution-telescope radiation-length-imaging method
-introduced by Stolzenberg et al.~\cite{stolzenberg2017} and applied in the ATLAS ITk and
-CMS Phase-2 measurements via positron
-MCS~\cite{koch2024,cmstracker2024,poley2021,jansen2018,arling2022}.
+This work sits alongside several adjacent literatures. The scattering-based imaging of
+detector material budget operates in the width channel, where the RMS scattering angle of a
+beam through a structured module yields its fractional radiation length, the
+high-resolution-telescope radiation-length-imaging method introduced by Stolzenberg et
+al.~\cite{stolzenberg2017} and applied in the ATLAS ITk and CMS Phase-2 measurements via
+positron MCS~\cite{koch2024,cmstracker2024,poley2021,jansen2018,arling2022}.
 Our Result~1 (the width is geometry-blind to within $1.9\%$ after the
-realised-path correction;
-Figure~\ref{fig:width_invariance}) is precisely what makes those measurements safe on
-structured modules, and what separates the fourth-moment channel proposed here from
-the established width channel.
-The transport of charged particles through binary stochastic (Markovian) media has been
-developed in the nuclear-engineering literature, including the transit-length (chord)
+realised-path correction; Figure~\ref{fig:width_invariance}) is precisely what makes those
+measurements safe on structured modules, and what separates the fourth-moment channel
+proposed here from the established width channel. The transport of charged particles through
+binary stochastic (Markovian) media has been developed in the nuclear-engineering
+literature, including the transit-length (chord)
 distribution~\cite{kiedrowski2024,larmier2018cls,larmier2018pbs,adams1989} and the
 angular-deflection distribution for condensed-history electron
-transport~\cite{vu2021angular}.
-That framework is defined for purely stochastic (Markovian) media and therefore does not
-address the periodic-vs-stochastic cell-independence dichotomy central here; the
-transit-length result supplies the path-length distribution our $N_\mathrm{eff}$ law
-consumes.
-Effective-medium and homogenisation-breakdown criteria for stochastic media exist for
-scalar radiative and neutron transport (opacity, reaction rate, beam
-moments)~\cite{gao2024,levermore1986,su1996}, a different transported quantity than
-the MCS angular
-distribution. Proton computed tomography works with the non-Gaussian scattering and
-energy-loss distributions of continuous heterogeneous material and uses the scattering
+transport~\cite{vu2021angular}. That framework is defined for purely stochastic (Markovian)
+media and therefore does not address the periodic-vs-stochastic cell-independence dichotomy
+central here; the transit-length result supplies the path-length distribution our
+$N_\mathrm{eff}$ law consumes. Effective-medium and homogenisation-breakdown criteria for
+stochastic media exist for scalar radiative and neutron transport (opacity, reaction rate,
+beam moments)~\cite{gao2024,levermore1986,su1996}, a different transported quantity than the
+MCS angular distribution. Proton computed tomography works with the non-Gaussian scattering
+and energy-loss distributions of continuous heterogeneous material and uses the scattering
 signal itself for reconstruction~\cite{krah2020}; that non-Gaussianity arises from nuclear
 and single-scattering tails in bulk material, distinct from the porosity-induced geometric
 excess studied here.
@@ -129,41 +119,42 @@ excess studied here.
 The closest existing \emph{experimental} analogue to the line-integral-variance mechanism
 developed here lies in the proton-therapy literature on porous and heterogeneous media.
 Bragg-peak degradation in lung-equivalent and porous materials is driven by the variance of
-the traversed material line integral---the same $\mathrm{Var}(t)$ that sets the excess kurtosis
-here---and it has been measured directly: Sawakuchi et al.~\cite{sawakuchi2008} relate the
-distal fall-off to density heterogeneities and multiple Coulomb and nuclear scattering, Titt et
-al.~\cite{titt2015} attribute depth-dose degradation to lung microstructure, and Ringb{\ae}k et
-al.~\cite{ringbaek2017} define a \emph{modulation power} for porous materials---applied to
-lung-tissue Bragg-peak degradation in patients by Baumann et al.~\cite{baumann2019}. That work
-is measurement-based where ours is simulation-only, and it reads the \emph{energy-loss} channel
-(the longitudinal straggling of the Bragg peak) rather than the angular-kurtosis channel
-developed here. Modulation power and the angular excess fourth cumulant $\Delta\kappa_4$ are
-related but distinct observables---an energy-loss moment against an angular fourth cumulant---so
-this is not a prior confirmation of the specific $N_\mathrm{eff}$/$\Delta\kappa_4$ formalism.
-It is, rather, direct evidence that the underlying $\mathrm{Var}(t)$ line-integral mechanism is
-physically real and already measured in an adjacent channel, and a natural cross-validation
-opportunity for the angular channel proposed here.
+the traversed material line integral---the same $\mathrm{Var}(t)$ that sets the excess
+kurtosis here---and it has been measured directly: Sawakuchi et al.~\cite{sawakuchi2008}
+relate the distal fall-off to density heterogeneities and multiple Coulomb and nuclear
+scattering, Titt et al.~\cite{titt2015} attribute depth-dose degradation to lung
+microstructure, and Ringb{\ae}k et al.~\cite{ringbaek2017} define a \emph{modulation power}
+for porous materials---applied to lung-tissue Bragg-peak degradation in patients by Baumann
+et al.~\cite{baumann2019}. That work is measurement-based where ours is simulation-only, and
+it reads the \emph{energy-loss} channel (the longitudinal straggling of the Bragg peak)
+rather than the angular-kurtosis channel developed here. Modulation power and the angular
+excess fourth cumulant $\Delta\kappa_4$ are related but distinct observables---an
+energy-loss moment against an angular fourth cumulant---so this is not a prior confirmation
+of the specific $N_\mathrm{eff}$/$\Delta\kappa_4$ formalism. It is, rather, direct evidence
+that the underlying $\mathrm{Var}(t)$ line-integral mechanism is physically real and already
+measured in an adjacent channel, and a natural cross-validation opportunity for the angular
+channel proposed here.
 
 Two recent muon-tomography works are the closest adjacent uses of scattering-angle
 statistics. Yu et al.~\cite{yu2024mst} reconstruct with a ``big-voxel and angle-capping''
-scheme that treats long-tail scattering events as noise to be capped; part of that
-``noise'' is precisely the geometry signal read here. Yu et al.~\cite{yu2025momentum} use
-the angular-distribution kurtosis $K=\mathbb{E}[\theta^4]/\mathbb{E}[\theta^2]^2$ as an
-image-quality metric and minimise it via a per-muon momentum correction; their
-kurtosis is a Gaussian scale mixture over the cosmic-ray momentum spread (mixing
-variable $1/p^2$; their monoenergetic floor $K=2$ is for the space angle, whose Gaussian
-value is $2$, against $3$ for the projected angle used here). The underlying mechanism,
-kurtosis from a Gaussian mixture over a spread mixing variable, is the same,
-but the mixing variable (momentum against geometric line integral) and the role (a nuisance
-to suppress against a signal to read) are opposite. The microstructure statistics we use,
-the two-point function and the chord-length distribution, are standard in the theory of
-random heterogeneous materials~\cite{torquato2002}.
+scheme that treats long-tail scattering events as noise to be capped; part of that ``noise''
+is precisely the geometry signal read here. Yu et al.~\cite{yu2025momentum} use the
+angular-distribution kurtosis $K=\mathbb{E}[\theta^4]/\mathbb{E}[\theta^2]^2$ as an
+image-quality metric and minimise it via a per-muon momentum correction; their kurtosis is a
+Gaussian scale mixture over the cosmic-ray momentum spread (mixing variable $1/p^2$; their
+monoenergetic floor $K=2$ is for the space angle, whose Gaussian value is $2$, against $3$
+for the projected angle used here). The underlying mechanism, kurtosis from a Gaussian
+mixture over a spread mixing variable, is the same, but the mixing variable (momentum
+against geometric line integral) and the role (a nuisance to suppress against a signal to
+read) are opposite. The microstructure statistics we use, the two-point function and the
+chord-length distribution, are standard in the theory of random heterogeneous
+materials~\cite{torquato2002}.
 
 % [USER INPUT (optional): a 1--2 sentence statement of the paper's claimed contribution in the
 %  user's own words. Must NOT assert primacy --- NOVELTY-VU closed by decision, no "first" claim.]
 
-The paper is organised as follows. Section~\ref{sec:theory} derives the
-scale-mixture theory; Sections~\ref{sec:targets} and~\ref{sec:sim} describe the
-targets, the geometry metrology, and the simulation framework; the results,
-their consequences for track reconstruction, the cost of the fourth-cumulant
-channel, and the discussion follow in Sections~\ref{sec:results}--\ref{sec:discussion}.
+The paper is organised as follows. Section~\ref{sec:theory} derives the scale-mixture
+theory; Sections~\ref{sec:targets} and~\ref{sec:sim} describe the targets, the geometry
+metrology, and the simulation framework; the results, their consequences for track
+reconstruction, the cost of the fourth-cumulant channel, and the discussion follow in
+Sections~\ref{sec:results}--\ref{sec:discussion}.

@@ -9,30 +9,30 @@
 For thin two-phase targets in the small-angle regime, the projected multiple-Coulomb
 scattering kink-angle distribution depends on geometry only through the distribution of
 beam-direction material line-integrals. We showed, with full Geant4 transport as the
-reference, that the distribution width is geometry-blind (Result~1): the
-width-equivalent material fraction agrees with the realised mean path to within
+reference, that the distribution width is geometry-blind (Result~1): the width-equivalent
+material fraction agrees with the realised mean path to within
 $1.9\%$ across all 52 configurations, a self-consistency within one Geant4 model rather
 than an external calibration. The wider $7.9\%$ nominal-control envelope is the
 independently measured mean-material mismatch, and is the operative width bias for any
-transport model or design that assumes the nominal rather than the realised fill. Meanwhile, the
-shape acquires a geometry-induced excess fourth cumulant
+transport model or design that assumes the nominal rather than the realised fill. Meanwhile,
+the shape acquires a geometry-induced excess fourth cumulant
 $\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$, confirmed to close on the measured path-length
 variance to one percent ($k_\mathrm{eff}=1.00\pm0.01$) and to collapse onto the
 parameter-free law $\Delta\kappa_4\propto N_\mathrm{eff}^{-1}$ (periodic-family pooled
-exponent $-0.932\,[-0.992,-0.872]$, with the parameter-free $-1$ recovered in the measured-path
-closure $k_\mathrm{eff}=1.00\pm0.01$ rather than in the free slope---whose residual shallowness
-is a small straight-chord-$N_\mathrm{eff}$ topology-prefactor spread---and the all-topology
-pooled fit, $-0.916\,[-0.953,-0.880]$, shallower still because the stochastic foam's realised
-path variance exceeds its straight-chord estimate at high fill), energy-universal across
-200--\SI{1000}{MeV}, with no exponent shift resolvable between multiple-scattering models at
-the present statistical power. A
-threshold-defined transport extrapolation places homogeneous Gaussian-shape
-recovery at a cell scale $c_\mathrm{homog}\!\lesssim\!\SI{1}{\micro\metre}$,
-far below printable and detector-foam pore scales, so such components carry a
-structure-induced non-Gaussian angular tail across the practical proton-momentum range:
-Geant4-confirmed at a \SI{0.2}{mm} foam-scale cell for the rectilinear strut lattice
-($\gamma_2=1.97$). The smooth-TPMS foam-scale behaviour is transport-predicted; that
-tool is validated for the TPMS at the \SI{2.5}{mm} cell, not directly at
+exponent $-0.932\,[-0.992,-0.872]$, with the parameter-free $-1$ recovered in the
+measured-path closure $k_\mathrm{eff}=1.00\pm0.01$ rather than in the free slope---whose
+residual shallowness is a small straight-chord-$N_\mathrm{eff}$ topology-prefactor
+spread---and the all-topology pooled fit, $-0.916\,[-0.953,-0.880]$, shallower still because
+the stochastic foam's realised path variance exceeds its straight-chord estimate at high
+fill), energy-universal across 200--\SI{1000}{MeV}, with no exponent shift resolvable
+between multiple-scattering models at the present statistical power. A threshold-defined
+transport extrapolation places homogeneous Gaussian-shape recovery at a cell scale
+$c_\mathrm{homog}\!\lesssim\!\SI{1}{\micro\metre}$, far below printable and detector-foam
+pore scales, so such components carry a structure-induced non-Gaussian angular tail across
+the practical proton-momentum range: Geant4-confirmed at a \SI{0.2}{mm} foam-scale cell for
+the rectilinear strut lattice ($\gamma_2=1.97$). The smooth-TPMS foam-scale behaviour is
+transport-predicted; that tool is validated for the TPMS at the \SI{2.5}{mm} cell, not
+directly at
 \SI{0.2}{mm}. This concerns the angular-distribution shape only; the width-based
 material-budget channel is unaffected.
 
@@ -41,8 +41,8 @@ material-budget channel is unaffected.
 
 A shape (fourth-moment) channel through printed lattices or detector foam is statistically
 costlier than the established width channel ($\sim\!10^3\!-\!10^4\times$ more protons), but
-remains feasible in seconds-to-minutes of proton-CT-class beam (Section~\ref{sec:afford}). The
-framework is simulation-validated against Geant4; a beam measurement is the natural next
+remains feasible in seconds-to-minutes of proton-CT-class beam (Section~\ref{sec:afford}).
+The framework is simulation-validated against Geant4; a beam measurement is the natural next
 step. Because the law $\gamma_2(f,N_\mathrm{eff})$ is a closed-form, differentiable map from
 microstructure to observable, it can enter end-to-end differentiable detector-design
 pipelines directly, with no learned surrogate~\cite{strong2024}.

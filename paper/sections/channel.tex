@@ -11,20 +11,20 @@
 X-ray dark-field contrast reads sub-resolution microstructure from second-moment angular
 broadening. The charged-particle case is dual: Highland already spends the second moment on
 areal density, so sub-resolution texture is forced into the fourth cumulant, and the law
-$\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$ makes the mapping explicit. $\mathrm{Var}(t)$,
-the beam-direction line-integral variance, is a functional of the structure's chord
-autocovariance $\Gamma(u)$, the direct counterpart of quantitative dark-field
-theory's mapping of the second-moment signal onto the sample autocorrelation
-function~\cite{lynch2011,strobl2014}. The channel therefore carries exactly the information the width
-channel cannot: at fixed areal density (fixed $\kappa_2$), $\Delta\kappa_4$ still resolves
-the porosity scale through $N_\mathrm{eff}$. This section quantifies what reading that
-channel costs and what it can and cannot identify.
+$\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$ makes the mapping explicit. $\mathrm{Var}(t)$, the
+beam-direction line-integral variance, is a functional of the structure's chord
+autocovariance $\Gamma(u)$, the direct counterpart of quantitative dark-field theory's
+mapping of the second-moment signal onto the sample autocorrelation
+function~\cite{lynch2011,strobl2014}. The channel therefore carries exactly the information
+the width channel cannot: at fixed areal density (fixed $\kappa_2$), $\Delta\kappa_4$ still
+resolves the porosity scale through $N_\mathrm{eff}$. This section quantifies what reading
+that channel costs and what it can and cannot identify.
 
 \subsection{Statistical cost and beam time}
 \label{sec:afford}
 The geometry signal is a small deconvolved fourth cumulant, so its statistical cost is set
-by the signal size. Scaling the simulated campaign $\Delta\kappa_4$ fractional
-confidence interval by the moment-estimator law (standard error $\propto 1/\sqrt{N}$), a
+by the signal size. Scaling the simulated campaign $\Delta\kappa_4$ fractional confidence
+interval by the moment-estimator law (standard error $\propto 1/\sqrt{N}$), a
 printable-relevant configuration (rectilinear or gyroid, $N_\mathrm{eff}\sim\!2\!-\!4$)
 resolves the deconvolved $\Delta\kappa_4$ to $10\%$ in $\sim\!3\!-\!9\times10^6$ protons,
 and the hardest \emph{resolved} stochastic case---the fitted Voronoi points at
@@ -38,8 +38,8 @@ $\sim\!5\!-\!8\times10^7$ (Figure~\ref{fig:affordability}).
 At a verified single-proton rate of $\SI{1}{MHz}$, the sustained acquisition rate of a
 phase-II proton-CT scanner at $\sim\!\SI{200}{MeV}$ through a silicon-strip tracker, where a
 full CT scan completes in $\le\!\SI{6}{min}$~\cite{johnson2017}, this is
-$\lesssim\!\SI{10}{s}$ of beam for the printable configurations and $\sim\!\SI{1}{min}$ for the
-hardest resolved stochastic case.
+$\lesssim\!\SI{10}{s}$ of beam for the printable configurations and $\sim\!\SI{1}{min}$ for
+the hardest resolved stochastic case.
 % SOURCE: e3_affordability.md flux anchor (johnson2017, >1 MHz).
 
 The shape channel is more expensive than the established width (Highland) channel. To reach
@@ -51,8 +51,8 @@ stochastic case. The penalty is the product of a moment-order factor
 factor: the geometry $\Delta\kappa_4$ is a small excess on a large intrinsic floor.
 % SOURCE: e3_affordability.md (cost-ratio table + decomposition)
 The claim is therefore feasibility, not cheapness: the shape channel is resolvable in
-seconds-to-minutes of proton-CT-class beam because the width channel is so cheap.
-We report no beam measurement here (Section~\ref{sec:limitations}).
+seconds-to-minutes of proton-CT-class beam because the width channel is so cheap. We report
+no beam measurement here (Section~\ref{sec:limitations}).
 % INTEGRITY: simulation-only; no measured beam-time. [USER INPUT NEEDED: a target facility /
 %  test-beam line, if the user wants the affordability tied to a concrete proposal.]
 
@@ -82,10 +82,10 @@ We report no beam measurement here (Section~\ref{sec:limitations}).
 \label{sec:dilution}
 Beyond statistics, two structural limits bound what the channel can read.
 \emph{Identifiability.} By the paper's own universality law, the second and fourth
-cumulants fix $fL$ and $N_\mathrm{eff}$ but not the topology class: two structures
-with the same $(fL, N_\mathrm{eff})$ are indistinguishable at the level of $\kappa_2$ and
-$\kappa_4$ (higher cumulants resolve higher moments of $p(t)$ in principle, at rapidly
-growing statistical cost). The channel reads a scale, not a shape catalogue.
+cumulants fix $fL$ and $N_\mathrm{eff}$ but not the topology class: two structures with the
+same $(fL, N_\mathrm{eff})$ are indistinguishable at the level of $\kappa_2$ and $\kappa_4$
+(higher cumulants resolve higher moments of $p(t)$ in principle, at rapidly growing
+statistical cost). The channel reads a scale, not a shape catalogue.
 \emph{Dilution.} When the structured element is only part of the traversed material, its
 kurtosis is diluted by the surrounding solid: the composite excess kurtosis obeys
 \begin{equation}
@@ -116,12 +116,11 @@ cleanest and the natural setting for a first demonstration.
 \label{sec:metrology}
 Because $\kappa_2=a\langle t\rangle$ and $\Delta\kappa_4=3a^2\mathrm{Var}(t)$ determine
 $(f,N_\mathrm{eff})$ bijectively given $(a,L)$, the two cumulants recover
-$(f,N_\mathrm{eff})$ model-free: there is no mixing-density model to bias the
-estimate. We run a
-pseudo-experiment on the anchored, seeded rectilinear $f=0.30$ run at \SI{200}{MeV}:
+$(f,N_\mathrm{eff})$ model-free: there is no mixing-density model to bias the estimate. We
+run a pseudo-experiment on the anchored, seeded rectilinear $f=0.30$ run at \SI{200}{MeV}:
 at each sample size $N$ we draw bootstrap resamples of $N$ protons and read off the
-posterior width of
-$(f,N_\mathrm{eff})$; the point estimates recover the as-built values to within about
+posterior width of $(f,N_\mathrm{eff})$; the point estimates recover the as-built values to
+within about
 $1.6\sigma$---$f=0.296$ against the as-built $0.300$ (a $\sim\!1.3\%$ low estimate at the quoted
 $0.8\%$ precision), and $N_\mathrm{eff}=2.12$ against the ray-traced $2.08$.
 % SOURCE: analysis/n3_bayes.py -> results/N3/posterior.json (rect f0.30 @200, P7 seeded
@@ -132,12 +131,14 @@ The two channels separate cleanly (Figure~\ref{fig:affordability}b): $f$, the wi
 (second-moment)
 observable, is recovered to $0.8\%$ already at $N=10^5$, while $N_\mathrm{eff}$, the
 fourth-cumulant observable, is recovered to $14\%$ at $N=10^5$ and $2.6\%$ at the full-run
-$3\times10^6$, with the bootstrap widths following the $1/\sqrt{N}$ sampling law; extrapolating
+$3\times10^6$, with the bootstrap widths following the $1/\sqrt{N}$ sampling law;
+extrapolating
 to $N=10^7$ gives $1.4\%$. The recovered $N_\mathrm{eff}$ is the angular-effective value---the
-geometric one up to the calibrated prefactor of Section~\ref{sec:collapse}---so this is the same
-fourth-moment statistic as the beam-time cost of Section~\ref{sec:afford}, here read as a
-$1\sigma$ parameter width rather than a $\Delta\kappa_4$ interval: the microstructure scale
-$N_\mathrm{eff}$ is metrologically accessible, at the fourth-moment proton cost quoted there.
+geometric one up to the calibrated prefactor of Section~\ref{sec:collapse}---so this is the
+same fourth-moment statistic as the beam-time cost of Section~\ref{sec:afford}, here read as
+a $1\sigma$ parameter width rather than a $\Delta\kappa_4$ interval: the microstructure
+scale $N_\mathrm{eff}$ is metrologically accessible, at the fourth-moment proton cost quoted
+there.
 
 \subsection{Summary of claims and their evidence}
 Each quantitative claim in this paper rests on one of three evidence levels: confirmed

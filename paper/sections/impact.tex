@@ -5,46 +5,44 @@
 \section{Impact on track reconstruction}
 \label{sec:impact}
 
-The width-invariance result (Result~1) guarantees that a reconstruction using the
-correct scattering width is unbiased on structured material. This section quantifies
-what happens when the reconstruction uses the homogeneous model's scattering law,
-the deliberate model error made by every homogenised-slab Geant4 description and every
-Highland-based process-noise term, through a structured target whose true angular
-distribution carries the geometry-induced excess kurtosis.
+The width-invariance result (Result~1) guarantees that a reconstruction using the correct
+scattering width is unbiased on structured material. This section quantifies what happens
+when the reconstruction uses the homogeneous model's scattering law, the deliberate model
+error made by every homogenised-slab Geant4 description and every Highland-based
+process-noise term, through a structured target whose true angular distribution carries the
+geometry-induced excess kurtosis.
 
-We propagate $5\times10^6$ protons per configuration through a six-plane telescope
-(planes at $z=\pm\{100,200,300\}$~mm, the geometry of the EUDET-family beam
-telescopes~\cite{jansen2018datura,ahlburg2020,bisanz2020}) straddling a
-rectilinear-lattice, gyroid, and
-matched-solid target (fill $f=0.30$, depth $L=\SI{10}{mm}$, \SI{2.5}{mm} campaign cell, mean
-material $\langle t\rangle=fL=\SI{3}{mm}$; \SI{200}{} and \SI{1000}{MeV}), with a target-out
-(empty-frame) run for subtraction. A Gaussian hit resolution $\sigma_\mathrm{hit}=\SI{5}{\micro\metre}$
-is applied at analysis. Reconstruction uses a broken-line, Kalman-equivalent
-fit~\cite{fruhwirth1987,blobel2006} whose
-multiple-scattering process-noise variance is the homogeneous Highland
-$\theta_0^2(fL)$, with standard quality cuts ($\chi^2$ $p$-value $>0.01$; iterative
-$3\sigma$ hit-outlier rejection). All numbers are structured-vs-matched-slab, with
-$\ge\!2000$-resample bootstrap errors (Table~\ref{tab:impact}).
+We propagate $5\times10^6$ protons per configuration through a six-plane telescope (planes
+at $z=\pm\{100,200,300\}$~mm, the geometry of the EUDET-family beam
+telescopes~\cite{jansen2018datura,ahlburg2020,bisanz2020}) straddling a rectilinear-lattice,
+gyroid, and matched-solid target (fill $f=0.30$, depth $L=\SI{10}{mm}$, \SI{2.5}{mm}
+campaign cell, mean material $\langle t\rangle=fL=\SI{3}{mm}$; \SI{200}{} and
+\SI{1000}{MeV}), with a target-out (empty-frame) run for subtraction. A Gaussian hit
+resolution $\sigma_\mathrm{hit}=\SI{5}{\micro\metre}$ is applied at analysis. Reconstruction
+uses a broken-line, Kalman-equivalent fit~\cite{fruhwirth1987,blobel2006} whose
+multiple-scattering process-noise variance is the homogeneous Highland $\theta_0^2(fL)$,
+with standard quality cuts ($\chi^2$ $p$-value $>0.01$; iterative $3\sigma$ hit-outlier
+rejection). All numbers are structured-vs-matched-slab, with $\ge\!2000$-resample bootstrap
+errors (Table~\ref{tab:impact}).
 % SOURCE: results/M1/{T3_impact.md, M1_results.json}; configs/M1.yaml; ANALYSIS_PLAN M1.
 
 \emph{The width is unchanged.} The reconstructed-kink second cumulant of the structured
 target equals the matched slab's to $\le\!0.4\%$ ($\sigma$-ratio $0.996$--$1.001$ at 200
-and \SI{1000}{MeV}): Result~1, now confirmed on the reconstructed kink, not just
-truth. \emph{The tail is changed.} At fixed $\sigma$, the structured target carries a
-several-ten-percent excess of large-angle kinks: the fraction $P(|\theta_\mathrm{kink}|>3\sigma)$
+and \SI{1000}{MeV}): Result~1, now confirmed on the reconstructed kink, not just truth.
+\emph{The tail is changed.} At fixed $\sigma$, the structured target carries a
+several-ten-percent excess of large-angle kinks: the fraction
+$P(|\theta_\mathrm{kink}|>3\sigma)$
 rises from the matched slab's $1.2\%$ to $1.9\%$ (rectilinear, $1.7\times$) and $1.5\%$
 (gyroid, $1.3\times$) at \SI{200}{MeV}, and by factors $1.6$ and $1.3$ at \SI{1000}{MeV}
 (Figure~\ref{fig:impact}). The structured distribution also
 carries a narrow central component: $34\%$ of the rectilinear protons traverse pure
-void channels ($t=0$) and scatter only in the telescope, a
-population whose weight the homogeneous model spreads into the core (the $t=0$ void spike
-appears in the $p(t)$ distributions of Figure~\ref{fig:pt}, shown there for the $f=0.40$
-campaign fill).
+void channels ($t=0$) and scatter only in the telescope, a population whose weight the
+homogeneous model spreads into the core (the $t=0$ void spike appears in the $p(t)$
+distributions of Figure~\ref{fig:pt}, shown there for the $f=0.40$ campaign fill).
 % SOURCE: results/M1/f6_hist.json (p_void = 0.342, rectilinear f=0.30 M1 target; fig:pt is
 %   the f=0.40 campaign p(t), a distinct config -- pointer scoped accordingly per referee M4)
-This tail excess is a correction, not an
-inflation: the single-scattering tail is a large common baseline, so the geometry adds tens
-of percent, not orders of magnitude.
+This tail excess is a correction, not an inflation: the single-scattering tail is a large
+common baseline, so the geometry adds tens of percent, not orders of magnitude.
 
 \emph{The excess carries a measurable analysis cost.} At the frozen quality cuts the
 structured target loses
@@ -55,10 +53,9 @@ shrinks, to $1.4\times$ and $1.2\times$ at \SI{1000}{MeV}). A downstream-only
 impact-parameter proxy, extrapolated to $z=\SI{-400}{mm}$, shows a $3.5\times$ (rectilinear)
 and $2.0\times$ (gyroid) excess $>\!3\sigma$ tail at \SI{200}{MeV}. The fit pulls are
 statistically indistinguishable between the structured targets and the matched slab
-(tail-robust pull width $\approx\!0.7$ for both, and structured/slab ratios of the
-$>\!3$ pull fraction between $0.84$ and $1.02$), so the effect is a genuine excess
-of physically real kinks that the homogeneous process-noise model under-weights, not a fit
-pathology.
+(tail-robust pull width $\approx\!0.7$ for both, and structured/slab ratios of the $>\!3$
+pull fraction between $0.84$ and $1.02$), so the effect is a genuine excess of physically
+real kinks that the homogeneous process-noise model under-weights, not a fit pathology.
 % SOURCE: results/M1/M1_results.json (pull_core 0.69-0.75 both targets;
 %   pull_tail3_ratio 0.84-1.02)
 
@@ -67,10 +64,10 @@ telescope contributes its own fourth cumulant, but this is target-independent: t
 target-in/target-out subtraction removes it (the empty-frame Si $\kappa_4$ is $\sim\!12\%$
 of the raw structured value and cancels), confirming the cumulant-additivity argument of
 Section~\ref{sec:sim}. Nuclear-inelastic interactions remove protons from the six-plane
-acceptance rather than producing reconstructable kinks, and they do so at the same rate
-for the structured target and its areal-density-matched slab (the differential survival
-is second order in $t/\lambda_\mathrm{int}$ and negligible at these thicknesses), so
-inelastic losses cancel in every quoted ratio.
+acceptance rather than producing reconstructable kinks, and they do so at the same rate for
+the structured target and its areal-density-matched slab (the differential survival is
+second order in $t/\lambda_\mathrm{int}$ and negligible at these thicknesses), so inelastic
+losses cancel in every quoted ratio.
 
 \begin{figure}[t]
   \centering
