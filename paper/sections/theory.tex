@@ -66,7 +66,7 @@ The Highland scattering power is encoded in
 \end{equation}
 the projected-angle variance accumulated per unit equivalent solid thickness,
 with units $\mathrm{angle}^2/\mathrm{length}$ (here $\beta c p \equiv \beta\,(pc)$
-is an energy and $z_{\mathrm p}$ the projectile charge number ($z_{\mathrm p}=1$ for protons)). The slowly varying Highland
+is the momentum--velocity product $pv$, of energy dimension, and $z_{\mathrm p}$ the projectile charge number ($z_{\mathrm p}=1$ for protons)). The slowly varying Highland
 logarithmic factor $[1+0.038\ln(t z_{\mathrm p}^2/(X_0\beta^2))]$ is an $O(1)$ correction
 absorbed into a local $a(t)$; we treat $a$ as constant to leading order and carry
 its weak $t$-dependence as a higher-order correction
@@ -103,7 +103,7 @@ $p(t)$-weighted sum of narrow and wide Gaussians is peaked with heavy shoulders
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig_mechanism.pdf}
+  \includegraphics[width=0.82\linewidth]{fig_mechanism.pdf}
   \caption{The scale-mixture mechanism (schematic; illustrative values).
   (a) Three straight chords cross a two-phase target. Thick coloured portions mark
   solid intersections; thin portions cross void. The bars give the same discrete
@@ -286,6 +286,28 @@ and hence
   \label{eq:neffasymp}
 \end{equation}
 
+\emph{Markovian (exponential-chord) limit.} A concrete point of contact with the
+binary-stochastic-media transport literature is the Markovian case, whose transit-length
+(chord) statistics are developed in
+Refs.~\cite{kiedrowski2024,larmier2018cls}. There the indicator autocovariance is
+exponential, $\Gamma(u)=f(1-f)\,e^{-u/\lambda_c}$, with correlation length $\lambda_c$ fixed by
+the two phases' mean chords ($\lambda_c^{-1}=\langle\ell_1\rangle^{-1}+\langle\ell_2\rangle^{-1}$).
+Equation~\eqref{eq:lint} then gives $\lint=\lambda_c$ exactly, and Eq.~\eqref{eq:vartri}
+integrates in closed form,
+\begin{equation}
+  \mathrm{Var}(t)=2f(1-f)\bigl[\lambda_c L-\lambda_c^2\bigl(1-e^{-L/\lambda_c}\bigr)\bigr]
+  \;\xrightarrow[L\gg\lambda_c]{}\; 2f(1-f)\lambda_c L,
+  \label{eq:varmarkov}
+\end{equation}
+so $\Neff=L/(2\lambda_c)$ and $\Delta\kappa_4=6a^2 f(1-f)\lambda_c L$: our effective cell count
+reduces to the Markovian correlation length, the very chord statistic the transit-length
+distribution describes. This establishes the structural correspondence---the same chord
+correlation length sets both our $\Neff$ kurtosis and the Markovian transit-length
+moments---and identifies the natural bridge to the companion angular-deflection
+treatment~\cite{vu2021angular}. A term-by-term comparison of the two frameworks'
+Markovian-limit angular fourth cumulant is left to future work; we claim only the reduction
+above, which follows from our own Eqs.~\eqref{eq:lint}--\eqref{eq:neffasymp}.
+
 \medskip\noindent\textbf{Result~2 ($\Neff$ shape law).}
 \emph{The geometry-induced excess fourth cumulant is
 $\Delta\kappa_4=3a^2\,\mathrm{Var}(t)$, equivalently
@@ -297,8 +319,8 @@ two distinct tests. First, comparing angular $\Delta\kappa_4$ with the measured
 per-proton $\mathrm{Var}(t_\mathrm{pla})$ tests the Gaussian scale-mixture law
 itself. Second, replacing that variance by the straight-chord autocovariance
 prediction tests the geometric reduction to $\Neff$. We report their closure
-ratios $k_\mathrm{eff}$ and $C\,\Neff$, respectively, without identifying them
-(Section~\ref{sec:collapse}).}
+ratios $k_\mathrm{eff}$ and $C\,\Neff$ separately, keeping the two tests distinct rather than
+conflating them (Section~\ref{sec:collapse}).}
 \medskip
 
 % ---------------------------------------------------------------------

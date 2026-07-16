@@ -42,3 +42,21 @@ holds the full comparison. Reviewer call: accept the honest ~1% statement, or ti
 polynomial-only (<0.5%) result if the spline is deemed an inappropriate floor model.
 
 (Further flags, if any compute/analysis case turns out genuinely undefined, are appended below.)
+
+## FLAG 3 — e3_affordability ratio-table regen pending (referee M2 re-anchor)
+The §7 cost was re-anchored off the EXCLUDED voronoi f30 onto the FITTED f40-f50 (referee M2).
+Beam-time (~5-8e7 to 10%) and fig_affordability are re-anchored from committed combined-JSON data.
+The e3_affordability.md RATIO table's voronoi rows still carry the f30 .root-derived width-channel
+CIs (cif_theta0/cif_k4raw); refresh by running analysis/e3_affordability.py (REP updated to fitted
+voronoi) on the compute box where the .root files live. Text ratio ~10^5x uses the signal-independent
+cif_theta0 and is correct.
+
+## FLAG 4 — author e-mail domain + school-name spelling need author confirmation (referee Task-4)
+Do NOT guess-fix; the author must confirm. Two internal inconsistencies for the two Jayshree
+Perliwal International School co-authors (paper/main.tex:40-47):
+- **E-mail domain mismatch:** P. Bharti = pbharti@jpisschool.com (double 's'); D. Punjabi =
+  dpunjabi@jpischool.com (single 's', as supplied by the author). Same school, two spellings ---
+  one is a typo. Author must state the correct domain; then align both.
+- **School-name spelling:** manuscript uses "Jayshree Perliwal International School"; a referee
+  flagged "Periwal" vs "Perliwal". Author must confirm the correct spelling.
+Left as-is in the manuscript pending author input (both wrappers + docs/ZENODO.md carry the same).

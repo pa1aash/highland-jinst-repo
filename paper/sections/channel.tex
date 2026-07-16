@@ -27,21 +27,25 @@ by the signal size. Scaling the simulated campaign $\Delta\kappa_4$ fractional
 confidence interval by the moment-estimator law (standard error $\propto 1/\sqrt{N}$), a
 printable-relevant configuration (rectilinear or gyroid, $N_\mathrm{eff}\sim\!2\!-\!4$)
 resolves the deconvolved $\Delta\kappa_4$ to $10\%$ in $\sim\!3\!-\!9\times10^6$ protons,
-and the hardest high-$N_\mathrm{eff}$ stochastic case to $10\%$ in $\sim\!1.7\times10^8$
-(Figure~\ref{fig:affordability}).
-% SOURCE: data/analysis/e3_affordability.md (rect f40: N@10% = 2.95e6; gyroid f40: 9.33e6;
-%   voronoi f30: 1.68e8). The unsupported 470M-track folklore figure is NOT used.
+and the hardest \emph{resolved} stochastic case---the fitted Voronoi points at
+$f=0.40$--$0.50$; the lower-fill Voronoi points are floor-dominated and excluded from the
+collapse fit (Section~\ref{sec:collapse}), so they do not set a resolved cost---to $10\%$ in
+$\sim\!5\!-\!8\times10^7$ (Figure~\ref{fig:affordability}).
+% SOURCE: N@10% = N_have*(cif/0.10)^2 (analysis/e3_affordability.py:83) on the committed
+%   e2_results_combined.json fitted Voronoi rows: f40 5.0e7/6.1e7, f50 7.1e7/7.6e7 (200/500 MeV);
+%   rect f40 2.95e6, gyroid f40 9.33e6. Re-anchored off the EXCLUDED voronoi f30 (was 1.68e8) per
+%   referee M2. The unsupported 470M-track folklore figure is NOT used.
 At a verified single-proton rate of $\SI{1}{MHz}$, the sustained acquisition rate of a
 phase-II proton-CT scanner at $\sim\!\SI{200}{MeV}$ through a silicon-strip tracker, where a
 full CT scan completes in $\le\!\SI{6}{min}$~\cite{johnson2017}, this is
-$\lesssim\!\SI{10}{s}$ of beam for the printable configurations and a few minutes for the
-hardest stochastic case.
+$\lesssim\!\SI{10}{s}$ of beam for the printable configurations and $\sim\!\SI{1}{min}$ for the
+hardest resolved stochastic case.
 % SOURCE: e3_affordability.md flux anchor (johnson2017, >1 MHz).
 
 The shape channel is more expensive than the established width (Highland) channel. To reach
 the same fractional precision on its respective observable, the fourth-moment channel costs
 $\sim\!10^3\!-\!10^4\times$ more protons than the width channel for the printable
-configurations, rising to $\sim\!10^6\times$ for the hardest high-$N_\mathrm{eff}$
+configurations, rising to $\sim\!10^5\times$ for the hardest resolved (fitted Voronoi)
 stochastic case. The penalty is the product of a moment-order factor
 ($\sim\!30\!-\!70\times$, fourth against second moment) and a small-signal, deconvolution
 factor: the geometry $\Delta\kappa_4$ is a small excess on a large intrinsic floor.
@@ -60,7 +64,8 @@ We report no beam measurement here (Section~\ref{sec:limitations}).
   deconvolved $\Delta\kappa_4$ against proton count, scaled from the simulated
   \SI{200}{MeV} campaign intervals by the $1/\sqrt{N}$ moment-estimator law; the
   filled markers are the Geant4 campaign anchors from which each line is extrapolated
-  (rectilinear $f=0.40$, gyroid $f=0.40$, Voronoi $f=0.30$). The top axis
+  (rectilinear $f=0.40$, gyroid $f=0.40$, Voronoi $f=0.40$---a fitted, non-excluded point).
+  The top axis
   converts to beam time at the demonstrated \SI{1}{MHz} proton-CT
   rate~\cite{johnson2017}; dotted lines mark the $20$ and $10\%$ targets. For the
   printable configurations, the width channel reaches the same fractional precision
@@ -116,8 +121,9 @@ estimate. We run a
 pseudo-experiment on the anchored, seeded rectilinear $f=0.30$ run at \SI{200}{MeV}:
 at each sample size $N$ we draw bootstrap resamples of $N$ protons and read off the
 posterior width of
-$(f,N_\mathrm{eff})$; the point estimates land on the as-built values
-($f=0.296$, $N_\mathrm{eff}=2.12$ against the ray-traced $2.08$).
+$(f,N_\mathrm{eff})$; the point estimates recover the as-built values to within about
+$1.7\sigma$---$f=0.296$ against the as-built $0.300$ (a $\sim\!1.3\%$ low estimate at the quoted
+$0.8\%$ precision), and $N_\mathrm{eff}=2.12$ against the ray-traced $2.08$.
 % SOURCE: analysis/n3_bayes.py -> results/N3/posterior.json (rect f0.30 @200, P7 seeded
 %   run; genuine per-size resamples, D9 rework). The point estimate f=0.296, N_eff=2.12 is
 %   from posterior.json; the ray-traced as-built N_eff=2.08 is the N_eff of
@@ -127,19 +133,11 @@ The two channels separate cleanly (Figure~\ref{fig:affordability}b): $f$, the wi
 observable, is recovered to $0.8\%$ already at $N=10^5$, while $N_\mathrm{eff}$, the
 fourth-cumulant observable, is recovered to $14\%$ at $N=10^5$ and $2.6\%$ at the full-run
 $3\times10^6$, with the bootstrap widths following the $1/\sqrt{N}$ sampling law; extrapolating
-to $N=10^7$ gives $1.4\%$. This is the price and the reach of the channel: the microstructure scale
-$N_\mathrm{eff}$ is metrologically accessible, but at a proton count orders of magnitude above a
-width measurement (Section~\ref{sec:afford}). The two cost statements use different
-conventions: Section~\ref{sec:afford} quotes the fractional 95\% interval on the
-deconvolved $\Delta\kappa_4$ under the campaign windowing, while the recovery here
-quotes the $1\sigma$ bootstrap width on the derived parameters $(f,N_\mathrm{eff})$;
-both express the same fourth-moment statistics. The recovered value is the angular-effective
-$N_\mathrm{eff}$, the geometric value up to the calibrated prefactor of
-Section~\ref{sec:collapse}, and the degeneracy is
-exactly as the theory dictates: $\kappa_2$ fixes $fL$, $\kappa_4$ fixes $N_\mathrm{eff}$, and
-the topology class is not identifiable. With the $>\!1$~MHz single-proton rates already
-demonstrated by proton-CT front-ends, $N=10^7$ is $\approx\!\SI{10}{s}$ of beam on a
-single sample (Section~\ref{sec:afford}).
+to $N=10^7$ gives $1.4\%$. The recovered $N_\mathrm{eff}$ is the angular-effective value---the
+geometric one up to the calibrated prefactor of Section~\ref{sec:collapse}---so this is the same
+fourth-moment statistic as the beam-time cost of Section~\ref{sec:afford}, here read as a
+$1\sigma$ parameter width rather than a $\Delta\kappa_4$ interval: the microstructure scale
+$N_\mathrm{eff}$ is metrologically accessible, at the fourth-moment proton cost quoted there.
 
 \subsection{Summary of claims and their evidence}
 Each quantitative claim in this paper rests on one of three evidence levels: confirmed

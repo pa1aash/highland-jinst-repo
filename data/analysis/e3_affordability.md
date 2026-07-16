@@ -1,3 +1,13 @@
+> **RE-ANCHOR NOTE (2026-07-16, referee M2).** The headline stochastic case is now the
+> FITTED Voronoi points ($f=0.40$--$0.50$), not the excluded floor-dominated $f=0.30$.
+> Beam-time from the committed `e2_results_combined.json` via `N@10% = N_have*(cif/0.10)^2`:
+> voronoi f40 = 5.0e7/6.1e7, f50 = 7.1e7/7.6e7 protons (200/500 MeV); cost ratio ~2-3e5x
+> (using the signal-independent width-channel `cif_theta0`). `e3_affordability.json` and
+> `fig_affordability` are re-anchored to f40; the voronoi rows of the RATIO TABLE below still
+> show the old f30 `.root`-derived `cif_theta0`/`cif_k4raw` and need a compute-box rerun of
+> `analysis/e3_affordability.py` (updated `REP`) to refresh them. The beam-time numbers and
+> the figure are correct as shown.
+
 # e3_affordability.md -- S7 / E3: affordability of the shape channel
 
 **Calibration-anchored** (no folklore; the 470M-track material-budget-imaging figure is NOT used). All numbers scale the MEASURED deconvolved-Delta_kappa4 fractional CI on the on-disk campaign runs by the moment-estimator law (SE ~ 1/sqrt(N), so cif ~ 1/sqrt(N)): **N(target p) = N_have x (cif_have/p)^2**.

@@ -33,8 +33,12 @@ AOUT = os.path.join(ROOT, "data", "analysis")
 W = {200: 37.84e-3, 500: 16.22e-3}
 FLUX_HZ = 1.0e6          # verified phase-II pCT sustained proton rate (Johnson 2017)
 TARGETS = (0.30, 0.20, 0.10)
-# Representative configs: anchor (strong signal) / mid / high-N_eff (weak signal).
-REP = [("rectilinear", 0.40), ("gyroid", 0.40), ("voronoi", 0.30)]
+# Representative configs: anchor (strong signal) / mid / high-N_eff FITTED (weak signal).
+# Voronoi anchored on a FITTED, non-excluded point (f=0.40; and f=0.50 for the range) per
+# referee M2 -- the f=0.30 low-fill point is floor-dominated and excluded from the collapse fit,
+# so it does not set a resolved cost. (Rerun on the compute box to refresh the .root-derived
+# width-channel CIs; the committed JSON's voronoi anchor was patched to f=0.40 in the interim.)
+REP = [("rectilinear", 0.40), ("gyroid", 0.40), ("voronoi", 0.40), ("voronoi", 0.50)]
 
 
 def boot_frac_ci(stat_fn, a, n_work=400000, n_boot=300, seed=3):

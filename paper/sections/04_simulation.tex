@@ -148,7 +148,13 @@ within the bootstrap CI at all validation cells (Section~\ref{sec:results}).
 \subsection{Multiple-scattering-model systematic}
 The locked physics list rests on the WentzelVI + single-Coulomb split; the few-percent
 solid-slab width offsets it produces are consistent with the published Geant4
-proton-MCS validation literature~\cite{fuchs2017}. As a model
+proton-MCS validation literature~\cite{fuchs2017}. Because Fuchs et al.\ evaluate an earlier
+Geant4/MSC-default generation, we also anchor the offset directly to analytic theory: the
+Highland parameterization is itself a percent-level fit to the Moli\`ere/Fano/Hanson
+scattering-power theory, accurate to $\approx\!5\%$ over the relevant thickness
+range~\cite{highland1975,lynchdahl1991,gottschalk2010}, so the $-3$ to $-5\%$
+Geant4-vs-Highland core-width residual (Section~\ref{sec:validation}) sits within the
+parameterization's own intrinsic accuracy rather than signalling a transport error. As a model
 systematic we re-run a subset of the campaign on byte-identical geometry under an
 alternative MSC model (\texttt{G4EmStandardPhysics\_option3}, UrbanMsc-based), a
 deliberately large, conservative perturbation: it lowers the effective scattering power by

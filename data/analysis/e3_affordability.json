@@ -59,27 +59,28 @@
   {
    "E": 200,
    "topology": "voronoi",
-   "infill": 0.3,
-   "N_eff": 13.535744106752485,
-   "tag": "camp_voronoi_f30_E200",
+   "infill": 0.4,
+   "N_eff": 9.319570559919624,
+   "tag": "camp_voronoi_f40_E200",
    "n_protons_measured": 30000000,
-   "cif_dk4": 0.23643009981417545,
+   "cif_dk4": 0.12973710725290188,
    "cif_theta0": 0.0002741282093668212,
    "cif_k4raw": 0.0056043566788052685,
    "cif_k2": 0.0006840216332308651,
    "N_for": {
-    "30pct": 18633064.03271366,
-    "20pct": 41924394.073605716,
-    "10pct": 167697576.29442286
+    "30pct": 5610572.332783656,
+    "20pct": 12623787.748763226,
+    "10pct": 50495150.995052904
    },
    "beamtime_s": {
-    "30pct": 18.63306403271366,
-    "20pct": 41.92439407360572,
-    "10pct": 167.69757629442287
+    "30pct": 5.610572332783656,
+    "20pct": 12.623787748763226,
+    "10pct": 50.4951509950529
    },
-   "cost_ratio_shape_vs_width": 743871.761723279,
+   "cost_ratio_shape_vs_width": 223986.04535122414,
    "cost_ratio_moment_order": 67.12926009517443,
-   "cost_ratio_deconv_smallsignal": 1779.7294887945507
+   "cost_ratio_deconv_smallsignal": 1779.7294887945507,
+   "_reanchored": "f30->f40 (referee M2); cif_theta0/cif_k4raw carried from f30 (signal-indep at fixed N); full .root regen pending"
   },
   {
    "E": 500,
@@ -134,27 +135,28 @@
   {
    "E": 500,
    "topology": "voronoi",
-   "infill": 0.3,
-   "N_eff": 13.535744106752485,
-   "tag": "camp_voronoi_f30_E500",
+   "infill": 0.4,
+   "N_eff": 9.319570559919624,
+   "tag": "camp_voronoi_f40_E500",
    "n_protons_measured": 30000000,
-   "cif_dk4": 0.2674668336378274,
+   "cif_dk4": 0.14247617917007652,
    "cif_theta0": 0.00026272688527962046,
    "cif_k4raw": 0.005143222338819414,
    "cif_k2": 0.0007523266560473593,
    "N_for": {
-    "30pct": 23846169.03208175,
-    "20pct": 53653880.32218394,
-    "10pct": 214615521.28873575
+    "30pct": 6766487.21030125,
+    "20pct": 15224596.223177807,
+    "10pct": 60898384.89271123
    },
    "beamtime_s": {
-    "30pct": 23.84616903208175,
-    "20pct": 53.65388032218394,
-    "10pct": 214.61552128873575
+    "30pct": 6.76648721030125,
+    "20pct": 15.224596223177807,
+    "10pct": 60.89838489271123
    },
-   "cost_ratio_shape_vs_width": 1036408.1954748168,
+   "cost_ratio_shape_vs_width": 294086.76881795673,
    "cost_ratio_moment_order": 46.73666278572993,
-   "cost_ratio_deconv_smallsignal": 2704.38970942344
+   "cost_ratio_deconv_smallsignal": 2704.38970942344,
+   "_reanchored": "f30->f40 (referee M2); cif_theta0/cif_k4raw carried from f30 (signal-indep at fixed N); full .root regen pending"
   }
  ]
 }

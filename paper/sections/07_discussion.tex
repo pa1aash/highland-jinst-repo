@@ -9,6 +9,7 @@
 \label{sec:discussion}
 
 \subsection{Confirmation, not measurement: the slope and the prefactor}
+\label{sec:slope_prefactor}
 The $N_\mathrm{eff}^{-1}$ collapse should be read as a confirmation of the
 central-limit-theorem-derived exponent through the closure of an exactly-holding law, not as
 a precision measurement of a free slope. The load-bearing statement is the angular law
@@ -18,13 +19,27 @@ across the campaign, and the parameter-free $-1$ is recovered when the collapse 
 in $C\,N_\mathrm{eff}$ (geometric mean $1.01$; a slope fixed at $-1$ returns intercept
 $0.00\pm0.01$). The free-fit exponent $-0.92$ is the weaker, summary-dependent statement: it
 measures how faithfully the single straight-chord scalar $N_\mathrm{eff}$ orders the collapse
-across topologies, and its few-percent shallowness relative to $-1$ is carried by the
-stochastic foam, whose realised path variance exceeds the straight-chord estimate at high
-fill, rather than by the angular law. Within the periodic families, where the straight-chord
-count is accurate, the exponent is consistent with $-1$
-(Figure~\ref{fig:neff_collapse}; below).
-% SOURCE: e2_results_combined.json (k_eff on Var(tpla) 1.00+/-0.01; C*N_eff geomean 1.01;
-%   forced-(-1) intercept 0.00; free slope -0.916); blind adjudication A/B/C (2026-07-11)
+across topologies. Even within the periodic families the free slope is shallower than $-1$:
+the pooled 200+500 MeV periodic fit is $-0.932\,[-0.992,-0.872]$, excluding $-1$ at about the
+two-sigma level (an independent configuration-resampling bootstrap agrees, $[-0.995,-0.869]$,
+with only $\sim\!1.5\%$ of resamples reaching $-1$). This residual is structured, not sampling
+noise: the recovered $C\,N_\mathrm{eff}$ is monotonically ordered by topology,
+$0.955\pm0.013$ (rectilinear, lowest $N_\mathrm{eff}$), $0.998\pm0.011$ (Schwarz-P), and
+$1.023\pm0.017$ (gyroid, highest $N_\mathrm{eff}$)---a $\sim\!3\sigma$ rectilinear-to-gyroid
+spread that a global log-log slope reads as a $+0.07$ trend of $C\,N_\mathrm{eff}$ with
+$N_\mathrm{eff}$. The same residual recurs within the gyroid family across its own
+$N_\mathrm{eff}$ range and grows mildly with energy (gyroid $C\,N_\mathrm{eff}$ rising from
+$\approx\!1.00$ at $200$ to $\approx\!1.05$ at \SI{500}{MeV}). The single straight-chord scalar
+therefore captures the collapse to $\approx\!5$--$7\%$ but does not perfectly equalise it
+across families; the all-topology slope is shallower still ($-0.92$) because the stochastic
+foam's realised path variance additionally exceeds its straight-chord estimate at high fill.
+The parameter-free $-1$ survives as the measured-path closure above
+($k_\mathrm{eff}=1.00\pm0.01$; slope fixed at $-1$ returns intercept $0.00\pm0.01$), not as the
+free slope (Figure~\ref{fig:neff_collapse}; below).
+% SOURCE: data/analysis/periodic_exponent_residual.md -- periodic pooled -0.932 [-0.992,-0.872]
+%   reproduced + config-resampling bootstrap [-0.995,-0.869]; per-topology <C*N_eff> 0.955/0.998/
+%   1.023 (+/-0.013/0.011/0.017), ~3.2sigma rect-vs-gyroid; +0.068 residual == free_slope+1;
+%   energy growth gyroid 0.998->1.049 (200->500). k_eff on Var(tpla) 1.00+/-0.01 unchanged.
 A second, calibration-dependent check is the transfer of the solid-calibrated scattering
 power to the structured targets' kurtosis: with
 $a_\mathrm{eff}/a_\mathrm{Highland}=0.844$, the pooled prefactor closure is
@@ -245,13 +260,42 @@ retained as the $N_\mathrm{eff}\!\to\!\infty$ consistency corner, excluded from 
 \emph{Single-seed stochastic fields.} Because the stochastic fields are single seeded
 realisations per fill fraction, all Voronoi geometry statistics ($\mathrm{Var}(t)$,
 $N_\mathrm{eff}$, and the floor-free $\mathrm{Var}(t_\mathrm{act})/\mathrm{Var}(t_\mathrm{str})$)
-are single-realisation. A five-seed rerun of the Voronoi campaign at full statistics measures
-this directly: across four additional seeds per fill the deconvolved $\Delta\kappa_4$ scatters
-by $2.5$--$6\times$ the per-proton bootstrap interval---a $\pm20$--$45\%$ realisation spread in
-$C\,N_\mathrm{eff}$ at both energies---confirming that the single-seed stochastic result cannot
-carry quantitative load and vindicating its demotion to a qualitative exemplar.
-% SOURCE: B-MAX +4 seeds/fill at 3e7, data/analysis/abmax_results.json (dk4 seed-std / mean
-%   bootstrap-CI half-width = 2.5-6.0 both energies; C*N_eff seed std 0.19-0.49). abmax_summary.md.
+are single-realisation. Four independent full-statistics reseeds per fill
+($3\times10^7$ protons each) measure the realisation variability directly
+(Table~\ref{tab:voronoi_seed}): the seed-to-seed deconvolved $\Delta\kappa_4$ scatters by
+$2.5$--$6.0\times$ the single-seed per-proton bootstrap interval, a $20$--$46\%$ realisation
+coefficient of variation in $C\,N_\mathrm{eff}$ at both energies. The realisation spread---not
+the counting statistics---sets the Voronoi uncertainty, confirming that the single-seed
+stochastic result cannot carry quantitative load and vindicating its demotion to a qualitative
+exemplar.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Voronoi realisation (seed-to-seed) variability, from four independent reseeds per
+  fill at full statistics ($3\times10^7$ protons each). For each energy and fill: the mean and
+  range of the closure $C\,N_\mathrm{eff}$ across the reseeds, its realisation coefficient of
+  variation (CV), and the ratio of the seed-to-seed $\Delta\kappa_4$ scatter to the single-seed
+  per-proton bootstrap CI. The realisation spread exceeds the per-proton interval by
+  $2.5$--$6\times$ throughout, so it---not counting statistics---limits the stochastic-Voronoi
+  result. Source: \texttt{data/analysis/abmax\_results.json} (B-MAX).}
+  \label{tab:voronoi_seed}
+  \small
+  \begin{tabular}{@{}r r c c c c@{}}
+    \toprule
+    $E$ [MeV] & $f$ & $\langle C\,N_\mathrm{eff}\rangle$ & $C\,N_\mathrm{eff}$ range & CV & scatter\,/\,CI \\
+    \midrule
+    200 & 0.20 & 0.80 & 0.56--1.05 & $28\%$ & $2.5\times$ \\
+    200 & 0.30 & 1.06 & 0.56--1.69 & $46\%$ & $6.0\times$ \\
+    200 & 0.40 & 0.94 & 0.63--1.09 & $22\%$ & $2.9\times$ \\
+    200 & 0.50 & 0.80 & 0.55--0.98 & $26\%$ & $5.4\times$ \\
+    \midrule
+    500 & 0.20 & 0.83 & 0.58--1.09 & $27\%$ & $2.8\times$ \\
+    500 & 0.30 & 1.16 & 0.68--1.76 & $40\%$ & $6.0\times$ \\
+    500 & 0.40 & 0.94 & 0.65--1.05 & $20\%$ & $2.7\times$ \\
+    500 & 0.50 & 0.84 & 0.52--1.04 & $28\%$ & $5.5\times$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \emph{Coverage and systematics.} The campaign spans \SI{200}{}, \SI{500}{}, and
 \SI{1000}{MeV}, with the \SI{1000}{MeV} runs covering the three periodic families

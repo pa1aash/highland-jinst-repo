@@ -17,8 +17,11 @@ solid-control calibration is interpolated as described in Section~\ref{sec:targe
 \label{sec:validation}
 The homogeneous-slab width follows the Highland scale with a modest thickness trend:
 the tail-robust residual $\sigma_\mathrm{core}/\theta_0-1$ spans $-5.21\%$ to
-$-3.07\%$ over the \SIrange{3}{16}{mm} control scan and becomes less negative with
-thickness at all three energies.  At the headline \SI{16}{mm} slab it is $-3.07\%$
+$-3.07\%$ over the $\{3,8,16\}$~mm Highland-validation controls and becomes less negative with
+thickness at all three energies. (This Highland-gate scan uses the $\{3,8,16\}$~mm grid; the
+distinct $a_\mathrm{eff}$ and Moli\`ere-floor calibrations use the finer
+$\{2,3,4,5,8,16\}$~mm control grid of Section~\ref{sec:sim}---the two describe different
+analyses, not the same scan with points dropped.)  At the headline \SI{16}{mm} slab it is $-3.07\%$
 at \SI{200}{MeV}, $-3.65\%$ at \SI{500}{MeV}, and $-3.31\%$ at \SI{1000}{MeV}.
 The offset and its trend are stable when the maximum step is varied, so they are a
 physical departure from the analytic approximation rather than a step or cut artefact.
@@ -110,9 +113,13 @@ width but not for the distribution shape.
   text. (b) Observed deconvolved $\Delta\kappa_4$ against the direct scale-mixture
   prediction $3a_\mathrm{eff}^2\mathrm{Var}(t_\mathrm{pla})$ for the 40 positive,
   QC-resolved campaign rows at \SI{200}{}, \SI{500}{} and \SI{1000}{MeV}; vertical
-  bars are bootstrap 95\% confidence intervals and the line is $y=x$.  Rows whose
-  fourth-cumulant estimate fails the fixed-window QC are not part of this closure
-  panel.}
+  bars are bootstrap 95\% confidence intervals and the line is $y=x$.  The closure holds within
+  one MSC model (WentzelVI); the absolute $\Delta\kappa_4$ amplitude carries a $40$--$69\%$
+  MSC-model dependence (up to $\sim\!3\times$ for Voronoi; Section~\ref{sec:systematics}).  Rows whose
+  deconvolved $\Delta\kappa_4$ fails the a-priori QC---non-positive, or bootstrap CI width
+  $\ge\!30\%$ of $|\Delta\kappa_4|$, or fewer than $5\!\times\!10^{5}$ accepted events---are
+  not part of this closure panel; the excluded set and the rule that fired for each row are
+  listed in Table~\ref{tab:configs} (Section~\ref{sec:collapse}).}
   \label{fig:width_invariance}
 \end{figure}
 
@@ -135,25 +142,35 @@ each target's measured per-proton path-length variance $\mathrm{Var}(t_\mathrm{p
 the closure ratio $k_\mathrm{eff}=\Delta\kappa_4/[3a_\mathrm{eff}^2\,\mathrm{Var}(t_\mathrm{pla})]$
 is $1.00\pm0.01$ across the twenty-eight fitted configurations at both energies (periodic
 $0.999$, stochastic $1.009$); the scale-mixture identity is confirmed to the percent level.
+As with the $1.9\%$ width closure above, this is a self-consistency within a single Geant4 MSC
+model (WentzelVI): the \emph{scaling} is model-robust, but the absolute amplitude is not. Under
+the alternative Urban model the pooled closure prefactor shifts to $\approx\!0.80$ and the
+absolute $\Delta\kappa_4$ is lower by $40$--$49\%$ for the periodic subset and by $59$--$69\%$
+(up to $\sim\!3\times$) for the stochastic Voronoi
+(Section~\ref{sec:systematics}, Table~\ref{tab:systematics}).
 % SOURCE: e2_results_combined.json rows (k_eff on Var(tpla): mean 1.00+/-0.01, n=28;
-%   periodic 0.999, voronoi-fitted 1.009)
+%   periodic 0.999, voronoi-fitted 1.009); MSC band data/analysis/e5_msc_systematic.md
+%   (prefactor 0.98->0.80; abs dk4 -40..-49 periodic, -59..-69 voronoi = up to ~3x).
 The second is the collapse onto $N_\mathrm{eff}$. The fitted log--log exponent, with ordinary
 least squares as the primary estimator and a bootstrap-propagated, Birge-inflated confidence
 interval (the fit uncertainty scaled by the root reduced chi-square where it
 exceeds unity~\cite{birge1932}), is $-0.916\,[-0.953,-0.880]$ for the pooled 200+500 campaign;
-the weighted least squares estimator agrees ($-0.924\,[-0.959,-0.886]$), the previous
-estimator-dependence having closed with the seeded campaign. The parameter-free $-1$ is
+the weighted least squares estimator agrees ($-0.924\,[-0.959,-0.886]$). The parameter-free $-1$ is
 recovered in closure rather than in the free slope: the pooled $C\,N_\mathrm{eff}$ has
 geometric mean $1.01$, and a fit with the slope fixed at $-1$ returns intercept $0.00\pm0.01$.
 % SOURCE: e2_results_combined.json / e2_results_200.json / e2_results.md (exponent_fit,
 %   slope + slope_wls); C*N_eff geomean 1.007; forced-(-1) intercept 0.00
-The few-percent shallowness of the free slope is carried by the stochastic foam, whose
-realised path variance exceeds its straight-chord estimate at high fill (below), not by the
-periodic lattices: refitting the periodic families alone gives $-0.97$, $-0.89$ and $-1.02$
-at $200$, $500$ and \SI{1000}{MeV}, straddling $-1$; pooled over $200$ and \SI{500}{MeV} the
-periodic families give $-0.932\,[-0.992,-0.872]$, and the \SI{1000}{MeV} campaign, the one
-energy with no stochastic target, brackets $-1$ directly ($-1.016\,[-1.119,-0.914]$;
-Table~\ref{tab:collapse}). Every per-energy fit excludes $-1/2$ and $-2$.
+The few-percent shallowness of the free slope has two parts. The periodic families themselves
+fit $-0.932\,[-0.992,-0.872]$ pooled over $200$ and \SI{500}{MeV}, excluding $-1$: this is a
+small ($\sim\!5$--$7\%$), topology-ordered residual of the straight-chord $N_\mathrm{eff}$
+(rectilinear $C\,N_\mathrm{eff}\!\approx\!0.95$, gyroid $\approx\!1.02$), not a departure of
+the measured-path closure from unity (Section~\ref{sec:slope_prefactor}). The all-topology fit
+is shallower still because the stochastic foam's realised path variance exceeds its
+straight-chord estimate at high fill (below). The periodic per-energy refits are $-0.97$,
+$-0.89$ and $-1.02$ at $200$, $500$ and \SI{1000}{MeV}, straddling $-1$ within their wider
+single-energy intervals, and the \SI{1000}{MeV} campaign, the one energy with no stochastic
+target, brackets $-1$ directly ($-1.016\,[-1.119,-0.914]$; Table~\ref{tab:collapse}). Every
+per-energy fit excludes $-1/2$ and $-2$.
 % SOURCE: e2_results_m3_1000.json (1000 MeV full-floor -1.016); periodic-only per-energy
 %   refits -0.9735/-0.8908/-1.0156 at 200/500/1000 and periodic-only pooled(200+500)
 %   -0.932 [-0.992,-0.872] -- reproduced 2026-07-16 from e2_results_combined.json rows via the
@@ -186,22 +203,29 @@ cell size, that is the control parameter of the law.
 The high-$N_\mathrm{eff}$ end is the small-signal corner: the deconvolved
 $\Delta\kappa_4$ there carries bootstrap confidence intervals of order
 $15\!-\!30\%$, and it is where the straight-chord $N_\mathrm{eff}$ and the realised
-geometry part company. The fitted Voronoi points run from $C\,N_\mathrm{eff}\approx0.96$ at
-$f=0.40$ to the $f=0.50$ pair at $1.22$ and $1.26$ (200 and \SI{500}{MeV};
+geometry part company. The fitted Voronoi points run from $C\,N_\mathrm{eff}=1.02$ and $0.96$ at
+$f=0.40$ to $1.22$ and $1.26$ at $f=0.50$ (200 and \SI{500}{MeV};
 Figure~\ref{fig:neff_collapse}, lower panel): the straight-chord count under-predicts the
 realised path variance of the stochastic medium by up to a quarter at high fill, which lifts
 the high-$N_\mathrm{eff}$ end of the plot and shallows the free slope. This is bookkeeping in
 the summary variable, not the angular law: on the measured per-proton path variance
-$\mathrm{Var}(t_\mathrm{pla})$ the fitted Voronoi closure is
-$k_\mathrm{eff}=1.01\pm0.01$, and the four thin-target Voronoi points excluded from the fit
-close low ($k_\mathrm{eff}\approx0.84$) for the independent reason that the fixed acceptance
-window clips their heavy mixture tail.
+$\mathrm{Var}(t_\mathrm{pla})$ the fitted Voronoi closure is $k_\mathrm{eff}=1.01\pm0.01$. The
+exclusion is by an a-priori rule computed per configuration \emph{before} and independently of
+the collapse fit: a point is cut when its deconvolved $\Delta\kappa_4$ is non-positive, when its
+bootstrap 95\% CI width reaches $30\%$ of $|\Delta\kappa_4|$
+($\mathrm{CI}/|\Delta\kappa_4|\!\ge\!0.30$, the floor-domination gate), or when it has fewer than
+$5\!\times\!10^{5}$ accepted events. Only the four low-fill Voronoi points ($f=0.20,0.30$) trip
+it, all on the CI gate (they retain full $3\times10^{7}$ statistics); the rule that fired for each
+daggered row is listed in Table~\ref{tab:configs}. On the measured variance these excluded points
+close low ($k_\mathrm{eff}\approx0.84$), the same small-signal-on-a-large-floor behaviour as the
+diamond corner below.
 % SOURCE: e2_results_combined.json rows (voronoi fitted C*N_eff 0.96/1.22/1.26; k_eff on
-%   Var(tpla) fitted 1.009+/-0.013, thin 0.844); thin cut = window clipping (blind agent A/B)
+%   Var(tpla) fitted 1.009+/-0.013, thin 0.844); thin rule = (n<5e5) OR (dk4<=0 OR CI/|dk4|>=0.30)
+%   per analysis/e2_analysis.py:256-257; the 4 thin voronoi (f0.20,0.30) all fire the CI gate at 3e7.
 The exponent is anchored by the well-resolved low-to-mid-$N_\mathrm{eff}$
 configurations, and we make no sub-scaling claim within the high-$N_\mathrm{eff}$
 cluster. Diamond, the highest-$N_\mathrm{eff}$ ($N_\mathrm{eff}\!\approx\!12$--$45$) corner,
-was rerun at the Voronoi statistics ($3\times10^7$, thirty times the original tier): its
+was rerun at the Voronoi statistics ($3\times10^7$, thirty times the original $10^6$ tier): its
 deconvolved excess now resolves above zero for $f\le0.40$, with $C\,N_\mathrm{eff}$ consistent with
 the derived unity at \SI{500}{MeV} ($1.00$--$1.12$) and running $10$--$30\%$ low at
 \SI{200}{MeV} in the deepest small-signal regime. It is retained as a consistency corner rather
@@ -234,8 +258,9 @@ free slope (Section~\ref{sec:discussion}).
   The black line is the derived, parameter-free
   $C=N_\mathrm{eff}^{-1}$; the grey dashed line is the pooled (200+500) OLS fit,
   slope $-0.916$.  QC exclusions remain visible but are not used in the fit: an
-  $\times$ overlays the four window-clipped Voronoi points ($f=0.20,0.30$ at both
-  energies), while grey diamonds are the high-statistics ($3\times10^7$) consistency
+  $\times$ overlays the four floor-dominated Voronoi points ($f=0.20,0.30$ at both
+  energies), excluded a priori by the CI gate ($\mathrm{CI}/|\Delta\kappa_4|\!\ge\!0.30$;
+  Table~\ref{tab:configs}), while grey diamonds are the high-statistics ($3\times10^7$) consistency
   controls, excluded from the fit: the in-range points ($f=0.20,0.30$) now resolve above
   zero, whereas the highest-$N_\mathrm{eff}$ diamond controls ($f=0.40,0.50$;
   $N_\mathrm{eff}\ge45$) lie outside the plotted log range.  No other
@@ -410,7 +435,10 @@ deconvolved $\Delta\kappa_4(\alpha)$ tracks $N_\mathrm{eff}(\alpha)^{-1}$. While
 $N_\mathrm{eff}$ itself grows by a factor of $2$ (rectilinear) to $7$ (gyroid) over the
 scan, the collapse prefactor $C\,N_\mathrm{eff}$ stays at the campaign closure value:
 rectilinear $0.94$--$0.99$ across $0$--$\SI{10}{\degree}$ (bootstrap 95\% intervals
-$\pm0.05$--$0.10$) and gyroid $1.06$ and $1.14$ at $0$ and \SI{5}{\degree}; the gyroid
+$\pm0.05$--$0.10$) and gyroid $1.06$ and $1.14$ at $0$ and \SI{5}{\degree}. The tilt scan is an
+independent set of Geant4 runs, so its $\alpha=0$ point ($1.06$) is a separate realisation of
+the same nominal configuration as the main-campaign gyroid $f=0.30$ closure ($1.02$); the $4\%$
+difference is run-to-run statistical scatter, not a tilt effect. The gyroid
 \SI{10}{\degree} point, where the excess kurtosis has nearly vanished, is $0.88$ with
 interval $[0.14,1.65]$ (Figure~\ref{fig:rocking}b). Orientation therefore enters the law only through
 $N_\mathrm{eff}(\alpha)$; quoted $\gamma_2$ values are for normal incidence, the maximal
@@ -445,7 +473,9 @@ at the detector-foam ligament density ($\rho=\SI{1.7}{g/cm^3}$, $X_0=\SI{251}{mm
 \texttt{GetRadlen}, $a_\mathrm{eff}$ larger than PLA by $\sim\!24\%$). The
 width-invariance result is material-independent: the mean carbon lattice/control ratio is
 $1.005$, with the four-point nominal-control span $0.94$--$1.08$ over gyroid and
-Voronoi at $f=0.05,0.30$. And the geometry $\Delta\kappa_4$
+Voronoi at $f=0.05$ and $0.30$---the $f=0.05$ point chosen to reach the very low fill
+representative of reticulated carbon foam (well below the $0.20$--$0.50$ printable-lattice
+campaign grid), bracketed by a mid-range fill. And the geometry $\Delta\kappa_4$
 collapses onto the same $C=N_\mathrm{eff}^{-1}$ line with only the carbon $a_\mathrm{eff}$
 substituted: the periodic-gyroid closure is $C\,N_\mathrm{eff}=0.97$ and $1.11$ at
 $f=0.05$ and $0.30$, consistent with the PLA campaign value of $\approx\!0.99$, while the
