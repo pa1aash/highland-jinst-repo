@@ -1,0 +1,5 @@
+Homogeneous-slab MCS modelling of printed lattices and foams is only half valid.
+Kink-angle width is topology-blind to 1.9% after realised-path correction.
+Porosity adds an excess fourth cumulant; its form is Geant4-confirmed to 1%.
+Excess kurtosis follows a parameter-free 1/N_eff law in effective cell count.
+Homogeneous-model track fits lose up to 2.35x of tracks through structures.

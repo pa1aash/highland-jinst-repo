@@ -20,13 +20,22 @@ the κ2 estimate because the SAME formula is used at both energies (systematics 
 | 0.40 | 200 | 1.55e-5 | 1.47e-9  | 1.46e-9  | 1.68e-11 | 1.14% | 86.5 | 0.701 |
 | 0.40 | 500 | 2.90e-6 | 5.09e-11 | 5.00e-11 | 9.41e-13 | 1.85% | 53.1 | 1.121 |
 
-## Verdict: FLOOR-SENSITIVITY CONFIRMED
-- Geometry fraction is LOWER at 200 MeV than 500 MeV for every fill (6.2 vs 7.8; 3.9 vs 4.4;
-  1.1 vs 1.9 %). The floor grows slightly faster than the geometric 3a^2 Var(t) toward lower
-  energy (floor ~29x vs geometry ~23x from 500->200 MeV at f=0.20), so the struct-minus-floor
-  gap is a smaller fraction of the raw κ4 at 200 MeV -> more floor-model-sensitive -> C·N_eff low.
-- The deviation tracks floor-dominance monotonically: f=0.40 (floor 86x geometry) has the largest
-  200 MeV shortfall (C·N_eff 0.70); f=0.20 (floor 15x) the smallest (0.87).
-- Same mechanism as the stochastic Voronoi (small geometry signal on a large, non-uniformly
-  energy-scaling floor). A second small-signal corner showing it strengthens the floor-sensitivity
-  explanation rather than indicating an unrelated cause. Diamond stays an excluded consistency corner.
+## Verdict: FLOOR-SENSITIVITY CONFIRMED (floor-dominated deconvolution)
+The robust, non-circular evidence:
+- ABSOLUTE floor-dominance: diamond's geometry excess is only 1-8% of the raw fourth cumulant
+  (floor 15-90x the signal) at BOTH energies. Extracting a few-percent signal from a large floor
+  is inherently floor-model-sensitive.
+- The C·N_eff deviation TRACKS floor-dominance across fill: f=0.40 (floor 86x) has the largest
+  200 MeV shortfall (C·N_eff 0.70); f=0.20 (floor 15x) the smallest (0.87). This across-fill
+  correlation is the causal signature and is NOT circular.
+- The bias is energy-dependent (C·N_eff low at 200 MeV, on the line at 500 MeV).
+
+CAUTION (why the naive framing is wrong): the TRUE geometry fraction gamma2_geom/gamma2_raw is
+~energy-independent (gamma2_raw = g2 ~ 13.5/6.1 at f0.2/f0.4 nearly equal at 200 and 500;
+gamma2_geom_true = 3(1-f)/(f N_eff) energy-independent), so ~7% at both energies. The MEASURED
+fraction difference (6.2% at 200 vs 7.8% at 500) is therefore largely the C·N_eff deviation
+RESTATED (dk4 biased low at 200), NOT an independent "floor grows faster than 3a^2 Var(t)" effect
+(the floor scales as a^2, same as the geometry). The mechanism is a small-signal-on-a-large-floor
+deconvolution whose floor-model RESIDUAL is energy-dependent -- the same mechanism as the
+stochastic Voronoi. Diamond stays an excluded consistency corner; the exact energy dependence of
+the floor-model residual is not further modeled (not needed, diamond is excluded).

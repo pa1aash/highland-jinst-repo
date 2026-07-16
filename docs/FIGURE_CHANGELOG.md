@@ -169,3 +169,23 @@ The manuscript carries 11 included figures + two appendix longtables — at the 
 JINST norms. NO action taken this phase (content is not cut). Phase 5's final packaging pass
 should reconsider whether 1–2 supporting figures (e.g. fig_systematics or fig_rocking) could
 move to supplementary material to bring the count down, rather than cutting content now.
+
+---
+
+## P3 figure-count recommendation (2026-07-16, audit ID LENGTH)
+
+Current set: **11 figures, 40 pages, 2 appendix longtables** — at the upper edge for JINST
+(which has no hard figure cap, so this is acceptable, not a violation). AB-MAX added no figures
+(it updated fig_neff_collapse in place). Recommendation:
+
+- **Keep as-is is defensible.** JINST imposes no figure limit; all 11 earn their place.
+- **IF a referee or the page count flags length, move exactly two SUPPORTING figures to
+  supplementary material** (bringing the main set to 9, all primary-result-carrying):
+  1. **fig_systematics** — the MSC-model + print-realism robustness stress-tests. It supports
+     §8.2, whose Table (tab:systematics) already carries the numbers; the figure is corroborative,
+     not a primary result.
+  2. **fig_affordability** — the fourth-moment channel statistical cost + parameter recovery. It
+     supports the §7 fourth-cumulant-channel corollary (a secondary contribution), not Results 1-3.
+- **Do NOT move** the eight primary-result figures: mechanism, geometry, validation,
+  width_invariance, neff_collapse_3energy, boundary, impact, pt.
+- Decision deferred to the author at submission (JINST vs NIM A supplementary handling differ).

@@ -69,6 +69,19 @@ else
   echo "         python analysis/confirm_100mev.py   # c_break 100 MeV Geant4 onset"
 fi
 
+echo "== 7. AB-MAX diamond + Voronoi results present + sane (no .root needed)"
+"$PY" - <<'PYEOF' && ok "AB-MAX diamond resolves off-zero (f<=0.40) + Voronoi seed scatter ~2.5-6x" || no "AB-MAX results missing/insane"
+import json, os, sys
+p = "data/analysis/abmax_results.json"
+if not os.path.exists(p): print("    abmax_results.json missing"); sys.exit(1)
+d = json.load(open(p))
+dia_ok = all(not d["diamond"][f"{E}_{f}"]["cross0"] for E in (200, 500) for f in (0.2, 0.3, 0.4))
+ratios = [v["scatter_vs_ci"] for v in d["voronoi"].values()]
+vor_ok = all(2.0 <= r <= 8.0 for r in ratios)
+print(f"    diamond f<=0.40 excludes zero: {dia_ok}; voronoi seed-scatter/CI in [{min(ratios):.1f},{max(ratios):.1f}] (expect ~2.5-6)")
+sys.exit(0 if (dia_ok and vor_ok) else 1)
+PYEOF
+
 echo
 echo "== SUMMARY:  $pass passed, $skip skipped (need compute box), $fail failed"
 [ "$fail" -eq 0 ]

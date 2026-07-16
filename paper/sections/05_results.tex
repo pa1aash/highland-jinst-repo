@@ -202,17 +202,18 @@ The exponent is anchored by the well-resolved low-to-mid-$N_\mathrm{eff}$
 configurations, and we make no sub-scaling claim within the high-$N_\mathrm{eff}$
 cluster. Diamond, the highest-$N_\mathrm{eff}$ ($N_\mathrm{eff}\!\approx\!12$--$45$) corner,
 was rerun at the Voronoi statistics ($3\times10^7$, thirty times the original tier): its
-deconvolved excess now resolves above zero for $f\le0.40$, with $C\,N_\mathrm{eff}$ bracketing
+deconvolved excess now resolves above zero for $f\le0.40$, with $C\,N_\mathrm{eff}$ consistent with
 the derived unity at \SI{500}{MeV} ($1.00$--$1.12$) and running $10$--$30\%$ low at
 \SI{200}{MeV} in the deepest small-signal regime. It is retained as a consistency corner rather
 than a fit anchor---the highest-$N_\mathrm{eff}$ points remain floor-dominated and are excluded
-from the exponent fit---but the test is no longer statistics-limited. The \SI{200}{MeV}
-shortfall is floor-sensitivity: the geometry there is only $1$--$6\%$ of diamond's raw fourth
-cumulant (against $2$--$8\%$ at \SI{500}{MeV}), because the intrinsic floor grows slightly faster
-than the geometric $3a^2\mathrm{Var}(t)$ toward lower energy, so the struct-minus-floor
-deconvolution is more floor-model-sensitive there; the deviation tracks floor-dominance across
-fill, largest at $f=0.40$ where the floor is $\sim\!90\times$ the signal. This is the same
-mechanism as the stochastic Voronoi (Section~\ref{sec:systematics}).
+from the exponent fit---but the test is no longer statistics-limited. The residual shortfall is
+a floor-sensitivity effect: diamond's geometry excess is only $1$--$8\%$ of its raw fourth
+cumulant (the intrinsic single-scattering floor is $15$--$90\times$ the signal), so the
+struct-minus-floor deconvolution is dominated by the floor model. The recovered $C\,N_\mathrm{eff}$
+consequently deviates most where the floor most dominates---largest at $f=0.40$---and carries an
+energy-dependent floor-model residual (on the line at \SI{500}{MeV}, low at \SI{200}{MeV}). This is
+the same small-signal-on-a-large-floor mechanism as the stochastic Voronoi
+(Section~\ref{sec:systematics}); diamond is excluded from the fit regardless.
 % SOURCE: A-MAX 3e7 diamond rerun (spc=80 field), data/analysis/abmax_results.json:
 %   dk4 excludes zero f0.20-0.40 both energies; C*N_eff E500 1.08/1.00/1.12, E200 0.87/0.90/0.70;
 %   f0.50 = N_eff->inf corner, crosses zero. See data/analysis/abmax_summary.md.
