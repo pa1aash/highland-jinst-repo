@@ -49,21 +49,15 @@ def main():
                       color=fs.COLORS["rectilinear"], lw=1.7, ls="-", zorder=3)[0]
     g = np.exp(-0.5 * bins ** 2) / np.sqrt(2 * np.pi)
     h_g = axL.plot(bins, g, color=fs.FAINT, lw=1.0, ls=":", zorder=1)[0]
-    for lo, hi in ((-6, -3), (3, 6)):
-        axL.axvspan(lo, hi, color=fs.FAINT, alpha=0.10, lw=0, zorder=0)
-
     # the single figure legend (hero first), placed clear of curves and annotation
     axL.legend([h_rect, h_slab, h_g],
                ["rectilinear lattice", "matched slab", "unit Gaussian"],
                loc="lower center", fontsize=9, labelspacing=0.35,
                handlelength=1.9, borderaxespad=0.6)
 
-    # void-channel spike pointer: mark the t=0 mass on-canvas (p_void from the JSON)
-    pv = d.get("p_void", 0.342) * 100
-    axL.annotate(rf"void channel, {pv:.0f}\%", xy=(0.07, 1.9), xytext=(1.35, 4.3),
-                 fontsize=9, color=fs.COLORS["rectilinear"], ha="left", va="center",
-                 arrowprops=dict(arrowstyle="-", color=fs.COLORS["rectilinear"],
-                                 lw=0.8, shrinkA=2, shrinkB=2))
+    # v4 pointed a leader line at the t=0 spike labelled "void channel, 34%".
+    # The spike is the tallest feature on the panel and the caption gives the
+    # fraction; the pointer was restating both.
 
     axL.set_yscale("log")
     axL.set_ylim(1e-5, 1.5e1)
@@ -71,8 +65,7 @@ def main():
     axL.set_xticks([-6, -4, -2, 0, 2, 4, 6])
     axL.set_xlabel(r"$\theta_\mathrm{kink}/\sigma$")
     axL.set_ylabel(r"probability density")
-    fs.despine(axL)
-    fs.panel_title(axL, "a", "Same width, different shape")
+    fs.panel(axL, "a")
 
     # ---- (b) tail fraction P(|theta| > k sigma) at integer k ---------------------
     ks = np.array([2, 3, 4, 5])
@@ -84,11 +77,9 @@ def main():
              mew=1.2, lw=1.3, zorder=2)
     axR.plot(ks, tr, "-" + fs.MARKERS["rectilinear"], color=fs.COLORS["rectilinear"],
              ms=5.5, mfc="white", mew=1.4, lw=1.7, zorder=3)
-    # required per-k ratio labels -- consistently centred just above each red marker
-    for k, a, b in zip(ks, tr, ts):
-        axR.annotate(rf"$\times{a/b:.1f}$", (k, a), textcoords="offset points",
-                     xytext=(0, 9), ha="center", va="bottom", fontsize=9,
-                     color=fs.COLORS["rectilinear"])
+    # v4 printed "$\times1.4$" over each red marker.  The two curves are on a
+    # shared log axis, so the ratio is what the vertical gap already shows, and
+    # the caption states the values.
 
     axR.set_yscale("log")
     from matplotlib.ticker import FixedLocator, NullFormatter, FuncFormatter
@@ -100,8 +91,7 @@ def main():
     axR.set_xticks(ks)
     axR.set_xlabel(r"$k$ (threshold in $\sigma$)")
     axR.set_ylabel(r"$P(|\theta_\mathrm{kink}| > k\sigma)$")
-    fs.despine(axR)
-    fs.panel_title(axR, "b", "Excess large-angle kinks")
+    fs.panel(axR, "b")
 
     fs.save(fig, "fig_impact")
     return 0

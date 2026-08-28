@@ -71,11 +71,15 @@ def main():
     axA.xaxis.set_minor_locator(NullLocator())
     axA.set_xlabel(r"control-slab thickness $t$ [mm]")
     axA.set_ylabel(r"core-width residual $\sigma_\mathrm{core}/\theta_0-1$ [\%]")
-    fs.despine(axA)
-    fs.panel_title(axA, "a", "Highland width trend")
+    fs.panel(axA, "a")
 
     # ----------------------- (b) transport closure ------------------------
     axB.axhline(1.0, color=fs.HERO, lw=1.2, zorder=1)
+    # Both topologies are validated at every cell, and at 2.5 mm the two ratios
+    # differ by 1%, so an unoffset draw hides one marker and its whole error bar
+    # behind the other.  Separate them by +/-6% in x, the same disclosed device
+    # the N_eff collapse uses for coincident energies (x is logarithmic).
+    XOFF = {"rectilinear": 1 / 1.06, "gyroid": 1.06}
     for row in TG:
         topo = row["name"]
         color = fs.COLORS[topo]
@@ -84,7 +88,7 @@ def main():
         lo = row["dk4_g4_lo"] / pred
         hi = row["dk4_g4_hi"] / pred
         axB.errorbar(
-            row["cell"], ratio,
+            row["cell"] * XOFF[topo], ratio,
             yerr=[[ratio - lo], [hi - ratio]],
             fmt=fs.MARKERS[topo], ms=6.1, mew=1.1, zorder=4,
             **fs.estyle(200, color), **fs.ebar(color),
@@ -123,8 +127,7 @@ def main():
     axB.legend(handles=[rect_h, gyr_h, foam_h], loc="lower left", fontsize=8.5,
                frameon=False, handletextpad=0.4, labelspacing=0.3,
                borderaxespad=0.4)
-    fs.despine(axB)
-    fs.panel_title(axB, "b", "Transport closure")
+    fs.panel(axB, "b")
 
     fs.save(fig, "fig_validation")
     return 0

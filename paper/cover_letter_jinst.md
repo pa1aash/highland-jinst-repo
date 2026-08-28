@@ -1,5 +1,11 @@
 # Cover letter — Journal of Instrumentation (JINST)
 
+<!-- OUTSTANDING (S2): the title is quoted below in sentence case, but paper/main.tex sets it
+     in Title Case as a recorded deliberate directive (main.tex:62). The JINST author manual
+     sec. 2.1 asks for sentence case ("Only the first letter, acronyms and a persons' name are
+     capitalized"). The two therefore disagree today. Decide once and make both sides match. -->
+<!-- [Date] is the submission date and is left for the author to fill. -->
+
 [Date]
 
 To the Editors, Journal of Instrumentation
@@ -32,8 +38,10 @@ topologies, four fill fractions, and proton kinetic energies from 100 to 1000 Me
 2. **The shape follows a universal microstructure law.** The porosity imprints an excess
    fourth cumulant that follows a single parameter-free law, scaling as the inverse of an
    effective cell count computable from the structure's chord statistics. Full Geant4
-   confirms the measured-path law to the percent level across topologies and three
-   energies. The free straight-chord collapse exponent is $-0.916$; fixing the derived
+   confirms the measured-path law to the percent level in the pooled mean across topologies
+   at 200 and 500 MeV (the pooled closure runs 3.1% low at 1000 MeV), and the
+   $N_\mathrm{eff}^{-1}$ collapse itself holds across all three energies. The free
+   straight-chord collapse exponent is $-0.916$; fixing the derived
    exponent at minus one gives unit closure, while the residual slope shift is carried by
    the stochastic high-fill targets.
 
@@ -55,16 +63,17 @@ topologies, four fill fractions, and proton kinetic energies from 100 to 1000 Me
 The work is squarely within JINST's instrumentation scope: it concerns the material budget
 and tracking behaviour of additively manufactured and foam detector structures, and it gives
 designers a closed-form criterion for when the homogeneous approximation is safe. We
-position the contribution against the closest adjacent work, which uses angular kurtosis as an
-image-quality metric to be minimised through momentum correction (arXiv:2509.12800); in our
+position the contribution against the closest adjacent work, which proposes angular kurtosis
+as an indicator of reconstruction quality and observes it fall under a per-muon momentum
+rescaling (arXiv:2509.12800); in our
 setting the same cumulant mechanics run in the opposite direction, with the geometry
 imprinting the signal rather than the beam degrading it. The manuscript discusses this
 distinction explicitly.
 
 ## Rigour and reproducibility
 
-The study uses no machine learning at any stage. Every quantitative claim is stated with its
-evidence level (full Geant4 confirmation, validated-transport prediction, or consistency
+The study uses no machine learning at any stage. Every load-bearing quantitative claim is
+stated with its evidence level (full Geant4 confirmation, validated-transport prediction, or consistency
 check; the manuscript collects them in one table), every number traces to a named artifact
 with its random seed and code commit, and the fit procedures for the headline results were
 frozen before the corresponding simulation campaigns were run. All figures regenerate from
@@ -72,13 +81,12 @@ tracked data, and the headline campaign was re-run fresh with deterministic seed
 submission.
 
 The manuscript is original, is not under consideration elsewhere, and has no competing
-interests to declare. We suggest reviewers with expertise in silicon tracking detectors,
-Geant4 material modelling, and multiple-scattering tomography.
+interests to declare.
 
 Thank you for your consideration.
 
 Sincerely,
 
-Palaash Gang, on behalf of the authors
-[Institution]
-[Corresponding-author email]
+Palaash Gang, corresponding author, on behalf of the authors
+Indus International School, Pune, India
+palaash.gang@indusschoolpune.com

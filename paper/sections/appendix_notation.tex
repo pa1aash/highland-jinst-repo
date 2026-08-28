@@ -35,10 +35,14 @@ Section~\ref{sec:theory:limits}) are defined where used.
     $\chi(\mathbf{r}_\perp,z)$ & material indicator, $1$ in solid and $0$ in void \\
     $f$ & solid volume (infill) fraction, $f=\langle\chi\rangle$ \\
     $t$ & beam-direction material line-integral (equivalent solid thickness) \\
+    $t_\mathrm{str}$ & straight-chord line integral, evaluated along the undeflected beam direction \\
+    $t_\mathrm{act}$ & actual (wandering) line integral along the multiple-scattering trajectory \\
+    $t_\mathrm{pla}$ & per-proton PLA path length recorded by Geant4, the measured realisation of $t$ \\
     $p(t)$ & distribution of $t$ over the beam ensemble \\
     $\mathrm{Var}(t)$ & variance of the line-integral $t$ \\
     $\Gamma(u)$ & chord autocovariance of $\chi$ at lag $u$ along $z$ \\
     $\ell_\mathrm{int}$ & directional integral correlation length \\
+    $\ell_\perp$ & transverse correlation length of the structure \\
     $N_\mathrm{eff}$ & effective cell count, $f(1-f)L^2/\mathrm{Var}(t)$ \\
     $c$ & lattice or foam cell size \\
     $c_\mathrm{break}$ & cell size below which the straight-chord model for $\mathrm{Var}(t)$ fails \\
@@ -65,6 +69,9 @@ Section~\ref{sec:theory:limits}) are defined where used.
     $W(E)$ & fixed acceptance window for the windowed cumulants \\
     $k_\mathrm{eff}$ & measured-path closure $\Delta\kappa_4/[3a_\mathrm{eff}^2\,\mathrm{Var}(t_\mathrm{pla})]$ (unity when the scale-mixture law holds) \\
     $C\,N_\mathrm{eff}$ & straight-chord consistency ratio (unity when the chord estimate and scale-mixture law both hold) \\
+    $f_\mathrm{width}$ & width-equivalent fill: the solid fraction whose matched slab reproduces the measured $\kappa_2$, i.e.\ $\kappa_2^\mathrm{struct}/(a_\mathrm{eff}L)$ \\
+    $R_\mathrm{width}$ & realised-path width closure $f_\mathrm{width}/(\langle t_\mathrm{pla}\rangle/L)$ (unity when the width is geometry-blind) \\
+    $\lambda_\mathrm{int}$ & nuclear interaction length \\
     $\sigma$ & tail-robust core width of the kink distribution \\
 \end{longtable}
 \endgroup

@@ -59,8 +59,11 @@ precise (Section~\ref{sec:channel}) and quantify what it costs to read.
 
 With full Geant4 transport as the reference, we establish four results. First, a
 width-invariance result, confirmed directly with Geant4. The realised-path width
-closure lies within $1.9\%$ of unity, independent of topology, fill, energy, and
-orientation (Section~\ref{sec:orientation}).
+closure lies within $1.9\%$ of unity, independent of topology, fill, and energy
+(Section~\ref{sec:width}), and of orientation (Section~\ref{sec:orientation}). This
+closure is a self-consistency within a single Geant4 MSC model rather than a calibration
+against an external reference; the qualification is stated in full in
+Section~\ref{sec:width}.
 % SOURCE: e2_results_combined.json + e2_results_m3_1000.json
 % (f_width/(tpla_mean/L) = 0.98095--1.00562 across 52 rows; nominal-fill
 % controls retain a 7.9% envelope from mean-material mismatch)
@@ -86,16 +89,18 @@ recovery scale $c_\mathrm{homog}$ far below any printable or foam feature.
 Finally, we quantify the consequences: what the homogeneous-slab approximation costs a real
 track reconstruction (Section~\ref{sec:impact}), and what it would cost to read the
 fourth-cumulant channel as a microstructure probe (Section~\ref{sec:channel}). Throughout,
-we state for each quantitative claim whether it is confirmed directly with Geant4, predicted
-by the validated transport tool, or shown as a consistency check only; Table~\ref{tab:tiers}
-collects the claims and their evidence.
+we state for each load-bearing quantitative claim whether it is confirmed directly with
+Geant4, predicted by the validated transport tool, or shown as a consistency check only;
+Table~\ref{tab:tiers} collects those claims and their evidence.
 
 This work sits alongside several adjacent literatures. The scattering-based imaging of
 detector material budget operates in the width channel, where the RMS scattering angle of a
 beam through a structured module yields its fractional radiation length, the
-high-resolution-telescope radiation-length-imaging method introduced by Stolzenberg et
-al.~\cite{stolzenberg2017} and applied in the ATLAS ITk and CMS Phase-2 measurements via
-positron MCS~\cite{koch2024,cmstracker2024,poley2021,jansen2018,arling2022}.
+high-resolution-telescope radiation-length-imaging method presented by Stolzenberg et
+al.~\cite{stolzenberg2017}. It has been applied to the ATLAS ITk and CMS Phase-2 modules
+via positron MCS~\cite{koch2024,cmstracker2024}, and pursued in parallel with multi-GeV
+electron beams for material-budget imaging and scattering
+tomography~\cite{jansen2018,poley2021,arling2022}.
 Our Result~1 (the width is geometry-blind to within $1.9\%$ after the
 realised-path correction; Figure~\ref{fig:width_invariance}) is precisely what makes those
 measurements safe on structured modules, and what separates the fourth-moment channel
@@ -138,12 +143,15 @@ channel proposed here.
 Two recent muon-tomography works are the closest adjacent uses of scattering-angle
 statistics. Yu et al.~\cite{yu2024mst} reconstruct with a ``big-voxel and angle-capping''
 scheme that treats long-tail scattering events as noise to be capped; part of that ``noise''
-is precisely the geometry signal read here. Yu et al.~\cite{yu2025momentum} use the
+is precisely the geometry signal read here. Yu et al.~\cite{yu2025momentum} propose the
 angular-distribution kurtosis $K=\mathbb{E}[\theta^4]/\mathbb{E}[\theta^2]^2$ as an
-image-quality metric and minimise it via a per-muon momentum correction; their kurtosis is a
-Gaussian scale mixture over the cosmic-ray momentum spread (mixing variable $1/p^2$; their
-monoenergetic floor $K=2$ is for the space angle, whose Gaussian value is $2$, against $3$
-for the projected angle used here). The underlying mechanism, kurtosis from a Gaussian
+indicator of reconstruction quality, correlated with the structural-similarity index they
+use as their image-quality metric, and observe it fall once a per-muon momentum rescaling
+is applied; they do not optimise against it. Their monoenergetic floor $K=2$ is quoted for
+the three-dimensional space angle, whose Gaussian value is $2$, against $3$ for the
+projected angle used here. Reading their kurtosis as a Gaussian scale mixture over the
+cosmic-ray momentum spread (mixing variable $1/p^2$) is our interpretation rather than a
+claim made in that work. On that reading the underlying mechanism, kurtosis from a Gaussian
 mixture over a spread mixing variable, is the same, but the mixing variable (momentum
 against geometric line integral) and the role (a nuisance to suppress against a signal to
 read) are opposite. The microstructure statistics we use, the two-point function and the
@@ -157,4 +165,6 @@ The paper is organised as follows. Section~\ref{sec:theory} derives the scale-mi
 theory; Sections~\ref{sec:targets} and~\ref{sec:sim} describe the targets, the geometry
 metrology, and the simulation framework; the results, their consequences for track
 reconstruction, the cost of the fourth-cumulant channel, and the discussion follow in
-Sections~\ref{sec:results}--\ref{sec:discussion}.
+Sections~\ref{sec:results}--\ref{sec:discussion}. Appendix~\ref{app:notation} collects the
+notation, and Appendix~\ref{app:configs} tabulates every campaign configuration together with
+its per-configuration results and the QC rule that fired for each excluded row.

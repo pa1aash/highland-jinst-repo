@@ -12,6 +12,9 @@
 \graphicspath{{../figs/}}
 \usepackage{booktabs}
 \usepackage{siunitx}
+% NOTE: this wrapper sets the body in Latin Modern, whose T1 \textmu is correct, so it
+% does NOT need main.tex's \DeclareSIPrefix micro fix (that one repairs a newtx-only
+% Computer-Modern-Sans substitution, and \upmu is undefined without newtxmath).
 \usepackage{xcolor}
 \usepackage{microtype}
 \usepackage{url}

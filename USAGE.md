@@ -15,8 +15,10 @@ make audit    # re-verify every headline number against committed data (claims l
 make help     # list all targets
 ```
 
-None of the above runs a simulation. The full Monte-Carlo campaign (Geant4, ~310 core-hours) is a
-separate path — `make campaign` prints its entry points.
+None of the above runs a simulation. The full Monte-Carlo campaign is a separate path —
+`make campaign` prints its entry points. The seeded campaign itemised in `RUNLOG.csv` is
+~63 core-hours; the AB-MAX and floor-model reruns, which have no committed run log, add
+several times that again.
 
 ## Worked example: reproduce the N_eff collapse figure
 
@@ -62,11 +64,37 @@ stages are marked ●; simulation stages ○.
 | ● `figs/src/fig_*.py` | `data/analysis/*.json`, `results/**` | `figs/fig_*.pdf` | One script per publication figure; shared style in `figstyle.py` |
 | ● `figs/src/fig_mechanism.tex` | — | `figs/fig_mechanism.pdf` | Native TikZ/PGF scale-mixture schematic |
 | ● `tools/make_config_table.py` | `data/analysis/e2_results_combined.json`, `e2_results_m3_1000.json` | `paper/sections/appendix_configs.tex` | Regenerates the 52-row per-configuration table |
+| ○ `pod_abmax.py` | analytic topology definitions; `sim/campaign.py` driver | `data/runs/camp_diamond_*`, `camp_voronoi_*_s{1..4}_*`, `data/geom_stats/voronoi_reseed_seeds.txt` | AB-MAX reruns: diamond rebuilt at `DIAMOND_RES=80` and rerun at `NEVT=30_000_000`, plus 32 Voronoi reseed runs |
 | ● `tools/check_ledger.py` | `paper/claims_ledger.csv` + committed data | (exit 0 / non-zero) | Independent re-verification of headline numbers |
 
 Options common to the analysis scripts: `--energies` selects the energy subset; `--nevt-min`
 (default `500000`) is the per-config statistics floor used in QC; `--out-tag` labels intermediate
 outputs. The figure scripts take no arguments (paths are resolved through `figstyle.py`).
+
+### The diamond voxel resolution (`DIAMOND_RES = 80`)
+
+`make_campaign_voxels.py` voxelises every topology at **res = 32** (78 µm), and that is the
+right resolution for the four periodic and stochastic families. **Diamond is the exception.**
+Its smooth surface is under-resolved at 78 µm, so `pod_abmax.py` rebuilds the four diamond
+fields at **res = 80** (31.25 µm) before the high-statistics rerun, writing over the same
+`data/geom_stats/voxel/diamond_f*_c2.5_camp_vox.raw{,.meta}` stems.
+
+**The published diamond numbers are the res-80 values.** Building diamond at the res-32
+default reproduces neither the published `f_built` nor the geometry behind the published
+`Δκ₄`:
+
+| fill | `f_built` at res 32 | `f_built` at res 80 (published) |
+|---|---|---|
+| 0.20 | 0.200195 | **0.199437** |
+| 0.30 | 0.296875 | **0.300000** |
+| 0.40 | 0.397461 | **0.399438** |
+| 0.50 | 0.500000 | **0.500000** |
+
+So run `pod_abmax.py` — not `make_campaign_voxels.py diamond <fill>` — when reproducing any
+diamond row. The rebuild is analytic and deterministic (no RNG), so it regenerates the exact
+published fields on any machine; the `.raw` fields themselves are gitignored and are meant to
+be regenerated rather than downloaded. The committed `.raw.meta` sidecars record the res-80
+grid (`240 240 320 0.031250 2.500000`).
 
 ## Expected behaviour (verifiable invariants)
 

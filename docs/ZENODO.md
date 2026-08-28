@@ -49,5 +49,9 @@ foam; Geant4; effective cell count; fourth cumulant
 
 ## Deposit contents (what to upload)
 sim/ geom/ analysis/ tools/ figs/src/ paper/ data/analysis/ data/geom_stats/*.md + *.json +
-seed records, RUNLOG.csv, CAMPAIGN_LOG.tsv, environment.yml, run_smoke.sh, LICENSE, LICENSE-data,
+seed records, RUNLOG.csv, pod_abmax.py, environment.yml, run_smoke.sh, LICENSE, LICENSE-data,
 README.md, docs/. EXCLUDE: raw `*.root` (regenerable), build artifacts, `overleaf_jinst/`.
+
+`CAMPAIGN_LOG.tsv` was previously listed here but has never been committed to the repository
+and is not present in the v1.0.0 deposit; it is gitignored at `data/runs/CAMPAIGN_LOG.tsv`.
+Do not list it as deposit contents unless it is actually recovered and added.

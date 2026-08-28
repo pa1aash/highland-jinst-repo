@@ -119,8 +119,7 @@ def main():
     ax.set_yticklabels(["0.01", "0.03", "0.1", "0.3", "1"])
     ax.yaxis.set_minor_formatter(NullFormatter())
     ax.set_ylabel(r"normalised excess fourth cumulant $C$")
-    fs.despine(ax)
-    fs.panel_title(ax, "a", "Three-energy scale collapse")
+    fs.panel(ax, "a")
 
     # One structured legend: the second column also discloses both QC states.
     header = lambda label: Line2D([], [], marker="none", ls="none",
@@ -145,34 +144,32 @@ def main():
         [], [], marker="x", ls="none", color=fs.HERO, mew=1.0, ms=5.8,
         label="window-clipped (excl.)"
     )
-    # Seven entries per column (Matplotlib fills columns top-to-bottom).
-    handles = [header("Energy"), *energy_h, blank, blank, blank,
-               header("Topology / QC"), *topo_h, diamond_h, window_h]
-    leg_main = ax.legend(
-        handles=handles, ncol=2, loc="upper right", fontsize=8.5,
-        columnspacing=1.0, handletextpad=0.42, labelspacing=0.25,
-        borderaxespad=0.25,
-    )
-    ax.add_artist(leg_main)
-    # The two reference lines are labelled here (horizontally) rather than with
-    # rotated in-plot text.
+    # ONE legend.  v4 carried two on this panel -- the marker key at upper right
+    # and a separate line key at lower left -- which broke the paper-wide
+    # one-legend-per-figure rule on the paper's headline figure.  The two
+    # reference lines are now the last block of the energy column.
     line_handles = [
-        Line2D([], [], color=fs.HERO, lw=2.0, ls="-",
+        Line2D([], [], color=fs.HERO, lw=1.6, ls="-",
                label=r"derived $C=N_\mathrm{eff}^{-1}$"),
         Line2D([], [], color=fs.MUTE, lw=fs.LW_FIT, ls=fs.DASH_FIT,
                label=r"pooled fit"),
     ]
-    ax.legend(handles=line_handles, loc="lower left", fontsize=8.5,
-              frameon=False, handlelength=2.6, labelspacing=0.3,
-              borderaxespad=0.6)
-
-    axr.axhspan(0.9, 1.1, color=fs.FAINT, alpha=0.28, lw=0, zorder=0)
-    axr.axhline(1.0, color=fs.HERO, lw=1.3, zorder=1)
-    axr.text(
-        0.012, 1.105, r"$\pm10\%$ reference",
-        transform=axr.get_yaxis_transform(), fontsize=8.5,
-        color=fs.MUTE, ha="left", va="bottom"
+    col_energy = [header("Energy"), *energy_h, blank,
+                  header("Scaling"), *line_handles]
+    col_topo = [header("Topology / QC"), *topo_h, diamond_h, window_h]
+    # Matplotlib fills multi-column legends by column, so both must be equal length.
+    n = max(len(col_energy), len(col_topo))
+    col_energy += [blank] * (n - len(col_energy))
+    col_topo += [blank] * (n - len(col_topo))
+    ax.legend(
+        handles=col_energy + col_topo, ncol=2, loc="lower left", fontsize=8.5,
+        columnspacing=1.0, handletextpad=0.42, labelspacing=0.25,
+        handlelength=2.2, borderaxespad=0.5,
     )
+
+    axr.axhline(1.0, color=fs.HERO, lw=fs.LW_REF, zorder=1)
+    for edge in (0.9, 1.1):
+        axr.axhline(edge, color=fs.MUTE, lw=0.7, ls=(0, (4, 3)), zorder=1)
     axr.set_xscale("log")
     axr.set_xticks([2, 3, 5, 10, 20])
     axr.set_xticklabels(["2", "3", "5", "10", "20"])
@@ -181,8 +178,7 @@ def main():
     axr.set_yticks([0.1, 0.5, 1.0, 1.5])
     axr.set_xlabel(r"effective cell count $N_\mathrm{eff}=f(1-f)L^2/\mathrm{Var}(t)$")
     axr.set_ylabel(r"$C\,N_\mathrm{eff}$")
-    fs.despine(axr)
-    fs.panel_title(axr, "b", "Closure about the derived law")
+    fs.panel(axr, "b")
 
     fs.save(fig, "fig_neff_collapse_3energy")
     return 0

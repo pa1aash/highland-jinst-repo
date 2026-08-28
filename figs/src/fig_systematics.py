@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Model robustness of the fourth-cumulant results.
 
-  (a) matched four-configuration periodic-subset collapse slopes under the locked
-      WentzelVI and alternative Urban MSC models.  Both models are recomputed from
-      the same rows in e5_msc_systematic.json; error bars are honest two-sided 95%
-      Student-t OLS intervals (n=4, two residual degrees of freedom).
-  (b) the directly simulated foam-scale excess kurtosis at the 0.2 mm rectilinear
-      cell under the two MSC models.
+Matched four-configuration periodic-subset collapse slopes under the locked
+WentzelVI and alternative Urban MSC models.  Both models are recomputed from the
+same rows in e5_msc_systematic.json; error bars are honest two-sided 95% Student-t
+OLS intervals (n=4, two residual degrees of freedom).
+
+The foam-scale excess kurtosis under the two MSC models was panel (b) through v4:
+a lollipop chart carrying two numbers (1.97 and 0.90).  Two numbers are a table
+row, not a figure panel; they now sit in Table tab:systematics.
 
 The scenario/configuration magnitude budget (Urban-MSC and fabrication shifts of
 the deconvolved Delta kappa_4) is tabulated in the discussion (Table tab:systematics),
@@ -29,7 +31,9 @@ import matplotlib.pyplot as plt
 
 E5 = fs.load("e5_msc_systematic.json")
 
-MSC = "#6f4c8b"          # alternative Urban MSC model (distinct from topology colours)
+# The two MSC models separate by marker shape and fill plus a value contrast
+# (black / grey), never by hue: v4 gave Urban an off-palette purple that appeared
+# in no other figure and collided with Schwarz-P under the Petroff sequence.
 MATCHED = {
     "rectilinear_f40",
     "gyroid_f20",
@@ -85,18 +89,15 @@ def matched_periodic_slope(energy, model):
 
 
 def main():
-    fig, (axA, axB) = plt.subplots(
-        1, 2, figsize=(fs.FULL, fs.FULL * 0.44),
-        gridspec_kw={"width_ratios": (1.12, 0.88)},
-    )
+    fig, ax = plt.subplots(figsize=(fs.W062, fs.W062 * 0.82))
 
     encodings = {
-        "locked": dict(label="WentzelVI", offset=-0.11, marker="o", colour=fs.HERO,
-                       mfc=fs.HERO),
-        "alt": dict(label="Urban", offset=0.11, marker="s", colour=MSC, mfc="white"),
+        "locked": dict(label="WentzelVI", offset=-0.11, marker="o",
+                       colour=fs.HERO, mfc=fs.HERO),
+        "alt": dict(label="Urban", offset=0.11, marker="s",
+                    colour=fs.MUTE, mfc="white"),
     }
 
-    # ------------------------------------------------------------------ panel a
     # Same four periodic configurations under both models at each energy.  With
     # n=4, the honest t intervals are necessarily broad; that is part of the result.
     energies = (200, 500)
@@ -106,64 +107,30 @@ def main():
         centre = np.array([v[0] for v in vals])
         lower = np.array([v[1] for v in vals])
         upper = np.array([v[2] for v in vals])
-        axA.errorbar(
+        ax.errorbar(
             xbase + style["offset"], centre,
             yerr=[centre - lower, upper - centre],
-            fmt=style["marker"], ms=6.2, mfc=style["mfc"],
+            fmt=style["marker"], ms=6.0, mfc=style["mfc"],
             mec=style["colour"], mew=1.2, ecolor=style["colour"],
-            elinewidth=1.0, capsize=3.0, capthick=0.9, ls="", zorder=4,
+            elinewidth=1.0, capsize=2.6, capthick=0.9, ls="", zorder=4,
             label=style["label"],
         )
 
-    axA.axhline(-1.0, color=fs.MUTE, lw=1.0, ls=(0, (4, 3)), zorder=1)
-    axA.text(0.50, -0.955, r"derived $-1$", fontsize=8.5, color=fs.MUTE,
-             ha="center", va="bottom")
-    axA.set_xlim(-0.42, 1.42)
-    axA.set_ylim(-1.82, -0.02)
-    axA.set_xticks(xbase)
-    axA.set_xticklabels(["200", "500"])
-    axA.set_yticks([-1.8, -1.4, -1.0, -0.6, -0.2])
-    axA.set_xlabel(r"proton energy [\si{MeV}]")
-    axA.set_ylabel(r"collapse exponent")
-    axA.legend(
-        loc="upper center", bbox_to_anchor=(0.5, 1.00), ncol=2,
-        fontsize=8.5, frameon=False,
-        handletextpad=0.4, columnspacing=1.0, borderaxespad=0.25,
+    # The derived exponent.  v4 wrote "derived $-1$" beside it; the caption says so.
+    ax.axhline(-1.0, color=fs.MUTE, lw=0.8, ls=(0, (4, 3)), zorder=1)
+    ax.set_xlim(-0.42, 1.42)
+    ax.set_ylim(-1.82, -0.02)
+    ax.set_xticks(xbase)
+    ax.set_xticklabels(["200", "500"])
+    ax.set_yticks([-1.8, -1.4, -1.0, -0.6, -0.2])
+    ax.set_xlabel(r"proton energy [\si{MeV}]")
+    ax.set_ylabel(r"collapse exponent")
+    ax.legend(
+        loc="lower left", fontsize=8.5, frameon=False,
+        handletextpad=0.4, borderaxespad=0.6,
     )
-    fs.despine(axA)
-    fs.panel_title(axA, "a", "Matched periodic-subset scaling")
-
-    # ------------------------------------------------------------------ panel b
-    gamma_locked = float(E5["foam"]["locked_gamma2_g4"])
-    gamma_urban = float(E5["foam"]["measured_gamma2_alt"])
-    foam_rows = [
-        (1, gamma_locked, encodings["locked"]),
-        (0, gamma_urban, encodings["alt"]),
-    ]
-    for y, value, style in foam_rows:
-        line_style = "-" if style["label"] == "WentzelVI" else (0, (3, 2))
-        axB.plot([0, value], [y, y], color=style["colour"], lw=1.8,
-                 ls=line_style, zorder=2)
-        axB.plot(
-            value, y, marker=style["marker"], ms=7.2, mfc=style["mfc"],
-            mec=style["colour"], mew=1.2, ls="", zorder=4,
-        )
-        axB.text(value + 0.10, y, f"{value:.2f}", fontsize=9.0,
-                 color=style["colour"], ha="left", va="center")
-
-    axB.axvline(0.0, color=fs.MUTE, lw=0.8, zorder=1)
-    axB.set_xlim(-0.05, 2.35)
-    axB.set_ylim(-0.65, 1.55)
-    axB.set_xticks([0, 1, 2])
-    axB.set_yticks([1, 0])
-    axB.set_yticklabels(["WentzelVI", "Urban"], fontsize=8.7)
-    axB.set_xlabel(r"foam-scale excess kurtosis $\gamma_2$")
-    axB.text(
-        0.03, -0.48, r"homogeneous: $\gamma_2=0$", fontsize=8.5,
-        color=fs.MUTE, ha="left", va="center",
-    )
-    fs.despine(axB)
-    fs.panel_title(axB, "b", "Foam-scale shape")
+    # Two discrete beam energies: the slots are categorical.
+    fs.nominor(ax, "x")
 
     fs.save(fig, "fig_systematics")
     return 0

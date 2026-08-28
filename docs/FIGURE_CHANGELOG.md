@@ -1,5 +1,57 @@
 # Figure changelog
 
+## HEP-convention restyle and re-pack (2026-08-27)
+
+Driven by a measured comparison against nine adjacent papers (Larmier JQSRT, Kiedrowski
+& Vu, Jansen & Schutze APL, Feher, Weber, Bisanz JINST, Poley JINST, CMS Tracker JINST).
+Figure density there splits cleanly: transport-theory papers run 0.22-0.29 figures/page,
+JINST instrumentation papers 0.45-0.86.  This manuscript sat at 0.26 -- theory density in
+an instrumentation venue.  The conclusion was *not* to pad: the carbon material-transfer
+result (`results/M4/carbon.json`) was checked as a candidate figure and rejected, since
+two of its four points are floor-dominated and disclosed as qualitative.  It stays a table.
+
+**Frame.**  `figstyle.py` v4 set `xtick.direction: out` and stripped the top/right spines
+via `despine()`.  That is a data-journalism idiom.  v5 follows the HEP convention used by
+every LHC collaboration (mplhep's ATLAS/CMS sheets): closed four-spine box, ticks inward
+on all four sides, minor ticks on.  `despine()` and `panel_title()` are gone.
+
+**Colour.**  Replaced the ad-hoc muted palette with the Petroff colour-vision-deficiency-safe
+sequence (arXiv:2107.02270) as shipped by mplhep, one fixed hue per topology.  Schwarz-P
+moves green -> purple, which also absorbs the off-palette purple `fig_systematics` had
+invented for the Urban MSC model; the two MSC models now separate by marker and value
+contrast, never by hue.  The body font stays newtx/Times to match the JINST text -- the one
+deliberate departure from mplhep, which is sans only because ROOT is.
+
+**Annotation purge.**  The caption is now the only prose.  Removed, as duplicating the
+caption verbatim: `fig_geometry`'s five-line text block and red beam arrow; `fig_boundary`'s
+two-headed `>=10^2x` arrow, `5 um sweep floor` and `shape recovery (extrapolated)` labels,
+`foam / print pores` band labels and `c_break` label; `fig_impact`'s `void channel, 34%`
+leader line and per-marker `x1.4` ratios; `fig_pt`'s `P(t=0)=...` atoms and `designed fL`;
+`fig_systematics`'s `derived -1` and `homogeneous: gamma_2 = 0`; `fig_rocking`'s
+`prediction only` and `tan alpha = 1/4`; `fig_affordability`'s inline `20%`/`10%` and
+`open: sqrt(N) extrapolation`; `fig_mechanism`'s per-ray `t = 7.4 mm, w = 0.20`.
+Descriptive panel headers became bare `(a)`/`(b)`, matching every adjacent paper measured.
+Direct coloured curve labels became legend entries in `fig_boundary`, `fig_rocking` and
+`fig_affordability`.  `fig_neff_collapse_3energy` carried two legends on the paper's
+headline panel; they are merged into one.  Every removed value was checked into, or was
+already present in, its caption.
+
+**Re-pack.**  `fig_width_invariance` panel (b) -- the parameter-free `y=x` scale-mixture
+closure, the mechanism proof of the paper -- was subordinate to a figure titled about
+width.  Split out as `fig_scale_mixture` (fig:scale_mixture), shown at 0.78\linewidth.
+`fig_systematics` panel (b) was a lollipop chart carrying two numbers (1.97 and 0.90) that
+the discussion text already states in prose; dropped, leaving a single panel at
+0.62\linewidth.  Active set: eleven -> twelve figures.
+
+**Fixed along the way.**  `fig_systematics` was built at 0.62 x linewidth but included at
+`width=\linewidth`, which scaled it 1.61x and would have printed its 8.5 pt labels at
+~13.7 pt.  Separately, the four `diamond_*_camp_vox.raw` voxel fields on disk were stale
+res-32 leftovers whose committed `.raw.meta` already declared the published res-80 AB-MAX
+geometry (240x240x320); `make figures` crashed on the reshape.  Regenerated at
+DIAMOND_RES=80, which also un-blocks the build and renders the diamond panel of
+`fig_geometry` at its published resolution.
+
+
 ## From-scratch publication redesign (2026-07-12)
 
 - Replaced the mechanism with a native TikZ/PGFPlots figure whose chord lengths,

@@ -1,0 +1,24 @@
+% =====================================================================
+% DATA AND CODE AVAILABILITY.  Promoted out of the Conclusions to a top-level unnumbered
+% section placed after the appendices: JINST asks for this statement "at the end of
+% articles ... to improve their discoverability", and as a \subsection* inside Conclusions it
+% was unnumbered, absent from the table of contents, and followed by both appendices and the
+% full reference list.  \addcontentsline restores the TOC entry.
+% =====================================================================
+\section*{Data and code availability}
+\addcontentsline{toc}{section}{Data and code availability}
+The Geant4 application and physics-list configuration, the analytic and voxel geometry
+generators, the transport-aware ray-tracer, and the cumulant-analysis and deconvolution
+pipeline, together with the recorded Voronoi seeds, are openly available in a Zenodo
+repository, and may be cited as:
+% AUTHOR-ONLY PLACEHOLDER 2 of 2 (Zenodo DOI).
+% Insert the v1.0.1 DOI after redeposit; do NOT cite v1.0.0 (10.5281/zenodo.21402860) --
+% that archive was deposited from a different repository (pa1aash/mcs-detector @ 2d4a4ad)
+% and is stale: 9 of 13 figure scripts predate the current figures, its own README still
+% reads "pending deposit", sim/README.md still says "stubs only", e2_results.json is
+% missing, and the diamond sidecars carry the pre-rerun n_events.  The S4/B16 fixes for all
+% of that are staged on this branch; the upload itself is the author's to make.
+% The concept DOI 10.5281/zenodo.21402859 always resolves to the latest version if a
+% version-independent citation is preferred.
+[ZENODO DOI --- AUTHOR TO COMPLETE AFTER DEPOSIT]. Every campaign configuration in
+Table~\ref{tab:configs} is reproducible from the recorded seeds.

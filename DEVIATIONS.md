@@ -6,6 +6,52 @@ is recorded here (with rationale) rather than silently "fixed". Newest first.
 
 ---
 
+## D11 (2026-08-15) — gate remediation: three provenance/attribution defects found and corrected
+
+Found while resolving the pre-submission gate audit. Recorded here rather than silently
+fixed, per Ground Rule 2/3. All three were verified by direct recomputation from the
+committed data.
+
+**(a) Diamond provenance was pre-AB-MAX (CORRECTED).** `pod_abmax.py` rebuilds the four
+diamond fields at `DIAMOND_RES = 80` and reruns them at `NEVT = 30,000,000`, overwriting the
+same `diamond_f*_c2.5_camp_vox` stems. The committed provenance was never updated: eight
+`data/runs/camp_diamond_f*_E{200,500}.root.meta.json` sidecars still recorded
+`n_events = 1,000,000`, and the four `.raw.meta` files still recorded the res-32 grid
+`96 96 128 0.078125`. Confirmed by rebuilding the analytic diamond field at both
+resolutions: res 80 reproduces the published `f_built` exactly at all four fills
+(0.199437 / 0.300000 / 0.399438 / 0.500000) and res 32 reproduces none of them. The eight
+sidecars and four `.raw.meta` files have been corrected to what was actually used. The
+res-80 `.raw` fields themselves are gitignored and were never pulled back from the compute
+box, but the rebuild is analytic and deterministic, so they regenerate exactly; the
+`DIAMOND_RES = 80` caveat is now documented in `USAGE.md` and `pod_abmax.py` is listed in
+the Makefile `campaign` target.
+
+**(b) Four diamond `thin` flags are stale (NOT changed — flagged).** Applying the QC rule in
+`analysis/e2_analysis.py:256-257` to the rows' own stored `dk4`/`dk4_lo`/`dk4_hi` values,
+exactly 4 of the 40 rows in `e2_results_combined.json` disagree with their stored `thin`
+flag: `camp_diamond_f{20,30}_E{200,500}` are flagged thin but pass all three gates
+(CI/|dk4| = 0.226, 0.292, 0.186, 0.270; all < 0.30, all at 3e7 events). The other 36 rows
+are self-consistent. The AB-MAX rerun updated `dk4` and its interval but the flags were
+carried over from the pre-rerun tier. **The flags have deliberately not been recomputed**:
+restoring those four rows moves the periodic-family collapse exponent from −0.933 to −1.002
+(recomputed this pass; R² 0.984 → 0.994), which is a physics decision requiring co-author
+sign-off, not a bookkeeping fix. See `docs/REFEREE_BRIEFS.md` R2. Figure 5's caption has
+been corrected to disclose that a structural diamond exclusion is applied in addition to
+the three stated gates.
+
+**(c) Wandering-model median was misattributed (CORRECTED).** §5.7 reported the analytic
+wandering model as reproducing the transport-computed suppression "to a median ~10% for the
+smooth gyroid ... but exceeds 15% for the sharp rectilinear lattice". The stored
+`median_rel_err_ratio = 0.0989` in `results/N2/wandering.json` is correct and reproducible,
+but it is the median over the 20-row `ratio_mc < 0.97` subset **pooled over both
+topologies** (`analysis/n2_wandering.py:127-129`), not the gyroid figure. Recomputed on that
+same subset: pooled 9.89%, **gyroid 12.48%, rectilinear 7.49%** — i.e. the gyroid is the
+worse of the two, inverting the text's ordering. Worst case is 61.38% (rectilinear,
+c = 0.15 mm, 100 MeV). The text has been restated to the recomputed values. No data file was
+changed; the stored scalar was right and the prose was wrong.
+
+---
+
 ## D10 (2026-07-11) — RESOLVED (blind multi-agent adjudication): collapse exponent adopted as −0.92, reframed as the straight-chord-N_eff summary error on an exactly-closing law; committed −0.98/"brackets −1" retired
 
 **What happened.** The P7 seeded re-run (54/54, deterministic seeds) reproduced every

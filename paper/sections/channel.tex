@@ -24,13 +24,13 @@ that channel costs and what it can and cannot identify.
 \label{sec:afford}
 The geometry signal is a small deconvolved fourth cumulant, so its statistical cost is set
 by the signal size. Scaling the simulated campaign $\Delta\kappa_4$ fractional confidence
-interval by the moment-estimator law (standard error $\propto 1/\sqrt{N}$), a
-printable-relevant configuration (rectilinear or gyroid, $N_\mathrm{eff}\sim\!2\!-\!4$)
-resolves the deconvolved $\Delta\kappa_4$ to $10\%$ in $\sim\!3\!-\!9\times10^6$ protons,
+interval by the moment-estimator law (standard error $\propto 1/\sqrt{N}$) gives the
+following. A printable-relevant configuration (rectilinear or gyroid, $N_\mathrm{eff}\sim\!2$--$4$)
+resolves the deconvolved $\Delta\kappa_4$ to $10\%$ in $\sim\!3$--$9\times10^6$ protons,
 and the hardest \emph{resolved} stochastic case---the fitted Voronoi points at
 $f=0.40$--$0.50$; the lower-fill Voronoi points are floor-dominated and excluded from the
 collapse fit (Section~\ref{sec:collapse}), so they do not set a resolved cost---to $10\%$ in
-$\sim\!5\!-\!8\times10^7$ (Figure~\ref{fig:affordability}).
+$\sim\!5$--$8\times10^7$ (Figure~\ref{fig:affordability}).
 % SOURCE: N@10% = N_have*(cif/0.10)^2 (analysis/e3_affordability.py:83) on the committed
 %   e2_results_combined.json fitted Voronoi rows: f40 5.0e7/6.1e7, f50 7.1e7/7.6e7 (200/500 MeV);
 %   rect f40 2.95e6, gyroid f40 9.33e6. Re-anchored off the EXCLUDED voronoi f30 (was 1.68e8) per
@@ -44,10 +44,10 @@ the hardest resolved stochastic case.
 
 The shape channel is more expensive than the established width (Highland) channel. To reach
 the same fractional precision on its respective observable, the fourth-moment channel costs
-$\sim\!10^3\!-\!10^4\times$ more protons than the width channel for the printable
-configurations, rising to $\sim\!10^5\times$ for the hardest resolved (fitted Voronoi)
+$6\times10^3$--$3\times10^4$ times more protons than the width channel for the printable
+configurations, rising to $2$--$3\times10^5$ for the hardest resolved (fitted Voronoi)
 stochastic case. The penalty is the product of a moment-order factor
-($\sim\!30\!-\!70\times$, fourth against second moment) and a small-signal, deconvolution
+($\sim\!30$--$70\times$, fourth against second moment) and a small-signal, deconvolution
 factor: the geometry $\Delta\kappa_4$ is a small excess on a large intrinsic floor.
 % SOURCE: e3_affordability.md (cost-ratio table + decomposition)
 The claim is therefore feasibility, not cheapness: the shape channel is resolvable in
@@ -69,7 +69,7 @@ no beam measurement here (Section~\ref{sec:limitations}).
   converts to beam time at the demonstrated \SI{1}{MHz} proton-CT
   rate~\cite{johnson2017}; dotted lines mark the $20$ and $10\%$ targets. For the
   printable configurations, the width channel reaches the same fractional precision
-  with $10^3$--$10^4$ times fewer protons, far off scale to the left; the stochastic
+  with some $10^4$ times fewer protons, far off scale to the left; the stochastic
   case is costlier (see text). (b) Relative $1\sigma$ bootstrap
   width of the recovered $(f,N_\mathrm{eff})$ for the anchored rectilinear $f=0.30$
   \SI{200}{MeV} run: filled markers are genuine bootstrap resamples at each $N$;
@@ -141,10 +141,10 @@ scale $N_\mathrm{eff}$ is metrologically accessible, at the fourth-moment proton
 there.
 
 \subsection{Summary of claims and their evidence}
-Each quantitative claim in this paper rests on one of three evidence levels: confirmed
-directly with full Geant4 transport; predicted by the transport tool, which is itself
-validated against Geant4 in the regimes Geant4 can reach; or shown as a consistency check
-only. Table~\ref{tab:tiers} collects the claims and their evidence.
+Each load-bearing quantitative claim in this paper rests on one of three evidence levels:
+confirmed directly with full Geant4 transport; predicted by the transport tool, which is
+itself validated against Geant4 in the regimes Geant4 can reach; or shown as a consistency
+check only. Table~\ref{tab:tiers} collects those claims and their evidence.
 
 \begin{table}[t]
   \centering
@@ -158,9 +158,12 @@ only. Table~\ref{tab:tiers} collects the claims and their evidence.
     \midrule
     Realised-path width closure $R_\mathrm{width}=1$ to $1.9\%$ &
       Geant4: 52 configurations, five topologies, three energies \\
-    $\Delta\kappa_4=3a^2\mathrm{Var}(t)$ law ($k_\mathrm{eff}=1.00\pm0.01$);
-      $N_\mathrm{eff}^{-1}$ collapse (exponent $-0.92$) &
-      Geant4 at 200, 500, and 1000 MeV \\
+    $\Delta\kappa_4=3a^2\mathrm{Var}(t)$ law
+      ($k_\mathrm{eff}=1.00\pm0.01$, s.e.m.\ over 28 configurations) &
+      Geant4 at \SI{200}{} and \SI{500}{MeV}; the pooled closure runs $3.1\%$ low at
+      \SI{1000}{MeV} \\
+    $N_\mathrm{eff}^{-1}$ collapse (all-topology pooled exponent $-0.92$) &
+      Geant4 at \SI{200}{}, \SI{500}{} and \SI{1000}{MeV} \\
     $\gamma_2$ at the \SI{2.5}{mm} printable cell ($\approx\!2.2$/$1.2$) &
       Geant4, both topologies \\
     $c_\mathrm{break}(p)$ location &

@@ -28,7 +28,6 @@ from matplotlib.colors import LinearSegmentedColormap, Normalize
 VOX = os.path.join(fs.ROOT, "data", "geom_stats", "voxel")
 TOPOS = ["rectilinear", "schwarzp", "gyroid", "diamond", "voronoi"]
 CELL = 2.5
-BEAM = "#b23a48"
 
 # void = white, more solid = darker ink (same solid/void reading as before).
 CMAP = LinearSegmentedColormap.from_list(
@@ -74,36 +73,26 @@ def main() -> int:
         ax.set_xticks([]); ax.set_yticks([])
         for s in ax.spines.values():
             s.set_color(fs.HERO); s.set_linewidth(0.6)
-        ax.text(0.5, 1.06, fs.TOPO_LABEL[name], transform=ax.transAxes,
-                ha="center", va="bottom", fontsize=10.0, color=fs.HERO)
-        ax.text(0.03, 0.965, rf"\textbf{{({chr(97 + i)})}}",
-                transform=ax.transAxes, ha="left", va="top",
-                fontsize=10.5, color=fs.HERO)
+        ax.text(0.5, 1.04,
+                rf"\textbf{{({chr(97 + i)})}}\quad {fs.TOPO_LABEL[name]}",
+                transform=ax.transAxes, ha="center", va="bottom",
+                fontsize=10.0, color=fs.HERO)
 
-    # legend / colourbar / beam key
+    # Shared scale bar in the free grid slot.  Through v4 this slot also carried
+    # five lines of prose ("map: solid path t(x,y)", "white: open channel", "dark:
+    # full 2.5 mm solid", "2.5 mm cell, f=0.40 nominal") and a red beam arrow --
+    # every one of which the caption already states verbatim.  Only the colour
+    # scale, which the caption cannot supply, remains.
     lx = fig.add_subplot(gs[1, 2]); lx.axis("off")
     lx.set_xlim(0, 1); lx.set_ylim(0, 1)
-    lx.text(0.02, 0.93, r"map: solid path $t(x,y)$", fontsize=9,
-            color=fs.HERO, va="top")
-    lx.text(0.02, 0.80, r"a $+z$ proton crosses", fontsize=9,
-            color=fs.HERO, va="top")
-    lx.annotate("", xy=(0.93, 0.94), xytext=(0.93, 0.68),
-                arrowprops=dict(arrowstyle="-|>", mutation_scale=12,
-                                color=BEAM, lw=1.35))
-    lx.text(0.885, 0.81, r"beam $+z$", fontsize=9, color=BEAM,
-            ha="right", va="center")
-    cax = lx.inset_axes([0.04, 0.58, 0.80, 0.075])
+    cax = lx.inset_axes([0.06, 0.46, 0.84, 0.085])
     sm = cm.ScalarMappable(cmap=CMAP, norm=Normalize(0, CELL))
     cb = fig.colorbar(sm, cax=cax, orientation="horizontal")
     cb.set_ticks([0, 1.0, 2.5])
-    cb.ax.tick_params(labelsize=8.5, length=2.5)
-    cb.set_label(r"solid path length $t$ [\si{mm}]", fontsize=9, labelpad=2)
-    lx.text(0.02, 0.30, r"white: open channel ($t\!\approx\!0$)", fontsize=8.4,
-            color=fs.HERO, va="center")
-    lx.text(0.02, 0.18, r"dark: full \SI{2.5}{mm} solid", fontsize=8.4,
-            color=fs.HERO, va="center")
-    lx.text(0.02, 0.06, r"\SI{2.5}{mm} cell, $f=0.40$ nominal", fontsize=8.4,
-            color=fs.HERO, va="center")
+    cb.ax.tick_params(labelsize=9, length=2.5, which="major")
+    cb.ax.minorticks_off()
+    cb.outline.set_linewidth(0.6)
+    cb.set_label(r"solid path length $t$ [\si{mm}]", fontsize=9.5, labelpad=3)
 
     with plt.rc_context({"figure.constrained_layout.use": False}):
         fig.subplots_adjust(left=0.02, right=0.985, bottom=0.055, top=0.92)

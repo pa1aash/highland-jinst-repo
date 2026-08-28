@@ -175,7 +175,10 @@ def main():
              color=fs.MUTE, ha="left", va="bottom")
     axB.text(-8.5, marg.max() * 0.705, r"Gaussian (dashed)", fontsize=7.8,
              color=fs.MUTE, ha="left", va="bottom")
-    fs.despine(axB)
+    # ARCHIVAL: superseded by make_fig_mechanism.py + fig_mechanism.tex (TikZ),
+    # which is what paper/Makefile builds.  figstyle v5 dropped despine() when
+    # the figure set moved to the HEP closed-box frame; left as a no-op here so
+    # this unbuilt script still imports.
     fs.panel(axB, "b", dy=1.0)
 
     # inset: heavy tails on a log axis
@@ -190,7 +193,6 @@ def main():
     for lab in axi.get_yticklabels() + axi.get_xticklabels():
         lab.set_bbox(dict(facecolor="white", edgecolor="none", pad=0.7))
     axi.set_title(r"heavy tails", fontsize=7.8, pad=2)
-    fs.despine(axi)
 
     fs.save(fig, "fig_mechanism_prototype")   # never overwrite the real TikZ figure
     return 0

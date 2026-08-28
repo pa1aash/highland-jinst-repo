@@ -23,7 +23,7 @@ PLA ($\mathrm{C_3H_4O_2}$, $\rho=\SI{1.24}{g/cm^3}$) is the solid phase.
   proton crosses as a function of transverse entry point, through one \SI{2.5}{mm} cell
   of the unfiltered as-built $f=0.40$ campaign voxel field: white is an open channel
   ($t\!\approx\!0$) and dark is a full \SI{2.5}{mm} of solid. This is the geometric input
-  to the scale-mixture law -- the distribution $p(t)$ (Figure~\ref{fig:pt}) is its
+  to the scale-mixture law---the distribution $p(t)$ (Figure~\ref{fig:pt}) is its
   histogram. For the four periodic lattices the map mean equals $f$ times the cell depth
   (\SI{1.0}{mm} at $f=0.40$) and the cell is one period; the topologies differ only in the
   \emph{spatial variance} of $t$ (small and near-uniform for diamond, strongly bimodal for
@@ -70,9 +70,12 @@ geometric-distribution level.
   rectilinear, gyroid, and Voronoi campaign voxel fields at $f=0.40$. The filled
   steps are probability per fixed \SI{0.2}{mm} bin on one shared vertical scale;
   the lollipops at $t=0$ and $t=L$ are literal endpoint probabilities on that same
-  scale. The dashed line is the common designed mean $fL=\SI{4}{mm}$; the
+  scale, and carry $P(t{=}0)=0.25$, $0.16$ and $0$ and $P(t{=}L)=0.19$, $0.05$ and
+  $0$ for rectilinear, gyroid and Voronoi respectively. The dashed line is the
+  common designed mean $fL=\SI{4}{mm}$; the
   voxel-field means span only $3.97$--\SI{4.00}{mm}, while $\mathrm{Var}(t)$,
-  and hence $N_\mathrm{eff}$ (panel labels), differs by a factor $4.5$.}
+  and hence $N_\mathrm{eff}$, differs by a factor $4.5$ across the three
+  ($N_\mathrm{eff}=2.1$, $3.9$ and $9.3$ in panel order).}
   \label{fig:pt}
 \end{figure}
 
@@ -91,7 +94,7 @@ unphysical, even negative, $\Delta\kappa_4$ for $f\neq0.40$.
 %   (SOLID_THICKS = {2,3,4,5} mm = f*L for f in {0.2,0.3,0.4,0.5})
 
 \subsection{Print-realism inputs}
-To assess sensitivity to additive-manufacturing artifacts (Section~\ref{sec:sim},
+To assess sensitivity to additive-manufacturing artefacts (Section~\ref{sec:systematics},
 print-realism systematic), the as-built voxel field is perturbed with four realistic
 fused-deposition-modelling effects: local infill-density variation, surface roughness /
 layer lines, strut/wall dimensional tolerance (over- and under-extrusion), and internal

@@ -12,6 +12,10 @@
 \usepackage{jinstpub}     % loads newtx fonts, amsmath, graphicx, natbib, hyperref
 \usepackage{booktabs}
 \usepackage{siunitx}
+% siunitx's default \micro is \textmu, which has no T1/newtx glyph: LaTeX silently
+% substitutes Computer Modern Sans at the nearest size, putting a sans-serif micro sign
+% inside Times text.  Redeclare the prefix to the newtx upright mu.
+\DeclareSIPrefix{\micro}{\ensuremath{\upmu}}{-6}
 \usepackage{microtype}
 \usepackage{longtable}   % multi-page per-configuration appendix table
 \usepackage{orcidlink}   % ORCID iD icon + hyperlink in the author byline
@@ -57,7 +61,11 @@
 Structures Beyond the Homogeneous-Slab Approximation}
 % Title set per user directive (Title Case, colon-free).
 
-\author[a]{Palaash Gang\,\orcidlink{0009-0006-7448-9488},}
+% JINST author manual sec. 2.3: only the corresponding author's e-mail appears on the first
+% page.  The "1" in the superscript list is the footnote mark that \note's text attaches to.
+% IOP: the corresponding author is designated at submission and can never be changed, so this
+% must match the portal entry exactly.
+\author[a,1]{Palaash Gang\,\orcidlink{0009-0006-7448-9488}\note{Corresponding author.},}
 \author[b]{Raunav Mendiratta\,\orcidlink{0009-0003-4426-2088},}
 \author[c]{Palash Bharti\,\orcidlink{0009-0000-8926-5520}}
 \author[c]{and Dhruv Punjabi\,\orcidlink{0009-0002-6678-6192}}
@@ -65,9 +73,6 @@ Structures Beyond the Homogeneous-Slab Approximation}
 \affiliation[b]{Westview High School,\\ 13500 Camino Del Sur, San Diego, CA 92129, USA}
 \affiliation[c]{Jayshree Periwal International School,\\ Jaipur, India}
 \emailAdd{palaash.gang@indusschoolpune.com}
-\emailAdd{raunav.mendiratta@icloud.com}
-\emailAdd{pbharti@jpischool.com}
-\emailAdd{dpunjabi@jpischool.com}
 
 \abstract{Low-mass detector structures such as 3D-printed lattices and reticulated
 carbon foams are routinely modelled, for multiple-Coulomb-scattering purposes, as
@@ -78,22 +83,24 @@ the mean traversed mass and is independent of topology, confirmed across the Gea
 campaign to $1.9\%$ after correcting for the realised mean path; width-based
 material-budget methods are therefore geometry-safe. The
 distribution shape is not protected. Porosity imprints an excess fourth cumulant, set by the
-variance of the traversed material line integral, whose functional form Geant4 confirms to $1\%$
-(the absolute magnitude carries a disclosed multiple-scattering-model dependence---about a
-factor of two for the periodic subset, up to threefold for the stochastic foam) and which
-follows a parameter-free inverse scaling in the
-effective cell count set by the structure's chord autocovariance (the derived unit exponent
-recovered in the measured-path closure; the free periodic-family exponent is $-0.93$, a small
+variance of the traversed material line integral. Geant4 confirms its functional form: the
+measured-path closure ratio has mean $1.00$ with a standard error of $0.01$ over the 28
+fitted configurations, about which individual configurations scatter by $3.8\%$, while the
+absolute magnitude carries a disclosed multiple-scattering-model dependence---about a factor
+of two for the periodic subset, up to threefold for the stochastic foam. That cumulant
+follows a parameter-free inverse scaling in the effective cell count set by the structure's
+chord autocovariance, the derived unit exponent being recovered in the measured-path closure
+rather than in the free slope; the free periodic-family exponent is $-0.93$, a small
 straight-chord residual, and the all-topology fit runs shallower still, carried by the
-stochastic foam). A threshold-defined transport
-extrapolation places Gaussian-shape recovery at or below micron-scale cells, so printable
-and foam structures carry an excess kurtosis
-of order unity to a few---about $1.2$ to $2.2$ across topologies at a representative
-printable fill (near $40\%$; about $0.9$ under the softer scattering model), and larger
-still toward the lowest foam-like fills---at all practical proton momenta, and a homogeneous-model track fit
-through them keeps the width but, for a representative six-plane telescope and fixed quality
-cuts, gains a $1.3$-to-$1.7$-fold excess of large-angle kinks and up to a $2.35$-fold track
-loss. The excess fourth cumulant is a charged-particle analogue of X-ray dark-field contrast.
+stochastic foam. A threshold-defined transport extrapolation places Gaussian-shape recovery
+at or below micron-scale cells. At all practical proton momenta, therefore, printable and
+foam structures carry an excess kurtosis of order unity to a few: about $1.2$ to $2.2$
+across topologies at the 2.5~mm printable cell and a representative fill near $40\%$, rising
+toward the lowest foam-like fills, with the 0.2~mm foam-scale rectilinear anchor measured at
+$1.97$ under the locked scattering model and $0.90$ under the softer one. A
+homogeneous-model track fit through such a structure keeps the width but, for a
+representative six-plane telescope and fixed quality cuts, gains a $1.3$-to-$1.7$-fold
+excess of large-angle kinks and up to a $2.35$-fold track loss. The excess fourth cumulant is a charged-particle analogue of X-ray dark-field contrast.
 All results are established in Geant4 transport simulation; the fourth-cumulant channel is
 proposed and costed here, not yet measured in a beam.}
 
@@ -118,8 +125,11 @@ Detector design and construction technologies and materials; Particle tracking d
 \input{sections/08_conclusions}
 
 \acknowledgments
-% AI-DISCLOSURE (JINST requirement): complete and submission-ready as drafted;
-% flagged for the authors' final wording review, but NOT a placeholder.
+% AI-DISCLOSURE (JINST requirement): placement and the "how it was used" content are
+% complete.  OUTSTANDING (B12): IOP requires "the model and version of the generative AI
+% tool".  Only the authors know which model versions were actually used across the sessions
+% that produced this work; no version string has been invented here.  Insert the real
+% model/version for each tool named below before submission.
 AI-assisted tools (Anthropic's Claude and Claude Code) were used in the preparation of this
 manuscript: for the generation and iterative refinement of analysis and figure-generation code,
 carried out under the authors' direction and review, and for drafting assistance and editorial
@@ -129,17 +139,34 @@ reasoning, derivations, experimental design, or the interpretation of results, w
 authors' own; all quantitative results reported here were independently verified by the authors
 against the underlying simulation and analysis code and data before inclusion.
 
-% Computing total: factual (RUNLOG.csv ~63 core-h seeded campaign + CAMPAIGN_LOG.tsv ~245 core-h
-% AB-MAX/pitch/floor reruns = ~308 core-h). The facility/cluster NAME is part of the placeholder.
-The Geant4 transport campaign and the analysis reported here used approximately 310 core-hours of
-computation with Geant4 11.3.2 under the recorded software environment (\texttt{environment.yml}).
+% Computing total: only the seeded campaign is substantiated by a committed record.
+% Summing wall_s x threads over the 243 rows of RUNLOG.csv gives 63.19 core-hours
+% (recomputed 2026-08-15).  The earlier "~310 core-h" figure added a ~245 core-h estimate
+% for the AB-MAX / pitch / floor reruns whose log (CAMPAIGN_LOG.tsv) has never been
+% committed, is gitignored, and is absent from the Zenodo deposit -- so that total cannot be
+% substantiated and is not stated.  If the log is recovered, restore a precise total here.
+The seeded Geant4 transport campaign and the analysis reported here used approximately
+$63$ core-hours of computation with Geant4 11.3.2 under the recorded software environment
+(\texttt{environment.yml}), as itemised per run in the accompanying run log; additional
+unlogged reruns at higher statistics, used for the diamond and stochastic-topology
+consistency corners and for the floor-model variations, account for several times that
+again.
+
+The authors declare no conflict of interest.
 
 % AUTHOR-ONLY PLACEHOLDER 1 of 2 (funding / facility / personal thanks):
+% IOP couples this to the submission portal: "The funding information you provide in the
+% online submission system must match any funders you intend to list in the acknowledgments
+% section."  So this text must match the portal's funding entries EXACTLY, grant numbers
+% included, and cannot be settled from the repository.  The computing facility / cluster
+% name also belongs here -- it is where the core-hours above were spent.
 [ACKNOWLEDGMENTS: FUNDING / FACILITY / THANKS --- AUTHOR TO COMPLETE]
 
 \appendix
 \input{sections/appendix_notation}
 \input{sections/appendix_configs}
+
+\input{sections/data_availability}
 
 \bibliographystyle{JHEP}
 \bibliography{references}

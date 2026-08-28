@@ -1,0 +1,1243 @@
+\documentclass[11pt,a4paper]{article}
+\pdfoutput=1
+\usepackage{xcolor}
+\usepackage{jinstpub}     
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{microtype}
+\usepackage{longtable}  
+\usepackage{orcidlink}   
+\usepackage{lineno}
+\usepackage{newunicodechar}
+\newunicodechar{−}{-}
+\newcommand*\patchAmsMathEnvironmentForLineno[1]{%
+  \expandafter\let\csname old#1\expandafter\endcsname\csname #1\endcsname
+  \expandafter\let\csname oldend#1\expandafter\endcsname\csname end#1\endcsname
+  \renewenvironment{#1}%
+    {\linenomath\csname old#1\endcsname}%
+    {\csname oldend#1\endcsname\endlinenomath}}%
+\newcommand*\patchBothAmsMathEnvironmentsForLineno[1]{%
+  \patchAmsMathEnvironmentForLineno{#1}%
+  \patchAmsMathEnvironmentForLineno{#1*}}%
+\AtBeginDocument{%
+  \patchBothAmsMathEnvironmentsForLineno{equation}%
+  \patchBothAmsMathEnvironmentsForLineno{align}%
+  \patchBothAmsMathEnvironmentsForLineno{flalign}%
+  \patchBothAmsMathEnvironmentsForLineno{alignat}%
+  \patchBothAmsMathEnvironmentsForLineno{gather}%
+  \patchBothAmsMathEnvironmentsForLineno{multline}}%
+\linenumbers
+
+\graphicspath{{figures/}}
+
+\emergencystretch=4em
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.7}
+\setcounter{totalnumber}{4}
+
+\title{\boldmath Multiple Coulomb Scattering in Lattice and Foam Detector Structures Beyond the Homogeneous-Slab Approximation}
+
+\author[a,*]{Palaash~Gang\,\orcidlink{0009-0006-7448-9488},%
+  \note{Corresponding author.}}
+\author[b]{Raunav~Mendiratta\,\orcidlink{0009-0003-4426-2088},}
+\author[c]{Palash~Bharti\,\orcidlink{0009-0000-8926-5520},}
+\author[c]{Dhruv~Punjabi\,\orcidlink{0009-0002-6678-6192},}
+\author[d]{Ellison~Scheuller\,\orcidlink{0009-0007-1140-9038},}
+\author[e]{and Kavita~Lalwani\,\orcidlink{0000-0002-7294-396X}}
+
+\affiliation[a]{Indus International School, Pune,\\576 Bhukum, Tal. Mulshi Road, Pune, Maharashtra 412115, India}
+\affiliation[b]{Westview High School,\\3500 Camino Del Sur, Rm A-127, San Diego, CA 92129, United States}
+\affiliation[c]{Jayshree Periwal International School,\\Mahapura Road, Narayan-Y-Block, Bhankrota, Rajasthan 302026, India}
+\affiliation[d]{University of California San Diego,\\9500 Gilman Drive, La Jolla, CA 92093, United States}
+\affiliation[e]{Malaviya National Institute of Technology Jaipur,\\Jawahar Lal Nehru Marg, Jhalana Gram, Malviya Nagar, Jaipur, Rajasthan 302017, India}
+
+\emailAdd{palaash.gang@indusschoolpune.com}
+
+\abstract{Low-mass detector supports, including 3D-printed lattices and reticulated carbon foams, are commonly represented as homogeneous slabs of matched areal density. We use Geant4 to test this approximation for the projected multiple-Coulomb-scattering distribution. In the thin-target, small-angle regime, the distribution is a Gaussian scale mixture over the material line integral. Its width depends only on the mean traversed mass and closes to $1.9\%$ after correction for the realised mean path. Porosity instead produces an excess fourth cumulant set by the variance of that path. Its functional dependence closes to $1\%$, while the absolute magnitude varies by about a factor of two for the periodic subset and up to threefold for the stochastic foam between multiple-scattering models. The measured-path closure recovers the inverse effective-cell-count law, with a free periodic-family exponent of $−0.93$. At a representative printable fill near $40\%$, the excess kurtosis is $1.2$ to $2.2$ across topologies, or about $0.9$ under the softer scattering model, and increases at lower foam-like fills. A threshold-defined transport extrapolation places Gaussian-shape recovery at or below micron-scale cells. In a representative six-plane telescope, a homogeneous-model fit gives a $1.3$-to-$1.7$-fold excess of large-angle kinks and up to a $2.35$-fold track loss. The fourth-cumulant signal is the charged-particle analogue of X-ray dark-field contrast. These results are simulation-only and require beam validation.}
+
+\keywords{Detector modelling and simulations I (interaction of radiation with matter, interaction of photons with matter, interaction of hadrons with matter, etc); Detector design and construction technologies and materials; Particle tracking detectors}
+
+\arxivnumber{XXXX.XXXXX}
+
+\begin{document}
+\maketitle 
+\flushbottom 
+
+\section{Introduction}
+\label{sec:intro}
+
+The standard Highland parametrisation~\cite{highland1975,lynchdahl1991,pdg2024} describes the Gaussian core of the multiple Coulomb scattering (MCS) distribution through the traversed thickness in radiation lengths. Porous supports such as 3D-printed lattices and reticulated carbon foams~\cite{feher2024,atlasibl2018,its3_2022}, and additively manufactured active detector volumes~\cite{hohlmann2013,weber2025,kose2024}, are therefore often modelled as homogeneous slabs of equal mean areal density. We test this treatment for both the width and shape of the projected kink-angle distribution. After normalisation to the realised mean path, all 52 simulated configurations close within $1.9\%$ in width (Result~1). The wider $7.9\%$ nominal-control envelope is explained by the measured as-built mean mismatch. The shape retains a porosity-dependent excess fourth cumulant $\Delta\kappa_4$ governed by Result~2 and its cell-size validity limits.
+
+The MCS distribution is known to be non-Gaussian in its tails from the heavy single-scattering (Rutherford) component, an interaction-level effect present already in a homogeneous medium~\cite{moliere1947,moliere1948,bethe1953,fruhwirth2001}. A distinct, geometry-induced non-Gaussianity arises when a structured target's pore scale is large enough that individual particles traverse different amounts of material. The spread in beam-direction material line-integral then imprints an excess in the fourth cumulant that a mean-density (homogeneous) model cannot reproduce. The central questions are the cell scale at which this geometric excess appears, how it scales with the structure, and where the homogeneous shape is recovered.
+
+X-ray dark-field imaging obtains sub-resolution structure from small-angle-scattering broadening. The von Nardroff relation connects this broadening to the number of structures traversed, directional dark-field extends the method to anisotropic texture~\cite{vonnardroff1926,pfeiffer2008,wang2015}, and quantitative theory relates the signal to the material autocorrelation function~\cite{lynch2011,strobl2014}. These methods use the second moment. For charged particles, that moment measures areal density through the Highland relation. The corresponding microstructure signal therefore appears in the fourth cumulant (Section~\ref{sec:channel}).
+
+Full Geant4 transport establishes four results. The realised-path width closes within $1.9\%$ across topology, fill, energy, and orientation (Section~\ref{sec:orientation}). The shape follows $\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$ to one percent and scales with $N_\mathrm{eff}^{-1}$, where $N_\mathrm{eff}=f(1-f)L^2/\mathrm{Var}(t)$ follows from the chord autocovariance. The periodic-family pooled exponent is $-0.93$. The measured-path closure gives the parameter-free value $-1$ with $k_\mathrm{eff}=1.00$. A $\sim\!5$--$7\%$ topology-dependent spread in straight-chord $N_\mathrm{eff}$ produces the residual slope difference (Section~\ref{sec:slope_prefactor}), while the all-topology fit gives $-0.92$ because the stochastic foam has greater realised path variance at high fill. Below $c_\mathrm{break}$, the straight-chord variance fails, as confirmed at \SI{100}{MeV}. A threshold-defined transport extrapolation places the Gaussian recovery scale $c_\mathrm{homog}$ below printable and foam features. Sections~\ref{sec:impact} and~\ref{sec:channel} quantify the reconstruction effect and statistical cost. Table~\ref{tab:tiers} identifies the evidence for each claim.
+
+Material-budget imaging already uses the MCS width to measure fractional radiation length~\cite{stolzenberg2017,koch2024,cmstracker2024,poley2021,jansen2018,arling2022}. Result~1 shows that this method remains valid for structured modules to $1.9\%$ after correction to the realised path (Figure~\ref{fig:width_invariance}). Transport in binary stochastic media provides the relevant chord distributions~\cite{kiedrowski2024,larmier2018cls,larmier2018pbs,adams1989} and angular-deflection treatments~\cite{vu2021angular}, but does not cover the periodic and stochastic comparison made here. Existing effective-medium criteria address scalar radiative and neutron transport~\cite{gao2024,levermore1986,su1996}. Proton computed tomography treats non-Gaussian scattering and energy-loss distributions in continuous heterogeneous media~\cite{krah2020}. Those tails arise from nuclear and single-scattering processes rather than the porosity-induced term studied here. The comparison also includes ATLAS ITk and CMS Phase-2 measurements, while the present fourth-moment channel is distinct from their established width measurement.
+
+An experimental analogue occurs in proton therapy, where line-integral variance degrades the Bragg peak in porous and lung-equivalent media. Sawakuchi et al.~\cite{sawakuchi2008} relate distal fall-off to density heterogeneity and scattering, Titt et al.~\cite{titt2015} identify lung microstructure as the source of depth-dose degradation, and Ringb{\ae}k et al.~\cite{ringbaek2017} define modulation power for porous materials. Baumann et al.~\cite{baumann2019} apply that quantity to lung-tissue Bragg-peak degradation. These measurements establish the underlying $\mathrm{Var}(t)$ mechanism in the energy-loss channel. They do not test the angular fourth cumulant $\Delta\kappa_4$ or the $N_\mathrm{eff}$ relation used here.
+
+Related muon-tomography methods cap long-tail scattering events~\cite{yu2024mst} or minimise angular kurtosis with a per-muon momentum correction~\cite{yu2025momentum}. In the latter case, $K=\mathbb{E}[\theta^4]/\mathbb{E}[\theta^2]^2$ is a Gaussian scale mixture over $1/p^2$. Its monoenergetic floor $K=2$ equals the Gaussian space-angle value $2$, while the projected Gaussian value used here is $3$. Here the mixing variable is the geometric line integral, and the kurtosis is the signal rather than a nuisance. The required two-point and chord-length statistics follow the standard theory of random heterogeneous materials~\cite{torquato2002}.
+
+\providecommand{\needswork}[1]{\textbf{\color{red}[NEEDS WORK: #1]}}
+\providecommand{\rperp}{\ensuremath{\mathbf{r}_{\!\perp}}}
+\providecommand{\zhat}{\ensuremath{\hat{\mathbf{z}}}}
+\providecommand{\Neff}{\ensuremath{N_{\mathrm{eff}}}}
+\providecommand{\lint}{\ensuremath{\ell_{\mathrm{int}}}}
+\providecommand{\kM}{\ensuremath{\kappa_{M}}}
+
+\section{Theory}
+\label{sec:theory}
+
+We consider the thin-target, small-angle regime $t/X_0 \lesssim 0.05$, where $t$ is the equivalent solid thickness and $X_0$ is the radiation length. Target geometry then enters the MCS kink-angle distribution through the beam-direction material line integral. The resulting Gaussian scale mixture~\cite{barndorffnielsen1982} has a geometry-dependent fourth cumulant described by the effective cell count $\Neff$, which follows from the indicator field's chord autocovariance.
+
+% =====================================================================
+\subsection{Notation and the line-integral / scale-mixture setup}
+\label{sec:theory:setup}
+
+The beam propagates along $+z$, while the projected kink angle $\theta$ is the projection of the scattering angle onto one plane (the $x$--$z$ plane). The target has depth $L$ along the beam. The material is described by the indicator field $\chi(\rperp,z)\in\{0,1\}$, equal to $1$ in the solid phase and $0$ in the void, at transverse position $\rperp$ and depth $z$. We assume statistical homogeneity along $z$ (for a periodic lattice, after averaging over an integer number of cells or a random entry phase), so the solid volume (infill) fraction
+\begin{equation}
+  f \;\equiv\; \langle\chi\rangle \;=\; \langle\chi(\rperp,z)\rangle
+  \quad\text{is independent of } z .
+  \label{eq:f}
+\end{equation}
+The beam-direction material line-integral seen by the straight ray at $\rperp$ is
+\begin{equation}
+  t(\rperp)\;\equiv\;\int_0^L \chi(\rperp,z)\,\mathrm{d}z ,
+  \label{eq:tdef}
+\end{equation}
+the equivalent solid thickness traversed (units: length). Its distribution over the beam ensemble (rays sampled uniformly in $\rperp$ over the illuminated area, equivalently the unit-cell average for a periodic lattice by ergodicity) is $p(t)$.
+
+The Highland scattering power is encoded in
+\begin{equation}
+  a \;\equiv\; \left(\frac{13.6~\mathrm{MeV}}{\beta c p}\right)^{\!2}
+  \frac{z_{\mathrm p}^2}{X_0},
+  \label{eq:a}
+\end{equation}
+the projected-angle variance accumulated per unit equivalent solid thickness, with units $\mathrm{angle}^2/\mathrm{length}$ (here $\beta c p \equiv \beta\,(pc)$ is the momentum--velocity product $pv$, of energy dimension, and $z_{\mathrm p}$ the projectile charge number ($z_{\mathrm p}=1$ for protons)). The slowly varying Highland logarithmic factor $[1+0.038\ln(t z_{\mathrm p}^2/(X_0\beta^2))]$ is an $O(1)$ correction absorbed into a local $a(t)$. We treat $a$ as constant to leading order and include its weak $t$-dependence as a higher-order correction (Section~\ref{sec:theory:validity}). The conditional projected-angle variance for a ray that traversed material amount $t$ is, to leading order,
+\begin{equation}
+  v(t)\;\equiv\;a\,t .
+  \label{eq:vdef}
+\end{equation}
+
+\paragraph{Physical foundation}
+In the thin-target small-angle regime, lateral wandering of the particle over the target depth is negligible, so the trajectory is a straight line along $z$ and the accumulated MCS depends only on the total material along that line, $t(\rperp)$, not on how that material is arranged. The target's geometry therefore enters the angular distribution only through $p(t)$. This straight-chord assumption breaks down where the cell size approaches the lateral-scattering scale and the straight chord $t$ mispredicts the sampled material. We probe that boundary empirically in this paper (Section~\ref{sec:theory:validity}).
+
+Conditional on $t$, the projected kink angle is approximately zero-mean Gaussian with variance $v(t)$. The marginal distribution is then a \emph{Gaussian scale mixture},
+\begin{equation}
+  f_\theta(\theta)\;=\;\int p(t)\,\mathcal{N}\!\bigl(\theta;\,0,\,v(t)\bigr)\,\mathrm{d}t .
+  \label{eq:mixture}
+\end{equation}
+Figure~\ref{fig:mechanism} is the physical picture behind Eq.~\eqref{eq:mixture}: straight rays at different transverse positions accumulate different solid line-integrals $t$ sampled from a distribution with mean $\langle t\rangle=fL$. Each contributes a Gaussian of width $\sqrt{a t}$, and the $p(t)$-weighted sum of narrow and wide Gaussians is peaked with heavy shoulders (leptokurtic), with the excess concentrated in the fourth cumulant.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.82\linewidth]{fig_mechanism.pdf}
+  \caption{The scale-mixture mechanism (schematic with illustrative values). (a) Three straight chords cross a two-phase target. Thick coloured portions mark solid intersections, while thin portions cross void. The bars give the same discrete path lengths and weights used in panel (b), $(t_i,w_i)=(2.2,0.42),(5.0,0.40),(9.5,0.18)$, whose weighted mean is $\langle t\rangle=4.63=fL$. Conditional on $t_i$, the projected kink is Gaussian, $\theta\sim\mathcal{N}(0,a t_i)$, so the exit width grows as $\sqrt{t_i}$. (b) The thick curve is exactly the corresponding weighted sum of the three thin, colour-matched Gaussians. It has the same variance as the dashed Gaussian but a sharper centre and heavier tails, made explicit by the logarithmic inset. Their difference in shape is the geometry-induced fourth cumulant $\Delta\kappa_4$.}
+  \label{fig:mechanism}
+\end{figure}
+
+% =====================================================================
+\subsection{Scale-mixture cumulants and width invariance}
+\label{sec:theory:cumulants}
+
+Write $X\equiv\theta$ with $X\mid v \sim \mathcal{N}(0,v)$ and $v$ distributed through $p(t)$ via Eq.~\eqref{eq:vdef}. The conditional Gaussian moments are $\mathbb{E}[X^2\mid v]=v$, $\mathbb{E}[X^4\mid v]=3v^2$, with all odd moments vanishing. Taking expectations over $v$,
+\begin{align}
+  \kappa_2(\theta) &= \mathbb{E}[X^2] = \mathbb{E}[v], \label{eq:k2raw}\\
+  \mathbb{E}[\theta^4] &= 3\,\mathbb{E}[v^2], \label{eq:m4raw}\\
+  \kappa_4(\theta) &= \mathbb{E}[\theta^4]-3\bigl(\mathbb{E}[\theta^2]\bigr)^2
+   = 3\,\mathbb{E}[v^2]-3\,\mathbb{E}[v]^2 = 3\,\mathrm{Var}(v).
+  \label{eq:k4var}
+\end{align}
+With $v=at$ this gives the leading-order cumulants
+\begin{equation}
+  \kappa_2(\theta) = a\,\langle t\rangle,
+  \qquad
+  \kappa_4(\theta) = 3\,a^2\,\mathrm{Var}(t),
+  \label{eq:k2k4}
+\end{equation}
+and the excess kurtosis
+\begin{equation}
+  \gamma_2 \;\equiv\; \frac{\kappa_4}{\kappa_2^{\,2}}
+  \;=\; \frac{3\,\mathrm{Var}(v)}{\mathbb{E}[v]^2}
+  \;=\; \frac{3\,\mathrm{Var}(t)}{\langle t\rangle^2}
+  \;=\; 3\,\mathrm{CV}^2(t),
+  \label{eq:gamma2cv}
+\end{equation}
+where $\mathrm{CV}(t)=\mathrm{std}(t)/\langle t\rangle$ is the coefficient of variation of $p(t)$. A homogeneous target has $\mathrm{Var}(t)=0$ and hence $\gamma_2=0$ (Gaussian at leading order). A structured target has $\gamma_2=3\,\mathrm{CV}^2(t)$. The geometry-induced non-Gaussianity lives entirely in the fourth cumulant. Throughout, $\gamma_2=\kappa_4/\kappa_2^2$ is the excess kurtosis (zero for a Gaussian). This differs from the raw kurtosis $K=\mathbb{E}[\theta^4]/\mathbb{E}[\theta^2]^2$ (equal to $3$ for a projected Gaussian) used by Ref.~\cite{yu2025momentum}, with $\gamma_2=K-3$. Equations~\eqref{eq:k2raw}--\eqref{eq:gamma2cv} are the standard cumulant identities of a normal variance mixture~\cite{andrews1974,barndorffnielsen1982}. The physics enters solely through the identification $v=at$ of the mixing variable with the geometric line integral.
+
+The first identity in Eq.~\eqref{eq:k2k4} depends on $p(t)$ only through its mean $\langle t\rangle=fL$ (Section~\ref{sec:theory:neff}), which gives the first result.
+
+\medskip\noindent\textbf{Result~1 (width invariance).}
+\emph{At leading order in $t/X_0$, $\kappa_2(\theta)=a\langle t\rangle=a\,fL$: the RMS projected kink angle is fixed by the mean traversed material alone, independent of the target's topology. All topology dependence is deferred to $\kappa_4$.}
+\medskip
+
+% =====================================================================
+\subsection{The intrinsic Moli\`ere floor \texorpdfstring{$\kM(t)$}{kappaM(t)}}
+\label{sec:theory:floor}
+
+The conditional distribution $\theta\mid t$ is not exactly Gaussian: the Moli\`ere/Rutherford single-scattering tail~\cite{moliere1948,bethe1953,gottschalk2010} gives a nonzero conditional fourth cumulant $\kappa_4(\theta\mid t)\equiv\kM(t)$. Modelling single-thickness MCS as a process with stationary independent increments along the path (each thin sublayer contributes an independent angular kick, and cumulants of independent increments add), and holding material and energy constant along the thin path, the fourth cumulant is linear in path length:
+\begin{equation}
+  \kM(t) \;=\; b\,t
+  \qquad\text{to first order in } t/X_0 ,
+  \label{eq:floor}
+\end{equation}
+with $b$ the per-unit-length intrinsic fourth-cumulant coefficient set by the screened-Rutherford tail, calibrated from the solid control as $b=\kappa_4^{\mathrm{solid}}/\langle t\rangle$ after empty-frame subtraction (Section~\ref{sec:theory:algebra}).
+
+Combining the floor with the scale mixture via the law of total cumulants, using $\kappa_2(\theta\mid t)=v(t)$, $\kappa_4(\theta\mid t)=\kM(t)$, vanishing odd conditional cumulants, and the central-moment identity $\mu_4=\kappa_4+3\kappa_2^2$ for the zero-mean conditional,
+\begin{align}
+  \mathbb{E}[\theta^4\mid t] &= \kM(t) + 3\,v(t)^2
+  \;\Longrightarrow\;
+  \mathbb{E}[\theta^4] = \langle\kM(t)\rangle + 3\,\mathbb{E}[v^2],
+  \label{eq:m4floor}\\
+  \kappa_4(\theta) &= \mathbb{E}[\theta^4]-3\,\mathbb{E}[\theta^2]^2
+  = \langle\kM(t)\rangle + 3\,\mathrm{Var}(v)
+  = \langle\kM(t)\rangle + 3\,a^2\,\mathrm{Var}(t).
+  \label{eq:k4floor}
+\end{align}
+The total fourth cumulant is thus the sum of a \emph{mean intrinsic floor} $\langle\kM(t)\rangle$ and the \emph{geometric scale-mixture term} $3a^2\mathrm{Var}(t)$. Equation~\eqref{eq:k4floor} reduces to the general law of total cumulance~\cite{brillinger1969} with vanishing conditional first and third cumulants, $\kappa_4(\theta)=\mathbb{E}[\kappa_4(\theta\mid t)]+3\,\mathrm{Var}(\kappa_2(\theta\mid t))$, which is the same expression.
+
+% =====================================================================
+\subsection{\texorpdfstring{$\Neff$}{N-eff} from the chord autocovariance}
+\label{sec:theory:neff}
+
+The mean line-integral follows directly from Eq.~\eqref{eq:f}:
+\begin{equation}
+  \langle t\rangle \;=\; \int_0^L \langle\chi\rangle\,\mathrm{d}z \;=\; f L
+  \qquad(\text{areal density} \propto fL).
+  \label{eq:tmean}
+\end{equation}
+For the variance, introduce the along-beam autocovariance averaged over $\rperp$, $\Gamma(z,z')\equiv\mathrm{Cov}\bigl(\chi(z),\chi(z')\bigr)$. Then
+\begin{equation}
+  \mathrm{Var}(t)
+  = \Bigl\langle\Bigl(\textstyle\int_0^L\chi\,\mathrm{d}z\Bigr)^2\Bigr\rangle
+    - \langle t\rangle^2
+  = \int_0^L\!\!\int_0^L \Gamma(z,z')\,\mathrm{d}z\,\mathrm{d}z'.
+  \label{eq:varint}
+\end{equation}
+Stationarity along $z$ gives $\Gamma(z,z')=\Gamma(u)$ with $u=z-z'$. Using the triangular-weight identity $\int_0^L\!\int_0^L g(z-z')\,\mathrm{d}z\,\mathrm{d}z'=\int_{-L}^{L}(L-|u|)\,g(u)\,\mathrm{d}u$,
+\begin{equation}
+  \mathrm{Var}(t)
+  = \int_{-L}^{L}(L-|u|)\,\Gamma(u)\,\mathrm{d}u
+  = 2\int_0^{L}(L-u)\,\Gamma(u)\,\mathrm{d}u
+  \quad\text{(exact, finite }L\text{)}.
+  \label{eq:vartri}
+\end{equation}
+Equation~\eqref{eq:vartri} is the classical variance formula for the finite-window integral of a stationary process (in the two-phase-materials context, see, e.g., Ref.~\cite{torquato2002}). It is exact at finite $L$. At zero lag $\Gamma(0)=\mathrm{Var}(\chi)=f(1-f)$ (a Bernoulli indicator of mean $f$). Define the directional \emph{integral correlation length}
+\begin{equation}
+  \lint \;\equiv\; \frac{1}{\Gamma(0)}\int_0^\infty \Gamma(u)\,\mathrm{d}u
+  \;=\; \frac{1}{f(1-f)}\int_0^\infty \Gamma(u)\,\mathrm{d}u .
+  \label{eq:lint}
+\end{equation}
+The effective cell count is defined exactly by
+\begin{equation}
+  \Neff \;\equiv\; \frac{f(1-f)\,L^2}{\mathrm{Var}(t)} .
+  \label{eq:neffexact}
+\end{equation}
+$\Neff$ is the effective number of statistically independent material cells along the depth, the exact analogue of the effective sample size of a correlated sequence, so the shape law below is the corresponding central-limit decay of the excess kurtosis. By construction, the definition makes the shape law exact:
+\begin{equation}
+  \gamma_2 = \frac{3\,\mathrm{Var}(t)}{\langle t\rangle^2}
+           = \frac{3\,\mathrm{Var}(t)}{(fL)^2}
+           = \frac{3(1-f)}{f\,\Neff},
+  \quad
+  \Delta\kappa_4 = 3a^2\,\mathrm{Var}(t) = \frac{3a^2 f(1-f)L^2}{\Neff},
+  \label{eq:shapelaw}
+\end{equation}
+so $\gamma_2\propto \Neff^{-1}$: the predicted log-log exponent of $\Delta\kappa_4$ (or $\gamma_2$) versus $\Neff$ at fixed $f$ is $-1$.
+
+In the many-cell limit $L\gg\lint$ the weight $(L-|u|)\approx L$ over the support of $\Gamma$ in Eq.~\eqref{eq:vartri}, giving  $\mathrm{Var}(t)\approx L\int_{-\infty}^{\infty}\Gamma(u)\,\mathrm{d}u = 2f(1-f)\lint L$ and hence
+\begin{equation}
+  \Neff \;=\; \frac{L}{2\,\lint}
+  \qquad (L\gg\lint).
+  \label{eq:neffasymp}
+\end{equation}
+
+The Markovian (exponential-chord) limit of this construction, the concrete point of contact with the binary-stochastic-media transport literature, is derived below as a limiting check (Section~\ref{sec:theory:limits}, item~ii).
+
+\medskip\noindent\textbf{Result~2 ($\Neff$ shape law).}
+\emph{The geometry-induced excess fourth cumulant is $\Delta\kappa_4=3a^2\,\mathrm{Var}(t)$, equivalently $\gamma_2=3(1-f)/(f\Neff)$ with $\Neff\equiv f(1-f)L^2/\mathrm{Var}(t)$ computed from the chord autocovariance via Eq.~\eqref{eq:vartri}. In the many-cell limit, $\Neff=L/(2\lint)$, while an extruded cell has $\Neff=1$ (Section~\ref{sec:theory:limits}). The $\Neff^{-1}$ exponent is exact by construction, but the validation contains two distinct tests. First, comparing angular $\Delta\kappa_4$ with the measured per-proton $\mathrm{Var}(t_\mathrm{pla})$ tests the Gaussian scale-mixture law itself. Second, replacing that variance by the straight-chord autocovariance prediction tests the geometric reduction to $\Neff$. We report their closure ratios $k_\mathrm{eff}$ and $C\,\Neff$ separately (Section~\ref{sec:collapse}).}
+\medskip
+
+% =====================================================================
+\subsection{Convolution algebra and the \texorpdfstring{$\kappa_4$}{kappa4}-subtraction identity}
+\label{sec:theory:algebra}
+
+The measured projected angle is a sum of independent deflections from the target, the telescope, and air, $\theta_{\mathrm{meas}}=\theta_{\mathrm{target}} +\theta_{\mathrm{tel}}+\theta_{\mathrm{air}}$ (projected angles add at small angles and the processes are independent). Cumulants of independent variables add:
+\begin{equation}
+  \kappa_n(\theta_{\mathrm{meas}})=\kappa_n(\theta_{\mathrm{target}})
+  +\kappa_n(\theta_{\mathrm{tel}})+\kappa_n(\theta_{\mathrm{air}}).
+  \label{eq:kadd}
+\end{equation}
+In particular, $\kappa_4$ adds. The excess kurtosis $\gamma_2=\kappa_4/\kappa_2^2$ is a ratio of additive quantities and does not add, which is why the analysis is carried out in cumulant space, not kurtosis space.
+
+Define the geometry-induced signal as the difference between a structured target and a solid control of matched mean thickness $\langle t\rangle$, both measured through the same telescope and air,
+\begin{equation}
+  \Delta\kappa_4 \;\equiv\; \kappa_4(\text{structured}) - \kappa_4(\text{solid}\,@\,\langle t\rangle).
+  \label{eq:dk4def}
+\end{equation}
+Two cancellations occur. (i) The empty-frame term $\kappa_4(\theta_{\mathrm{tel}}\oplus\theta_{\mathrm{air}})$ is common to both runs and cancels. (ii) The intrinsic floor cancels to first order in $t/X_0$: the structured target contributes $\langle\kM(t)\rangle$ and the solid control, with deterministic
+$t=\langle t\rangle$, contributes $\kM(\langle t\rangle)$. By the linearity of $\kM$ (Eq.~\eqref{eq:floor}), $\langle\kM(t)\rangle=b\langle t\rangle=\kM(\langle t\rangle)$ identically. The solid control further has $\mathrm{Var}(t)=0$, so its geometric term vanishes. Therefore
+\begin{equation}
+  \Delta\kappa_4
+  = \bigl[\langle\kM(t)\rangle + 3a^2\mathrm{Var}(t)\bigr]
+    - \bigl[\kM(\langle t\rangle) + 0\bigr]
+  = 3a^2\,\mathrm{Var}(t),
+  \label{eq:dk4result}
+\end{equation}
+isolating the pure geometric scale-mixture term.
+
+\medskip\noindent\textbf{Result~3 (matched-control $\kappa_4$ subtraction).}
+\emph{Cumulants of independent deflections add. At matched $\langle t\rangle$, the difference $\Delta\kappa_4=\kappa_4^{\mathrm{struct}}-\kappa_4^{\mathrm{solid}}$ cancels the common empty-frame term exactly and the intrinsic floor $\kM(t)$ to first order in $t/X_0$. The remaining geometric term is $3a^2\,\mathrm{Var}(t)$.}
+\medskip
+
+The leading systematic on the subtraction arises at second order in $t/X_0$, where $\kM$ acquires curvature. A Taylor expansion of $\kM$ about $\langle t\rangle$ leaves a residual
+\begin{equation}
+  \langle\kM(t)\rangle - \kM(\langle t\rangle)
+  \;\approx\; \tfrac{1}{2}\,\kM''(\langle t\rangle)\,\mathrm{Var}(t),
+  \label{eq:floorresidual}
+\end{equation}
+itself $\propto\mathrm{Var}(t)$ and hence a fractional correction of order $(\text{curvature})\times(t/X_0)$, small in the thin regime
+(Section~\ref{sec:theory:validity}).
+
+% =====================================================================
+\subsection{Reductions and limiting checks}
+\label{sec:theory:limits}
+
+\paragraph{(i) Extruded, binary cell}
+For a cross-section constant along $z$, $\chi(\rperp,z)=\chi(\rperp)$, each ray sees $t=L$ with probability $f$ or $t=0$ with probability $1-f$, i.e. $t=L\cdot\mathrm{Bernoulli}(f)$. Then $\langle t\rangle=fL$, $\mathrm{Var}(t)=L^2 f(1-f)$, $\gamma_2=3(1-f)/f$, and
+\begin{equation}
+  \Neff = \frac{f(1-f)L^2}{L^2 f(1-f)} = 1 \qquad\text{(exact)}.
+  \label{eq:neff1}
+\end{equation}
+Here $\Gamma(u)=f(1-f)$ never decays, so the infinite-range integral in Eq.~\eqref{eq:lint} diverges. With the finite-target truncation $\lint(L)=\Gamma(0)^{-1}\int_0^L\Gamma(u)\,\mathrm{d}u$ one gets $\lint=L$, and the asymptotic form~\eqref{eq:neffasymp} would give $\tfrac12$, which is wrong because $L\gg\lint$ fails maximally. The exact definition~\eqref{eq:neffexact} gives $1$ correctly. Equation~\eqref{eq:neffasymp} is the many-cell asymptote, while Eq.~\eqref{eq:neffexact} is exact and bridges to $\Neff=1$.
+
+\paragraph{(ii) Exponential-chord binary Markov mixture (Kiedrowski--Vu benchmark)} If the indicator along a line is a stationary two-state telegraph (Markov) process with mean solid and void chord lengths $\Lambda_s$, $\Lambda_v$ and $f=\Lambda_s/(\Lambda_s+\Lambda_v)$, the autocovariance is exponential, the classical binary-Markov mixture statistics of stochastic transport theory~\cite{levermore1986,adams1989,kiedrowski2024,larmier2018cls},
+\begin{equation}
+  \Gamma(u)=f(1-f)\,e^{-|u|/\lambda_c},
+  \qquad
+  \lambda_c=\frac{\Lambda_s\Lambda_v}{\Lambda_s+\Lambda_v}
+          =\Bigl(\tfrac{1}{\Lambda_s}+\tfrac{1}{\Lambda_v}\Bigr)^{-1},
+  \label{eq:telegraph}
+\end{equation}
+so $\lint=\int_0^\infty e^{-u/\lambda_c}\,\mathrm{d}u=\lambda_c$. The exact finite-$L$ variance follows from Eq.~\eqref{eq:vartri},
+\begin{equation}
+  \mathrm{Var}(t)=2f(1-f)\Bigl[L\lambda_c-\lambda_c^2\bigl(1-e^{-L/\lambda_c}\bigr)\Bigr],
+  \label{eq:varmarkov}
+\end{equation}
+with limits $\mathrm{Var}(t)\to 2f(1-f)\lambda_c L$, $\Neff\to L/(2\lambda_c)$ for $L\gg\lambda_c$, and $\mathrm{Var}(t)\to f(1-f)L^2$, $\Neff\to 1$ for $L\ll\lambda_c$ (recovering the extruded limit). This is the free cross-check against the Kiedrowski--Vu transit-length cumulants used in the geometry validation, and the natural bridge to the companion angular-deflection treatment~\cite{vu2021angular}: a term-by-term comparison of the two frameworks' Markovian-limit angular fourth cumulant is left to future work.
+
+\paragraph{(iii) Gyroid and TPMS suppression (predicted)} For a smooth periodic triply-periodic minimal surface (TPMS), the along-beam autocovariance is $\Gamma(u)=S_2(u\zhat)-f^2$, where $S_2$ is the two-point (both-points-in-solid) function, computable from the geometry. Here $\Gamma(0)=S_2(0)-f^2=f(1-f)$ consistently. Because the TPMS solid is smoothly interpenetrating, $S_2$ along $z$ oscillates (with decay), so positive and negative lobes partially cancel in $\int_0^\infty \Gamma(u)\,\mathrm{d}u$, giving a smaller $\lint$ than a strut lattice at equal $(f,\text{cell size})$, hence a larger $\Neff=L/(2\lint)$ and a suppressed $\gamma_2=3(1-f)/(f\Neff)$. The prediction route $S_2\!\to\!\Gamma(u)\!\to\!\lint\!\to\!\Neff\!\to\!\gamma_2$ is tested against the Geant4 $\Delta\kappa_4$. The ray-tracer measures $S_2$ and $\lint$ directly. When $\Gamma(u)$ changes sign, the robust operational quantity is the exact $\Neff$~\eqref{eq:neffexact}, which is always positive. The $\lint$-form is the many-cell proxy.
+
+% =====================================================================
+\subsection{Regime of validity}
+\label{sec:theory:validity}
+
+The derivation is leading order in $t/X_0\lesssim0.05$. Three approximations are carried out explicitly. (1) The scattering power $a$ is treated as constant, neglecting two $t$-dependences. Its Highland logarithmic $t$-dependence is a higher-order correction whose residual on Result~1 is quantified as the Highland-validation residual against the solid-slab Geant4 width. Its energy-loss $t$-dependence, a proton crossing a thicker solid chord loses more energy and scatters more strongly downstream, correlating $a$ with $t$, is bounded analytically at the worst case at \SI{200}{MeV}. Over the mean solid chord ($\langle t\rangle=fL=\SI{4}{mm}$ at $f=0.40$) the proton loses $\approx\SI{2.2}{MeV}$ (PLA collision stopping power $\approx4.5~\mathrm{MeV\,cm^2\,g^{-1}}$, water-equivalent), about $1.1\%$ of its kinetic energy, raising $a\propto(\beta c p)^{-2}$ by $\approx\!2\%$ ($\approx\!5\%$ over the deepest all-solid \SI{10}{mm} chord). Because $a$ enters $\Delta\kappa_4=3a^2\,\mathrm{Var}(t)$ quadratically and the mean-energy-loss shift is common to the structured target and its matched control (cancelling in the subtraction), the residual $a(t)$--$t$ correlation contributes a fractional $\Delta\kappa_4$ shift $\lesssim\!4\%$, subdominant to the $\pm10$--$18\%$ print-realism band and roughly an order of magnitude below the $-40$ to $-70\%$ MSC-model band (Section~\ref{sec:systematics}). (2) The intrinsic floor $\kM(t)$ is taken linear in $t$. Its second-order curvature leaves the subtraction residual $\tfrac12\kM''(\langle t\rangle)\mathrm{Var}(t)$ of Eq.~\eqref{eq:floorresidual}. (3) The straight-chord assumption (that geometry enters only through $p(t)$) rests on negligible lateral wandering. Its breakdown at small cell size or low momentum, where the cell size approaches the lateral-scattering scale, is its tested boundary, located empirically in this work. The asymptotic $\Neff=L/(2\lint)$ holds for $L\gg\lint$. The exact $\Neff\equiv f(1-f)L^2/\mathrm{Var}(t)$ is used whenever $L\lesssim\lint$.
+
+% =====================================================================
+% TARGETS & METROLOGY.
+% =====================================================================
+\section{Targets and metrology}
+\label{sec:targets}
+
+\subsection{Topologies and infills} We study five two-phase (PLA / void) topologies spanning periodic and stochastic geometry: a rectilinear strut lattice, the gyroid, Schwarz-P, diamond triply-periodic minimal surfaces (TPMS), and a stochastic Voronoi foam (Figure~\ref{fig:geometry}). Each is realised at four nominal solid fractions $f\in\{0.20,0.30,0.40,0.50\}$ at a campaign unit cell of \SI{2.5}{mm} over a target depth $L=\SI{10}{mm}$. PLA ($\mathrm{C_3H_4O_2}$, $\rho=\SI{1.24}{g/cm^3}$) is the solid phase.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_geometry.pdf}
+  \caption{The solid path length seen by the beam, for the five two-phase (PLA/void) topologies (rectilinear strut, Schwarz-P, gyroid and diamond TPMS, and stochastic Voronoi foam). Each map is $t(x,y)$, the PLA line-integral a beam-direction ($+z$) proton crosses as a function of transverse entry point, through one \SI{2.5}{mm} cell of the unfiltered as-built $f=0.40$ campaign voxel field. White is an open channel ($t\!\approx\!0$) and dark is a full \SI{2.5}{mm} of solid. This is the geometric input to the scale-mixture law, and the distribution $p(t)$ (Figure~\ref{fig:pt}) is its histogram. For the four periodic lattices, the map mean equals $f$ times the cell depth (\SI{1.0}{mm} at $f=0.40$) and the cell is one period. The topologies differ only in the \emph{spatial variance} of $t$ (small and near-uniform for diamond, strongly bimodal for rectilinear, Schwarz-P and Voronoi), which sets $\mathrm{Var}(t)$ and hence $N_\mathrm{eff}$ (Eq.~\ref{eq:neff}). For Voronoi, \SI{2.5}{mm} is the nominal seed spacing rather than a periodic unit cell, and the crop's as-built fill need not equal the nominal value.}
+  \label{fig:geometry}
+\end{figure}
+
+\subsection{As-built geometry and the effective cell count}
+Geometry enters the scale-mixture law only through the distribution of beam-direction material line-integrals $t$, summarised by its variance $\mathrm{Var}(t)$ and the derived effective cell count
+\begin{equation}
+  N_\mathrm{eff} \;=\; \frac{f(1-f)\,L^2}{\mathrm{Var}(t)} ,
+  \label{eq:neff}
+\end{equation}
+which we compute by ray-tracing the as-built field (the same voxel block the Geant4 transport sees for the stochastic Voronoi and the analytic field for the periodic topologies), so that $N_\mathrm{eff}$ reflects the realised, not nominal, geometry. A central geometric finding is a periodic-vs-stochastic dichotomy. For the periodic lattices, $N_\mathrm{eff}$ is set by topology and is essentially cell-independent (at fixed depth), whereas for the stochastic Voronoi $N_\mathrm{eff}\propto 1/\text{cell}$ (its consequences for the collapse span are visible in Figure~\ref{fig:neff_collapse}).
+
+Figure~\ref{fig:pt} shows the object the theory runs through: the realised $p(t)$ of three topologies at $f=0.40$, computed as straight chords through the same raw voxel fields used by the campaign. All three have nearly the same mean $\langle t\rangle\approx fL$ (the width is blind, Result~1) while $\mathrm{Var}(t)$ differs by a factor $4.5$ (the shape signal, Result~2): the periodic lattices are near-discrete mixtures of wall-crossing counts, including endpoint atoms at $t=0$ and $t=L$, whereas the stochastic Voronoi distribution is continuous and much narrower. This is the dichotomy above expressed directly in the geometric distribution.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_pt.pdf}
+  \caption{The straight-chord line-integral distribution $p(t)$ through the raw rectilinear, gyroid, and Voronoi campaign voxel fields at $f=0.40$. The filled steps are probability per fixed \SI{0.2}{mm} bin on one shared vertical scale. The lollipops at $t=0$ and $t=L$ are literal endpoint probabilities on that same scale. The dashed line is the common designed mean $fL=\SI{4}{mm}$. The voxel-field means span only $3.97$--\SI{4.00}{mm}, while $\mathrm{Var}(t)$, and hence $N_\mathrm{eff}$ (panel labels), differs by a factor $4.5$.}
+  \label{fig:pt}
+\end{figure}
+
+\subsection{The equal-areal-density control} The simulated solid-control grid uses the \emph{designed} mean thickness $fL$. The four nominal infills are paired with $t=2$, $3$, $4$ and \SI{5}{mm} PLA slabs. Voxelisation and stochastic realisation make a target's as-built $\langle t_\mathrm{pla}\rangle$ differ slightly from $fL$. Accordingly, the width test uses the solid-control calibration $a_\mathrm{eff}$ to interpolate to that measured mean path (Eq.~\eqref{eq:width-closure}). The uncorrected designed-control comparison is retained separately to expose the mean-material mismatch. The fourth-cumulant deconvolution likewise averages the solid floor over each run's measured $t_\mathrm{pla}$ distribution. This distinction allows isolation of the geometry. Comparison with one fixed-thickness control would give an unphysical, even negative, $\Delta\kappa_4$ for $f\neq0.40$.
+
+\subsection{Print-realism inputs} To assess sensitivity to additive-manufacturing artefacts (Section~\ref{sec:sim}, print-realism systematic), the as-built voxel field is perturbed with four realistic fused-deposition-modelling effects: local infill-density variation, surface roughness/layer lines, strut/wall dimensional tolerance (over- and under-extrusion), and internal microporosity in the nominally solid phase.
+
+% =====================================================================
+% SIMULATION FRAMEWORK & PHYSICS-MODEL SYSTEMATICS
+% =====================================================================
+\section{Simulation framework and physics-model systematics}
+\label{sec:sim}
+
+\subsection{Geant4 transport and the locked physics list} The reference transport is full Geant4 (v11.3.2)~\cite{agostinelli2003,allison2006,allison2016}. The physics list is \texttt{FTFP\_BERT} with the electromagnetic physics replaced by \texttt{G4EmStandardPhysics\allowbreak\_option4}, which configures WentzelVI multiple scattering together with explicit single Coulomb scattering (\texttt{G4eCoulombScattering\allowbreak Model}) for protons~\cite{ivanchenko2010}, a split appropriate for tail-sensitive observables, and adds a step limiter. The production range cut is \SI{0.05}{mm} and the in-target maximum step is \SI{0.1}{mm}. The PLA radiation length is taken from \texttt{G4Material::GetRadlen()}, $X_0=\SI{315.42}{mm}$ (consistent with the literature $\sim$32 cm). No literature value enters the Highland reference.
+
+\subsection{Geometry realisation, beam, and scoring} The detector geometry is selectable as a homogeneous slab, a tessellated STL unit cell, or a binary voxel field. The campaign uses the voxel path (geometry-consistency validated against the ray-tracer to $<\!1\%$ in $f$ and $\mathrm{Var}(t)$), with a topology-dependent voxel pitch. The rectilinear lattice, whose thin struts need finer sampling, uses one $48$th of the cell ($\approx\SI{52}{\micro\metre}$ at the \SI{2.5}{mm} campaign cell), while the smooth TPMS (gyroid, Schwarz-P, diamond) and the stochastic Voronoi use one $32$nd ($\approx\SI{78}{\micro\metre}$). The stochastic Voronoi fields are single-seeded realisations per fill fraction, reproducible from the recorded seeds. Ray-tracing $f$ and $\mathrm{Var}(t)$ across the pitch range \SIrange{21}{78}{\micro\metre} at the campaign cell, the four load-bearing topologies are converged to $<\!1\%$ in both $f$ and $\mathrm{Var}(t)$ at their operating pitch (rectilinear at \SI{52}{\micro\metre}, gyroid, Schwarz-P, and Voronoi at \SI{78}{\micro\metre}), so the geometric input to $N_\mathrm{eff}$ is pitch-stable at the resolution used. The diamond field, the $N_\mathrm{eff}\!\to\!\infty$ consistency corner whose near-zero $\mathrm{Var}(t)$ is excluded from every fit, is the sole exception. Its smooth surface is under-resolved at \SI{78}{\micro\metre}, so the high-statistics diamond rerun (Section~\ref{sec:collapse}) uses a finer \SI{31}{\micro\metre} (one-eightieth-cell) field, though diamond carries no quantitative weight in the fit regardless. Full Geant4 confirms this at the transport level. Bracketing the operating pitch with a coarser and a finer voxel field (rectilinear at \SI{62}{} and \SI{31}{\micro\metre} about its \SI{52}{\micro\metre}, and gyroid at \SI{104}{} and \SI{52}{\micro\metre} about its \SI{78}{\micro\metre}, with $f=0.40$, \SI{200}{MeV}, campaign statistics) leaves the deconvolved $\Delta\kappa_4$ stable within the bootstrap $95\%$ confidence interval at both topologies (rectilinear $\Delta\kappa_4$ spread $\le\!5\%$, gyroid $\le\!4\%$ across the bracketed pitches), so the Geant4-transport output is pitch-converged at the campaign resolution. The beam is a monoenergetic proton pencil in direction, sampled uniformly over one transverse lattice cell (\SI{2.5}{mm}), which by periodicity realises the unit-cell ensemble average of Section~\ref{sec:theory:setup}. Per traversing proton, we score the two projected kink angles and the realised solid path length $t_\mathrm{pla}$ (the geometry probe). Campaign statistics per configuration and energy are $3\times10^6$ protons (rectilinear, Schwarz-P), $6\times10^6$ (gyroid), and $3\times10^7$ (diamond and Voronoi, the small-signal families at high $N_\mathrm{eff}$), with $10^7$ per solid control ($t=2\!-\!\SI{16}{mm}$) and $3\times10^6$ empty-frame events. All runs carry recorded seeds. Statistical intervals on $\Delta\kappa_4$ are bootstrap estimates ($300$ resamples of $4\times10^5$-event subsamples scaled by the moment-estimator sampling law, while the tilt-scan intervals use $2000$ direct resamples).
+
+\subsection{Acceptance window and the all-order floor deconvolution} Because the projected MCS distribution has a heavy single-scattering tail, the raw fourth moment is acceptance-dependent. All fourth-cumulant quantities are computed within a fixed absolute angular window per energy, $W(E)=5\,\sigma_\mathrm{core}(\SI{16}{mm})$ (e.g.\ $W=\SI{16.22}{mrad}$ at \SI{500}{MeV}), applied identically to the structured target and its control so the acceptance cancels in the subtraction. Re-running the entire chain (scattering-power calibration, floor fit, deconvolution) with the window varied between $4$ and $6\,\sigma_\mathrm{core}$ shifts the deconvolved $\Delta\kappa_4$ of the anchored $f=0.40$ configurations by less than $8\%$ at $4\sigma$ and less than $20\%$ at $6\sigma$, and $\gamma_2$ by less than $2\%$ and $12\%$ respectively, so the window choice is a subdominant systematic. The geometry signal is the deconvolved $\Delta\kappa_4 = \kappa_4(\text{struct},W) - \langle\kappa_M(t_\mathrm{pla})\rangle$, where the intrinsic solid-floor kurtosis $\kappa_M(t)$ is averaged over the measured per-proton path-length distribution $t_\mathrm{pla}$. This coincides with the matched-control difference of Section~\ref{sec:theory:algebra} to first order in $t/X_0$ (Eq.~\eqref{eq:floorresidual}). The all-order form is what the analysis uses.
+
+\paragraph{The all-order floor deconvolution} The all-order form matters here because a small kurtosis signal sitting on a large, skewed floor is biased high by any low-order (mean-thickness) expansion, an effect that scales with the path skewness and inversely with the signal. We adopt a constrained physical-form floor $\kappa_M(t)=b\,t+b_2\,t^2$ through the origin (fit to solid controls at $t\in\{2,3,4,5,8,16\}$ mm to $<\!1\%$), which removes an interpolation-artifact systematic. The correction acts where it should, as it restores the stochastic-Voronoi scale-mixture closure ratio $k_\mathrm{eff}$, the measured $\Delta\kappa_4$ divided by $3a_\mathrm{eff}^2\,\mathrm{Var}(t_\mathrm{pla})$ (unity when the measured-path law holds), from $\overline{k_\mathrm{eff}}=2.05$ to $0.96$ while leaving the periodic lattices essentially unchanged. The per-config correction is keyed to the floor-bias/signal variable $\mathrm{skew}(t_\mathrm{pla})/\mathrm{Var}(t_\mathrm{pla})$ (correlation $\rho=0.80$), not to the path skewness alone ($\rho=0.17$), so it is physically motivated rather than over-fitted.
+
+\subsection{Cumulant additivity and telescope immunity} Two properties make the subtraction robust to the measurement chain. First, the fourth cumulant is additive over statistically independent contributions, so the geometry signal separates cleanly from the intrinsic solid floor and from any beam or telescope contribution: $\kappa_4^\mathrm{tot}=\kappa_4^\mathrm{geom}+\kappa_4^\mathrm{floor}+ \kappa_4^\mathrm{tel}$. Second, a Gaussian contributes exactly zero fourth cumulant, so any Gaussian element of the measurement (hit-position resolution, multiple scattering in massless or thin scoring planes, or a Gaussian beam divergence) leaves $\kappa_4$ invariant. A momentum spread instead creates a scale mixture and a nonzero fourth cumulant, but it is common to the structured target and matched control and therefore cancels to first order in their difference (quantified in Section~\ref{sec:beamsys}). Only non-Gaussian telescope tails survive, and these are target-independent, so the target-in/target-out subtraction (Result~3) removes them at matched acceptance, cancelling every target-independent contribution and the telescope's own material to first order in $t/X_0$. The geometry-induced $\Delta\kappa_4$ is therefore immune to Gaussian measurement smearing, which we exploit directly in the reconstruction-impact study (Section~\ref{sec:impact}), where a Gaussian hit resolution is applied without biasing the recovered tail.
+
+\subsection{The transport-aware ray-tracer} To reach cell scales below the Geant4 step regime, we use a transport-aware ray-tracer: a small-angle MCS trajectory integrated through the analytic material field in fixed steps ($20$ per cell), with per-step Gaussian kicks drawn from the calibrated solid scattering power $a(p)$ and the traversed-solid length accumulated along the wandering path. It returns the wandering path-length variance $\mathrm{Var}(t_\mathrm{act})$ and hence $\gamma_2$. It passes a solid-limit MCS-covariance unit test ($<\!0.16\%$) and agrees with full Geant4 on $\mathrm{Var}(t_\mathrm{act})$ to $\le\!1.1\%$ and on $\Delta\kappa_4$ within the bootstrap CI at all validation cells (Section~\ref{sec:results}).
+
+\subsection{Multiple-scattering-model systematic} The locked physics list rests on the WentzelVI + single-Coulomb split. The few-per cent solid-slab width offsets it produces are consistent with the published Geant4 proton-MCS validation literature~\cite{fuchs2017}. Because Fuchs et al.\ evaluate an earlier Geant4/MSC-default generation, we also anchor the offset directly to analytic theory. The Highland parameterisation is itself a per cent-level fit to the Moli\`ere/Fano/Hanson scattering-power theory, accurate to $\approx\!5\%$ over the relevant thickness range~\cite{highland1975,lynchdahl1991,gottschalk2010}, so the $-3$ to $-5\%$ Geant4-vs-Highland core-width residual (Section~\ref{sec:validation}) sits within the parameterisation's own intrinsic accuracy rather than signalling a transport error. As a model systematic, we re-run a subset of the campaign on byte-identical geometry under an alternative MSC model (\texttt{G4EmStandardPhysics\_option3}, UrbanMsc-based), a deliberately large, conservative perturbation. It lowers the effective scattering power by $\sim\!16\%$ and the intrinsic floor by $\sim\!3\times$. The effect on the collapse and the boundary is reported in Section~\ref{sec:results} / Section~\ref{sec:discussion}. The floor calibrated from the solid controls is inclusive. It contains the hadronic-elastic tail alongside the screened-Rutherford one, and the matched-control subtraction cancels it by the same linearity argument regardless of that composition. The $\sim\!3\times$ floor change under the Urban variation bounds the deconvolution's sensitivity to the floor model as a whole.
+
+\section{Results}
+\label{sec:results}
+
+Throughout this section, we write $\kappa_2^\mathrm{struct}$ for the structured-target second cumulant and $\kappa_2^\mathrm{solid}$ for the solid control at designed thickness $fL$. Where the width law is tested against the realised mean path, the solid-control calibration is interpolated as described in Section~\ref{sec:targets}.
+
+% =====================================================================
+\subsection{Validation of the engine and the transport tool}
+\label{sec:validation}
+The homogeneous-slab width follows the Highland scale with a thickness-dependent tail-robust residual $\sigma_\mathrm{core}/\theta_0-1$ from $-5.21\%$ to $-3.07\%$ over the $\{3,8,16\}$~mm validation controls. The Highland scan uses $\{3,8,16\}$~mm, while the $a_\mathrm{eff}$ and Moli\`ere-floor calibrations use the $\{2,3,4,5,8,16\}$~mm grid in Section~\ref{sec:sim}. At \SI{16}{mm}, the residuals are $-3.07\%$, $-3.65\%$, and $-3.31\%$ at \SI{200}{MeV}, \SI{500}{MeV}, and \SI{1000}{MeV}. The trend is stable under changes to the maximum step. At \SI{200}{MeV}, the transport-aware ray-tracer reproduces Geant4 $\Delta\kappa_4$ for rectilinear and gyroid cells of $2.5$, $1.0$, and \SI{0.5}{mm} within the bootstrap confidence intervals. The corresponding $\mathrm{Var}(t_\mathrm{act})$ agrees to $\le\!1.1\%$ (Figure~\ref{fig:validation}). At the \SI{0.2}{mm} rectilinear cell, the wandering-to-straight chord-variance ratio is $0.854$, compared with the transport prediction of $0.868$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_validation.pdf}
+  \caption{Engine and transport-tool validation. (a) Solid-slab Highland check: the tail-robust core-width residual $\sigma_\mathrm{core}/\theta_0-1$ against control-slab thickness $t$, for \SI{200}{}, \SI{500}{} and \SI{1000}{MeV} (marker fill and line style encode energy).  The residual spans $-5.21\%$ to $-3.07\%$ and has a visible thickness trend that is stable against the maximum-step scan. (b) Geant4-to-transport closure at \SI{200}{MeV}.  Open markers show the geometry-induced $\Delta\kappa_4$ at the rectilinear and gyroid validation cells (\SI{0.5}{}, \SI{1.0}{} and \SI{2.5}{mm}). Error bars are Geant4 bootstrap 95\% confidence intervals, and unity is exact closure.  The filled rectilinear point is the independent, floor-free path-variance check at the \SI{0.2}{mm} foam-scale cell, $0.854/0.868=0.984$.}
+  \label{fig:validation}
+\end{figure}
+
+% =====================================================================
+\subsection{The width is geometry-blind (Result~1)}
+\label{sec:width}
+The second cumulant of a structured target equals that of a solid target with the same
+realised mean traversed material. We quantify that closure with the width-equivalent fill
+corrected by each run's measured mean path:
+\begin{equation}
+  R_\mathrm{width}
+  = \frac{f_\mathrm{width}}{\langle t_\mathrm{pla}\rangle/L}
+  = \frac{\kappa_2^\mathrm{struct}}
+         {a_\mathrm{eff}\langle t_\mathrm{pla}\rangle},
+  \label{eq:width-closure}
+\end{equation}
+Across five topologies, four infills, and three energies, $R_\mathrm{width}$ ranges from $0.981$ to $1.006$. The \SI{1000}{MeV} subset contains the three periodic families. All 52 configurations close within $1.9\%$ (Figure~\ref{fig:width_invariance}a). The uncorrected comparison with the designed mean $fL$ has a maximum deviation of $7.9\%$. For Voronoi at $f=0.30$, the ratio $1.079$ equals the measured $\langle t\rangle/(fL)=1.079$. Rectilinear ratios similarly follow the rendered strut fill. Sampling uncertainty is below $0.1\%$.
+
+This closure is internal to the Geant4 model because $a_\mathrm{eff}$ is calibrated with solid controls under the same acceptance. A model that assumes nominal fill retains the $7.9\%$ as-built material mismatch (Section~\ref{sec:impact}). After correction to the realised mean, width contains no additional geometry information and closes to $1.9\%$. Every positive, QC-resolved point also follows the shape prediction $3a_\mathrm{eff}^2\mathrm{Var}(t_\mathrm{pla})$ within its bootstrap interval (Figure~\ref{fig:width_invariance}b). Width-based MCS imaging therefore measures mean material, while the fourth cumulant measures structure (Section~\ref{sec:intro}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_width_invariance.pdf}
+  \caption{Width and shape tests of the homogeneous approximation. (a) Mean-path-corrected width closure $R_\mathrm{width}=f_\mathrm{width}/(\langle t_\mathrm{pla}\rangle/L)$, grouped by topology and ordered by $f=0.20$--$0.50$. Marker fill denotes energy. All 52 points lie within $1.9\%$ of unity, with a $\pm2\%$ reference band. Statistical uncertainties are smaller than the markers. The nominal-control envelope is $7.9\%$ because of the as-built mean-material mismatch. (b) Deconvolved $\Delta\kappa_4$ compared with $3a_\mathrm{eff}^2\mathrm{Var}(t_\mathrm{pla})$ for the 40 positive, QC-resolved rows at \SI{200}{}, \SI{500}{}, and \SI{1000}{MeV}. Vertical bars are bootstrap 95\% confidence intervals, and the line is $y=x$. The absolute amplitude has a $40$--$69\%$ MSC-model dependence, reaching $\sim\!3\times$ for Voronoi (Section~\ref{sec:systematics}). The panel excludes a non-positive signal, a bootstrap CI width $\ge\!30\%$ of $|\Delta\kappa_4|$, or fewer than $5\!\times\!10^{5}$ accepted events. Table~\ref{tab:configs} lists the exclusions (Section~\ref{sec:collapse}).}
+  \label{fig:width_invariance}
+\end{figure}
+
+% =====================================================================
+\subsection{The scale-mixture shape law and the \texorpdfstring{$N_\mathrm{eff}$}{N-eff} collapse}
+\label{sec:collapse}
+The geometry-induced kurtosis follows the line-integral scale mixture, $\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)\propto N_\mathrm{eff}^{-1}$, whose direct per-configuration closure is shown in Figure~\ref{fig:width_invariance}b. A campaign across five topologies and infills at \SI{200}{} and \SI{500}{MeV}, extended to \SI{1000}{MeV} for the periodic families, collapses onto the single parameter-free law $C\equiv\Delta\kappa_4/[3a_\mathrm{eff}^2 f(1-f)L^2]=N_\mathrm{eff}^{-1}$ (Figure~\ref{fig:neff_collapse}).
+
+\pagebreak[3]
+The measured-path test and the straight-chord reduction are evaluated separately. Across the twenty-eight fitted configurations at both energies, $k_\mathrm{eff}=\Delta\kappa_4/[3a_\mathrm{eff}^2\,\mathrm{Var}(t_\mathrm{pla})]$ is $1.00\pm0.01$. The periodic and stochastic means are $0.999$ and $1.009$. This test is internal to WentzelVI, as is the $1.9\%$ width closure. Under Urban, the pooled prefactor is $\approx\!0.80$, and the absolute $\Delta\kappa_4$ is lower by $40$--$49\%$ for periodic targets and $59$--$69\%$ for Voronoi, reaching $\sim\!3\times$ (Section~\ref{sec:systematics}, Table~\ref{tab:systematics}).
+
+For the straight-chord $N_\mathrm{eff}$ reduction, the pooled 200+500 ordinary least-squares exponent is $-0.916\,[-0.953,-0.880]$. The interval is bootstrap-propagated and Birge-inflated~\cite{birge1932}. Weighted least squares gives $-0.924\,[-0.959,-0.886]$. The geometric mean of $C\,N_\mathrm{eff}$ is $1.01$, and a fit fixed at slope $-1$ gives an intercept of $0.00\pm0.01$. The periodic-only fit is $-0.932\,[-0.992,-0.872]$ over $200$ and \SI{500}{MeV}. Its $\sim\!5$--$7\%$ topology dependence ranges from $C\,N_\mathrm{eff}\!\approx\!0.95$ for rectilinear to $\approx\!1.02$ for gyroid (Section~\ref{sec:slope_prefactor}). The larger all-topology difference follows from the stochastic path variance at high fill.
+
+Periodic per-energy fits are $-0.97$, $-0.89$, and $-1.02$ at $200$, $500$, and \SI{1000}{MeV}. The \SI{1000}{MeV} result is $-1.016\,[-1.119,-0.914]$ (Table~\ref{tab:collapse}). Each per-energy fit excludes $-1/2$ and $-2$. The common relation over \SI{200}{}, \SI{500}{}, and \SI{1000}{MeV} spans a factor of five in kinetic energy. At \SI{500}{MeV}, $a_\mathrm{eff}/a_\mathrm{Highland}=0.844$. Here $a_\mathrm{eff}$ is the windowed-$\kappa_2$ slope from the $t=2\!-\!\SI{16}{mm}$ controls, distinct from the core-width residual in Section~\ref{sec:validation}.
+
+The periodic lattices have cell-independent $N_\mathrm{eff}\sim\!2\!-\!5$, with rectilinear and Schwarz-P near $2$ and gyroid near $4$. Voronoi reaches $N_\mathrm{eff}\sim\!9\!-\!17$. Scaling periodic cells by a factor of ten from \SI{0.5}{} to \SI{5}{mm} changes $C$ by $\le\!4\%$ at fixed $N_\mathrm{eff}$. The high-$N_\mathrm{eff}$ points have $15\!-\!30\%$ bootstrap intervals on $\Delta\kappa_4$. For Voronoi, $C\,N_\mathrm{eff}$ changes from $1.02$ and $0.96$ at $f=0.40$ to $1.22$ and $1.26$ at $f=0.50$ for 200 and \SI{500}{MeV} (Figure~\ref{fig:neff_collapse}). The measured-path closure remains $k_\mathrm{eff}=1.01\pm0.01$.
+
+Exclusions are set before fitting. A point is removed for non-positive $\Delta\kappa_4$, bootstrap 95\% CI width of at least $30\%$ of $|\Delta\kappa_4|$ with $\mathrm{CI}/|\Delta\kappa_4|\!\ge\!0.30$, or fewer than $5\!\times\!10^{5}$ accepted events. The four low-fill Voronoi points at $f=0.20,0.30$ meet the CI criterion despite $3\times10^{7}$ events. Their measured-variance closure is $k_\mathrm{eff}\approx0.84$. Table~\ref{tab:configs} gives the rule for each excluded row.
+
+Diamond spans $N_\mathrm{eff}\!\approx\!12$--$45$ and was rerun with $3\times10^7$ events, thirty times the original $10^6$ tier. Its excess is positive for $f\le0.40$. At \SI{500}{MeV}, $C\,N_\mathrm{eff}$ is $1.00$--$1.12$, while at \SI{200}{MeV} it is $10$--$30\%$ low. Diamond is excluded from the exponent fit because its geometric excess is $1$--$8\%$ of the raw fourth cumulant and the intrinsic floor is $15$--$90\times$ the signal. The largest deviation occurs at $f=0.40$. The result lies on the relation at \SI{500}{MeV} and below it at \SI{200}{MeV}. The fitted exponent is therefore anchored by the resolved low-to-mid-$N_\mathrm{eff}$ targets and compared with the derived $-1$ in Section~\ref{sec:discussion}.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_neff_collapse_3energy.pdf}
+  \caption{The $N_\mathrm{eff}^{-1}$ collapse of the geometry-induced excess fourth cumulant: $C=\Delta\kappa_4/[3a_\mathrm{eff}^2 f(1-f)L^2]$ against $N_\mathrm{eff}$ for all topologies at \SI{200}{} and \SI{500}{MeV} and the periodic families at \SI{1000}{MeV}, with marker fill encoding energy and error bars the bootstrap 95\% confidence intervals. Points at the same $N_\mathrm{eff}$ are offset by $\pm4\%$ in $x$ to separate the energies ($N_\mathrm{eff}$ itself is energy-independent). The black line is the derived, parameter-free $C=N_\mathrm{eff}^{-1}$. The grey dashed line is the pooled (200+500) OLS fit, slope $-0.916$.  QC exclusions remain visible but are not used in the fit: an $\times$ overlays the four floor-dominated Voronoi points ($f=0.20,0.30$ at both energies), excluded a priori by the CI gate ($\mathrm{CI}/|\Delta\kappa_4|\!\ge\!0.30$, Table~\ref{tab:configs}), while grey diamonds are the high-statistics ($3\times10^7$) consistency controls, excluded from the fit: the in-range points ($f=0.20,0.30$) now resolve above zero, whereas the highest-$N_\mathrm{eff}$ diamond controls ($f=0.40,0.50$ and $N_\mathrm{eff}\ge45$) lie outside the plotted log range.  No other horizontal displacement is applied.  The lower panel shows the same points as $C\,N_\mathrm{eff}$, with unity the derived law and the shaded strip an explicitly labelled $\pm10\%$ reference rather than a fit-confidence band.}
+  \label{fig:neff_collapse}
+\end{figure}
+
+\begin{table}[tbp]
+  \centering
+  \caption{The $N_\mathrm{eff}^{-1}$ collapse exponent per energy from the seeded campaign. OLS is the primary estimator with a Birge-inflated bootstrap 95\% CI. Every energy excludes $-1/2$ and $-2$. The \SI{200}{} and \SI{500}{MeV} free fits run a few per cent shallow of $-1$, an effect the stochastic Voronoi targets carry (their realised path variance exceeds the straight-chord estimate at high fill). The \SI{1000}{MeV} campaign covers the periodic families only, so its $N_\mathrm{eff}$ span is the periodic cluster and its fit brackets $-1$. The four thin-target Voronoi points (window-clipped mixture tail) are excluded from every fit and marked with an $\times$ in Figure~\ref{fig:neff_collapse}.}
+  \label{tab:collapse}
+  \small
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    Energy [MeV] & OLS exponent & 95\% CI & $n_\mathrm{pts}$ & $R^2$ & $N_\mathrm{eff}$ range \\
+    \midrule
+    200            & $-0.921$ & $[-0.968,-0.873]$ & 14 & 0.992 & 2.1--12.6 \\
+    500            & $-0.911$ & $[-0.970,-0.853]$ & 14 & 0.988 & 2.1--12.6 \\
+    1000           & $-1.016$ & $[-1.119,-0.914]$ & 12 & 0.989 & 2.1--5.6 \\
+    200+500 pooled & $-0.916$ & $[-0.953,-0.880]$ & 28 & 0.990 & 2.1--12.6 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% =====================================================================
+\subsection{The validity boundaries of the homogeneous approximation}
+\label{sec:break}
+The homogeneous (Highland) approximation treats a porous component as a uniform slab of its mean areal density, predicting a purely Gaussian kink-angle core ($\Delta\kappa_4 = 0$). It is accurate only while multiple-Coulomb wandering carries the proton across many internal cells over the target depth, so that every trajectory accumulates the same mean material and the line-integral fluctuations average out. It fails once the cell is coarse enough that the proton resolves individual chords: the spread in traversed mass then survives and imprints the geometry-induced excess kurtosis $\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$.
+
+We locate the crossover with the transport-aware ray-tracer and define the line-integral break as the cell where the wandering chord variance has fallen $10\%$ below the straight-chord value (sweep at $f=0.40$). The resulting boundary is
+\begin{equation}
+  c_\mathrm{break}\;\approx\;5\!-\!7\;y_\mathrm{rms},\qquad
+  y_\mathrm{rms}=\sqrt{a L^3/3}=\tfrac{L}{\sqrt{3}}\,\theta_0(L)\;\propto\;\frac{1}{\beta c p},
+  \label{eq:cbreak}
+\end{equation}
+
+ Here $y_\mathrm{rms}$ is the RMS lateral multiple-scattering displacement accumulated over the full target depth $L$ traversed as solid ($\theta_0(L)$ is the solid-PLA width at thickness $L$, the conservative wander scale), and the multiplier is set by the topology ($\approx\!7$ for the sharp-strut rectilinear lattice, $\approx\!5$ for the smooth gyroid). This gives $c_\mathrm{break}=559/260/111/\SI{62}{\micro\metre}$ (rectilinear) and $376/183/76/\SI{44}{\micro\metre}$ (gyroid) at kinetic energies $E=100/200/500/\SI{1000}{MeV}$ (Figure~\ref{fig:boundary}b). This is the boundary for the line-integral approximation to the path-length variance, not the cell below which the homogeneous (Gaussian) shape is recovered: at $c_\mathrm{break}$ the geometry-induced excess kurtosis is still $\sim\!90\%$ of its maximum.
+
+\paragraph{The homogeneous-shape boundary $c_\mathrm{homog}$ is far finer} What governs whether the homogeneous shape holds is the geometry excess kurtosis itself, $\gamma_2 = \Delta\kappa_4/\kappa_2^2 = 3\,\mathrm{Var}(t_\mathrm{act})/\langle t\rangle^2$ (the intrinsic single-scattering part is subtracted throughout). Computed with the same transport tool, $\gamma_2$ stays pinned at its geometry maximum ($\gamma_2\!\approx\!2.2$ rectilinear, $1.2$ gyroid at $f=0.4$) for every cell down to the lateral-wandering scale $y_\mathrm{rms}$ of tens of \si{\micro\metre}, and only then falls toward zero. At the \SI{5}{\micro\metre} floor of the computed sweep, the rectilinear $\gamma_2$ is still $1.26$--$1.90$ over 100--\SI{1000}{MeV}. Consequently, the threshold crossings used to define $c_\mathrm{homog}(p)$ lie below the sweep and must be extrapolated. Varying the defining threshold from $\gamma_2=1$ to $0.1$ gives the hatched order-of-magnitude region in Figure~\ref{fig:boundary}b, extending up to about \SI{1}{\micro\metre}. This is a definition envelope, not a confidence interval. Even its upper edge is two orders of magnitude below the foam/print band and far below $c_\mathrm{break}$. Thus the robust conclusion is the scale separation, while the precise recovery cell is not resolved by the sweep. This broad failure is physical, not a transport-step or sample-size artefact. At fine cells $\gamma_2$ is stable to $<\!5\%$ across a factor of three in step size and a factor of two in sample count. The failure is specific to the distribution shape. The width remains geometry-blind (Result~1), so $\kappa_2$/width-based measurements are unaffected.
+
+\paragraph{Geant4 confirmation at the printable and foam scales} The shape failure is measured, not extrapolated, at scales Geant4 can resolve. At the printable \SI{2.5}{mm} cell, full Geant4 gives $\gamma_2 = \Delta\kappa_4/\kappa_2^2 \approx 2.2$ (rectilinear) and $1.2$ (gyroid) at both \SI{200}{} and \SI{500}{MeV}, momentum-independent and matching the transport tool to $\le\!9\%$. At a \SI{0.2}{mm} foam-scale cell (\SI{200}{MeV}, rectilinear, voxel resolution chosen to keep the Geant4 step above the multiple-scattering floor), Geant4 measures $\gamma_2 = 1.97$, a substantial homogeneous-shape failure deep inside the foam and print pore band, with the wandering/straight chord-variance ratio matching the transport prediction to $1.6\%$ (Section~\ref{sec:validation}). For the smooth TPMS, no voxel resolution simultaneously resolves the geometry and keeps the step above the multiple-scattering floor, so the gyroid foam-scale point is geometry-resolution-limited (consistent with, but not converged to, the transport value). The rectilinear strut lattice provides the clean confirmation inside the pore band. Together with the \SI{2.5}{mm} checks for both topologies, it validates the transport tool in the practical-cell regime. It does not directly resolve the sub-\SI{5}{\micro\metre} threshold crossing, which remains the extrapolation stated above.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_boundary.pdf}
+  \caption{The validity boundaries of the homogeneous approximation. (a) Geometry excess kurtosis $\gamma_2$ against cell size (transport tool at \SI{200}{MeV}, computed range \SIrange{5}{3000}{\micro\metre}), with full-Geant4 anchors (open markers) at the \SI{2.5}{mm} printable cell (both topologies, agreement $\leq9\%$) and the \SI{0.2}{mm} foam-scale cell (rectilinear). The horizontal $\gamma_2=0$ line is the homogeneous prediction. (b) Boundary cell size against proton kinetic energy. The $c_\mathrm{break}\approx5\!-\!7\,y_\mathrm{rms}$ curves mark where the straight-chord $\mathrm{Var}(t)$ begins to need the transport correction. Open markers are the \SI{100}{MeV} Geant4-confirmed onsets. The hatched shape-recovery region is the envelope of the rectilinear $\gamma_2=1\rightarrow0.1$ threshold crossings extrapolated below the labelled \SI{5}{\micro\metre} sweep floor. It is a definition range, not a confidence band. The $100\!-\!\SI{500}{\micro\metre}$ foam/print band lies at least two orders of magnitude above its upper edge at every energy. WentzelVI physics throughout. The foam-scale MSC-model systematic is shown in Figure~\ref{fig:systematics}b.}
+  \label{fig:boundary}
+\end{figure}
+
+\paragraph{Geant4 confirmation of $c_\mathrm{break}$}
+The line-integral boundary is likewise not extrapolated: at \SI{100}{MeV} full Geant4 brackets the break directly. On the floor-free observable $\mathrm{Var}(t_\mathrm{act})/\mathrm{Var}(t_\mathrm{str})$ the break ratio reproduces the transport prediction to $\le\!1.3\%$ at every cell, the onset (ratio $=0.90$) falls at the predicted cell for both topologies (rectilinear $\sim\!\SI{0.56}{mm}$, gyroid $\sim\!\SI{0.38}{mm}$), and the observable is step-regime stable. The absolute boundary is threshold-dependent (Section~\ref{sec:discussion}). Its existence and location are robust and Geant4-confirmed.
+
+\subsection{Orientation dependence}
+\label{sec:orientation} The results above are for normal incidence. A structured target in a real detector is tilted by some incidence angle $\alpha$. Because the geometry enters only through the beam-direction line-integral, orientation acts entirely through $N_\mathrm{eff}(\alpha)$, the effective cell count computed from chords along the tilted beam direction. The fill fraction is orientation-invariant, and $N_\mathrm{eff}(\alpha)$ increases off-normal for both scanned topologies, so normal incidence is the worst case (minimum $N_\mathrm{eff}$, maximum excess kurtosis). The magnitude of the effect is a topology signature (Figure~\ref{fig:rocking}a). At the $f=0.30$ scan configuration the anisotropic rectilinear lattice rises modestly ($N_\mathrm{eff}=2.1\rightarrow4.0$ over $0$--$\SI{10}{\degree}$, plateauing near $4.4$ beyond $\sim\!\SI{12}{\degree}$), while the quasi-isotropic gyroid rises steeply ($4.3\rightarrow32$ by \SI{10}{\degree}), its excess kurtosis nearly vanishing off-normal. The collapse holds under tilt. Across the Geant4 tilt scan the deconvolved $\Delta\kappa_4(\alpha)$ tracks $N_\mathrm{eff}(\alpha)^{-1}$. While $N_\mathrm{eff}$ itself grows by a factor of $2$ (rectilinear) to $7$ (gyroid) over the scan, the collapse prefactor $C\,N_\mathrm{eff}$ stays at the campaign closure value. Rectilinear $0.94$--$0.99$ across $0$--$\SI{10}{\degree}$ (bootstrap 95\% intervals $\pm0.05$--$0.10$) and gyroid $1.06$ and $1.14$ at $0$ and \SI{5}{\degree}. The tilt scan is an independent set of Geant4 runs, so its $\alpha=0$ point ($1.06$) is a separate realisation of the same nominal configuration as the main-campaign gyroid $f=0.30$ closure ($1.02$). The $4\%$ difference is run-to-run statistical scatter, not a tilt effect. The gyroid \SI{10}{\degree} point, where the excess kurtosis has nearly vanished, is $0.88$ with interval $[0.14,1.65]$ (Figure~\ref{fig:rocking}b). Orientation therefore enters the law only through $N_\mathrm{eff}(\alpha)$. Quoted $\gamma_2$ values are for normal incidence, the maximal case. Geant4 tilt points are shown for $\alpha\!\le\!\SI{10}{\degree}$, where the tilted rays remain inside the simulated voxel block. The displayed $N_\mathrm{eff}(\alpha)$ curve from \SIrange{10}{18}{\degree} is transport-predicted. The structure in the gyroid curve above $\sim\!\SI{12}{\degree}$ is consistent with chord-lattice commensurability. Near $\tan\alpha\approx1/4$ a tilted chord averages over an integer number of cell phases, which would sharply raise $N_\mathrm{eff}$. This feature is a transport-tool prediction, converged against the integrator's ray density but not probed with Geant4.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_rocking.pdf}
+  \caption{Orientation dependence at the $f=0.30$ scan configuration. (a) $N_\mathrm{eff}(\alpha)$ for the rectilinear and gyroid lattices from the tilted-chord prediction. The bottom rug marks the angles at which Geant4 was run, and the shaded region ($\alpha>\SI{10}{\degree}$, shown to \SI{18}{\degree}) is transport prediction only. The predicted gyroid peak sits at the chord-lattice commensurability condition $\tan\alpha=1/4$ (Section~\ref{sec:orientation}). (b) The collapse prefactor $C\,N_\mathrm{eff}(\alpha)$ from the Geant4 tilt scan with bootstrap 95\% errors. The dashed line is unity.}
+  \label{fig:rocking}
+\end{figure}
+
+\subsection{Material transfer}
+\label{sec:material}
+Changing the ligament material rescales the scattering power $a$ without changing $f$ or $N_\mathrm{eff}$. We test amorphous carbon at $\rho=\SI{1.7}{g/cm^3}$ and $X_0=\SI{251}{mm}$ from \texttt{GetRadlen}. Its $a_\mathrm{eff}$ is $\sim\!24\%$ larger than that of PLA. The mean carbon lattice-to-control width ratio is $1.005$, with a four-point nominal-control span of $0.94$--$1.08$ for gyroid and Voronoi at $f=0.05$ and $0.30$. The $f=0.05$ case represents low-fill reticulated carbon foam below the $0.20$--$0.50$ campaign range. The periodic-gyroid values of $C\,N_\mathrm{eff}$ are $0.97$ and $1.11$ at $f=0.05$ and $0.30$, compared with $\approx\!0.99$ for PLA. The stochastic-Voronoi values are $0.31$ and $0.66$ and remain floor-dominated (Section~\ref{sec:discussion}). The material transfer is therefore tested only for gyroid at these two carbon fills, not for rectilinear, Schwarz-P, or diamond.
+
+\subsection{Beam systematics}
+\label{sec:beamsys}
+The fourth-cumulant signal must survive realistic beam imperfections. Two matter, and both are absorbed by the matched-control subtraction that defines $\Delta\kappa_4$ (Section~\ref{sec:sim}). Gaussian beam optics (finite spot size, angular divergence, hit resolution) convolve every measured angle with a Gaussian, which carries no fourth cumulant ($\kappa_4^\mathrm{Gauss}=0$). Since cumulants add, the geometry $\kappa_4$ is invariant up to a small fixed-window leakage. Applying an independent Gaussian smearing of width $1$--$\SI{3}{mrad}$ to the anchored rectilinear sample and its matched solid control moves $\Delta\kappa_4=\kappa_4^\mathrm{struct}-\kappa_4^\mathrm{control}$ by $\le\!1.9\%$, less than $0.35$ of its bootstrap standard error. Momentum spread $\delta p/p$ does add a fourth cumulant (the Highland angle scales as $1/(\beta c p)$, so a spread in $p$ is itself a scale mixture over the angle, the momentum-mixing mechanism of Ref.~\cite{yu2025momentum}), but it is common-mode. The same beam illuminates the structured target and its control, so it cancels in the difference. A per-event momentum scale of $\delta p/p=2\%$--$5\%$ shifts $\Delta\kappa_4$ by $\le\!2.7\%$, less than $0.5$ of that error. The target-out / matched-solid subtraction therefore removes the beam and telescope contributions to the fourth cumulant, as the silicon target-out check of Section~\ref{sec:impact} independently confirms (the $\sim\!12\%$ telescope $\kappa_4$ subtracts cleanly).
+
+\paragraph{Analytic wandering model} An analytic multiple-scattering-blurred chord-autocovariance model (the straight-chord line-integral variance weighted by a transverse decorrelation factor $R=[1+2\sigma_\delta^2/\ell_\perp^2]^{-2}$, with $\sigma_\delta$ the multiple-scattering relative transverse displacement between two depths) reproduces the transport-computed wandering suppression $\mathrm{Var}(t_\mathrm{act})/\mathrm{Var}(t_\mathrm{str})$ to a median $\sim\!10\%$ for the smooth gyroid across the break region, but exceeds $15\%$ for the sharp rectilinear lattice and deep in the strong-wandering regime ($c\!\lesssim\!0.2$~mm, below any fabricable cell). It is reported as mechanistic support only. The boundary $c_\mathrm{break}$ rests on the transport tool and its direct \SI{100}{MeV} Geant4 confirmation (Section~\ref{sec:break}), not on this model.
+
+\section{Impact on track reconstruction}
+\label{sec:impact}
+
+Result~1 gives the same scattering width for structured and matched homogeneous material. We test the reconstruction effect of using the homogeneous angular distribution when the structured target has a nonzero geometry-induced excess kurtosis.
+
+We propagate $5\times10^6$ protons per configuration through a six-plane telescope (planes at $z=\pm\{100,200,300\}$~mm, the geometry of the EUDET-family beam telescopes~\cite{jansen2018datura,ahlburg2020,bisanz2020}) straddling a rectilinear-lattice, gyroid, and matched-solid target (fill $f=0.30$, depth $L=\SI{10}{mm}$, \SI{2.5}{mm} campaign cell, mean material $\langle t\rangle=fL=\SI{3}{mm}$ at \SI{200}{} and \SI{1000}{MeV}), with a target-out (empty-frame) run for subtraction. A Gaussian hit resolution $\sigma_\mathrm{hit}=\SI{5}{\micro\metre}$ is applied in the analysis. Reconstruction uses a broken-line, Kalman-equivalent fit~\cite{fruhwirth1987,blobel2006} whose multiple-scattering process-noise variance is the homogeneous Highland $\theta_0^2(fL)$, with standard quality cuts ($\chi^2$ $p$-value $>0.01$ and iterative $3\sigma$ hit-outlier rejection). All numbers are structured-vs-matched-slab, with $\ge\!2000$-resample bootstrap errors (Table~\ref{tab:impact}).
+
+The reconstructed-kink second cumulant differs from the matched slab by $\le\!0.4\%$. The $\sigma$-ratio is $0.996$--$1.001$ at 200 and \SI{1000}{MeV}. At fixed $\sigma$, $P(|\theta_\mathrm{kink}|>3\sigma)$ increases from $1.2\%$ for the matched slab to $1.9\%$ for rectilinear and $1.5\%$ for gyroid at \SI{200}{MeV}. These values correspond to factors of $1.7\times$ and $1.3\times$. At \SI{1000}{MeV}, the factors are $1.6$ and $1.3$ (Figure~\ref{fig:impact}). For the rectilinear target, $34\%$ of protons follow void channels with $t=0$ and scatter only in the telescope. Figure~\ref{fig:pt} shows this component at $f=0.40$. The geometry adds tens of per cent to the common single-scattering tail.
+
+At fixed quality cuts, the track-loss ratios relative to the matched slab are $2.35\times$ for rectilinear and $2.1\times$ for gyroid at \SI{200}{MeV}. The corresponding losses are $4.8\%$ and $4.3\%$, compared with $2.0\%$ for the slab. At \SI{1000}{MeV}, the ratios decrease to $1.4\times$ and $1.2\times$. A downstream impact-parameter proxy extrapolated to $z=\SI{-400}{mm}$ gives $>\!3\sigma$ tail ratios of $3.5\times$ and $2.0\times$ at \SI{200}{MeV}. The tail-robust pull width is $\approx\!0.7$ for all targets, and the structured-to-slab ratio of the $>\!3$ pull fraction ranges from $0.84$ to $1.02$.
+
+The \SI{50}{\micro\metre} silicon planes contribute a target-independent fourth cumulant. Target-in/target-out subtraction removes this term, which is $\sim\!12\%$ of the raw structured value (Section~\ref{sec:sim}). Nuclear-inelastic interactions remove protons from the six-plane acceptance at the same rate for structured and areal-density-matched slab targets. Their differential survival is second order in $t/\lambda_\mathrm{int}$ at these thicknesses.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_impact.pdf}   % figs/src/fig_impact.py
+  \caption{Reconstruction impact at \SI{200}{MeV}, $5\times10^6$ protons. The rectilinear lattice is shown as the strongest case (gyroid values in Table~\ref{tab:impact}). (a) Reconstructed kink distributions before the quality cuts, normalised to their fitted tail-robust $\sigma$, in $0.1\sigma$ bins with logarithmic $y$. The widths match ($\sigma$-ratio $0.998$, Table~\ref{tab:impact}), and the structured target carries the excess tail. The narrow central component is the $34\%$ void-channel population ($t=0$), whose weight is removed from the continuum core. The panel truncates at $\pm6\sigma$. (b) Tail fraction $P(|\theta_\mathrm{kink}|>k\sigma)$ against $k$, integrated over the full distribution (including beyond the panel-(a) window), with the structured/slab ratio annotated at each $k$. Statistical uncertainties are smaller than the markers.}
+  \label{fig:impact}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Reconstruction impact, structured against matched slab ($5\times10^6$ protons, homogeneous-Highland process noise). The $\sigma$-ratio (tail-robust core widths, structured over slab) confirms Result~1 on the reconstructed kink. The tail, track-loss, and impact-parameter ratios quantify the geometry-induced cost.}
+  \label{tab:impact}
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    target & $E$ [MeV] & $\sigma$-ratio & $P{>}3\sigma$ & $P{>}4\sigma$ & track-loss & IP $>\!3\sigma$ \\
+    \midrule
+    rectilinear & 200  & 0.998 & 1.68 & 1.39 & 2.35 & 3.54 \\
+    gyroid      & 200  & 1.001 & 1.33 & 1.15 & 2.10 & 2.02 \\
+    rectilinear & 1000 & 0.996 & 1.60 & 1.33 & 1.42 & 1.62 \\
+    gyroid      & 1000 & 1.000 & 1.29 & 1.14 & 1.24 & 1.06 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{A fourth-cumulant microstructure channel}
+\label{sec:channel}
+X-ray dark-field contrast measures sub-resolution microstructure through second-moment angular broadening~\cite{lynch2011,strobl2014}. In charged-particle scattering, the second moment determines areal density, while $\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$ depends on the beam-direction line-integral variance. This variance follows from the chord autocovariance $\Gamma(u)$. At fixed $\kappa_2$, the fourth cumulant therefore constrains the porosity scale through $N_\mathrm{eff}$.
+
+\subsection{Statistical cost and beam time}
+\label{sec:afford}
+The statistical cost follows from the deconvolved signal size and the $1/\sqrt{N}$ moment-estimator scaling. Printable rectilinear or gyroid targets with $N_\mathrm{eff}\sim\!2\!-\!4$ reach $10\%$ precision with $\sim\!3\!-\!9\times10^6$ protons. The fitted Voronoi cases at $f=0.40$--$0.50$ require $\sim\!5\!-\!8\times10^7$ protons for $10\%$ precision. Lower-fill Voronoi points are excluded as floor-dominated (Section~\ref{sec:collapse}). At $\SI{1}{MHz}$, demonstrated by a phase-II proton-CT scanner at $\sim\!\SI{200}{MeV}$ with a full scan in $\le\!\SI{6}{min}$~\cite{johnson2017}, these samples require $\lesssim\!\SI{10}{s}$ and $\sim\!\SI{1}{min}$, respectively (Figure~\ref{fig:affordability}).
+
+For the same fractional precision, the fourth-moment channel requires $\sim\!10^3\!-\!10^4\times$ more protons than the width channel for printable targets and $\sim\!10^5\times$ more for the hardest fitted Voronoi case. This difference combines a $\sim\!30\!-\!70\times$ moment-order factor with deconvolution of a small $\Delta\kappa_4$ from the intrinsic floor. The corresponding proton-CT-class beam times are seconds to minutes. No beam measurement is reported (Section~\ref{sec:limitations}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_affordability.pdf}
+  \caption{Cost and reach of the shape channel. (a) Fractional 95\% confidence-interval width on deconvolved $\Delta\kappa_4$ against proton count, scaled from the \SI{200}{MeV} campaign by $1/\sqrt{N}$. Filled markers denote Geant4 anchors for rectilinear $f=0.40$, gyroid $f=0.40$, and fitted Voronoi $f=0.40$. The top axis gives beam time at \SI{1}{MHz}~\cite{johnson2017}. Dotted lines mark $20$ and $10\%$. The width channel requires $10^3$--$10^4$ fewer protons for the printable configurations. (b) Relative $1\sigma$ bootstrap width of recovered $(f,N_\mathrm{eff})$ for the rectilinear $f=0.30$ \SI{200}{MeV} run. Filled markers are bootstrap resamples. Open markers at $N=10^7$ use a $\sqrt{N}$ extrapolation from the full-run point.}
+  \label{fig:affordability}
+\end{figure}
+
+\subsection{Identifiability and dilution}
+\label{sec:dilution}
+Beyond statistics, two structural limits bound what the channel can read.
+\emph{Identifiability.} By the paper's own universality law, the second and fourth cumulants fix $fL$ and $N_\mathrm{eff}$ but not the topology class: two structures with the same $(fL, N_\mathrm{eff})$ are indistinguishable at the level of $\kappa_2$ and $\kappa_4$ (higher cumulants resolve higher moments of $p(t)$ in principle, at rapidly growing statistical cost). The channel reads a scale, not a shape catalogue.
+\emph{Dilution.} When the structured element is only part of the traversed material, its kurtosis is diluted by the surrounding solid: the composite excess kurtosis obeys
+\begin{equation}
+  \gamma_2^\mathrm{tot} \;=\; \gamma_2^\mathrm{elem}\left(\frac{\kappa_2^\mathrm{elem}}{\kappa_2^\mathrm{tot}}\right)^{\!2},
+  \label{eq:dilution}
+\end{equation}
+since both cumulants add over independent contributions and $\gamma_2=\Delta\kappa_4/\kappa_2^2$. A structured element contributing a fraction $\kappa_2^\mathrm{elem}/\kappa_2^\mathrm{tot}$ of the total variance contributes the square of that fraction to the excess kurtosis. This relation describes the geometry-induced excess. The matched subtraction removes the surrounding solid's single-scattering $\kappa_4$. Three configurations limit the dilution:
+\begin{enumerate}
+    \item \emph{dedicated sample metrology}, where the structure is the whole target, measured target-in/target-out, with no dilution.
+    \item \emph{tracking through thick printed structures or printed active volumes}, where the structured medium is itself the tracking medium~\cite{weber2025} and dominates $\kappa_2^\mathrm{tot}$.
+    \item \emph{grazing-incidence traversal of a foam element}, where the in-element line integral grows as $1/\cos\alpha$ while a surrounding silicon budget does not, raising $\kappa_2^\mathrm{elem}/\kappa_2^\mathrm{tot}$ (Section~\ref{sec:orientation}).
+\end{enumerate}
+Dedicated coupon metrology has no dilution and is the simplest initial application.
+
+\subsection{Recovery of \texorpdfstring{$N_\mathrm{eff}$ and $f$}{N-eff and f} from the cumulants}
+\label{sec:metrology} Given $(a,L)$, $\kappa_2=a\langle t\rangle$ and $\Delta\kappa_4=3a^2\mathrm{Var}(t)$ determine $(f,N_\mathrm{eff})$. A bootstrap pseudo-experiment uses the rectilinear $f=0.30$ run at \SI{200}{MeV}. The estimates agree with the as-built values within about $1.6\sigma$. The recovered $f=0.296$, compared with $0.300$, is $\sim\!1.3\%$ low at $0.8\%$ precision. The recovered $N_\mathrm{eff}=2.12$, compared with $2.08$ from ray tracing, is consistent. At $N=10^5$, the precision is $0.8\%$ for $f$ and $14\%$ for $N_\mathrm{eff}$. At $3\times10^6$, the latter improves to $2.6\%$. The widths follow $1/\sqrt{N}$, giving $1.4\%$ at $N=10^7$ (Figure~\ref{fig:affordability}b). The inferred $N_\mathrm{eff}$ includes the calibrated angular prefactor in Section~\ref{sec:collapse} and has the same $1\sigma$ fourth-moment cost described in Section~\ref{sec:afford}.
+
+\subsection{Summary of claims and their evidence}
+Each quantitative claim in this paper rests on one of three evidence levels. Claims are confirmed directly with full Geant4 transport, predicted by the transport tool after validation against Geant4, or shown only as consistency checks. Table~\ref{tab:tiers} collects the claims and their evidence.
+
+\begin{table}[t]
+  \centering
+  \caption{Summary of claims and their evidence.}
+  \label{tab:tiers}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}p{0.46\linewidth}p{0.48\linewidth}@{}}
+    \toprule
+    Claim & Evidence \\
+    \midrule
+    Realised-path width closure $R_\mathrm{width}=1$ to $1.9\%$ &
+      Geant4: 52 configurations, five topologies, three energies \\
+    $\Delta\kappa_4=3a^2\mathrm{Var}(t)$ law ($k_\mathrm{eff}=1.00\pm0.01$),
+      $N_\mathrm{eff}^{-1}$ collapse (exponent $-0.92$) &
+      Geant4 at 200, 500, and 1000 MeV \\
+    $\gamma_2$ at the \SI{2.5}{mm} printable cell ($\approx\!2.2$/$1.2$) &
+      Geant4, both topologies \\
+    $c_\mathrm{break}(p)$ location &
+      Transport-derived and Geant4-confirmed at \SI{100}{MeV} \\
+    Foam-scale $\gamma_2$ at \SI{0.2}{mm}, rectilinear ($1.97$/$0.90$) &
+      Geant4, under both MSC models \\
+    Recovery scale $c_\mathrm{homog}\!\lesssim\!\SI{1}{\micro\metre}$ &
+      Threshold envelope extrapolated below the transport sweep floor \\
+    Smooth-TPMS shape at foam scale &
+      Predicted by the validated transport tool \\
+    Voronoi angular-space $\Delta\kappa_4$ magnitude &
+      Consistency check only, floor-dominated, MSC band \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% =====================================================================
+% DISCUSSION.
+% =====================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Collapse slope and prefactor}
+\label{sec:slope_prefactor}
+The measured per-proton path variance gives $k_\mathrm{eff}=\Delta\kappa_4/[3a_\mathrm{eff}^2\,\mathrm{Var}(t_\mathrm{pla})]=1.00\pm0.01$. Expressing the collapse as $C\,N_\mathrm{eff}$ gives a geometric mean of $1.01$, while a slope fixed at $-1$ returns an intercept of $0.00\pm0.01$. The free-fit exponent of $-0.92$ measures the accuracy of straight-chord $N_\mathrm{eff}$ as a cross-topology summary. The pooled 200+500 MeV periodic fit gives $-0.932\,[-0.992,-0.872]$. An independent configuration-resampling bootstrap gives $[-0.995,-0.869]$, with $\sim\!1.5\%$ of resamples reaching $-1$.
+
+The topology-ordered values are $0.955\pm0.013$ for rectilinear, $0.998\pm0.011$ for Schwarz-P, and $1.023\pm0.017$ for gyroid. This $\sim\!3\sigma$ spread produces a $+0.07$ trend of $C\,N_\mathrm{eff}$ with $N_\mathrm{eff}$. Within the gyroid family, the value rises from $\approx\!1.00$ at $200$ to $\approx\!1.05$ at \SI{500}{MeV}. Straight-chord $N_\mathrm{eff}$ therefore captures the collapse to $\approx\!5$--$7\%$. The stochastic foam makes the all-topology slope shallower at $-0.92$. The measured-path result remains $k_\mathrm{eff}=1.00\pm0.01$, and the slope fixed at $-1$ again gives $0.00\pm0.01$ (Figure~\ref{fig:neff_collapse}). With $a_\mathrm{eff}/a_\mathrm{Highland}=0.844$, the pooled closure is $k_\mathrm{eff}\approx1.00$, consistent with the per-configuration $1.00\pm0.01$. Under Urban/option3, the prefactor changes to $\approx0.80$, while the periodic exponent remains compatible with $-1$ at both energies.
+
+\subsection{Physics-model and print-realism systematics}
+\label{sec:systematics}
+\paragraph{MSC model} The comparison uses byte-identical geometry and the same four periodic configurations. With each model's solid-calibrated $a_\mathrm{eff}$, the slopes at \SI{200}{MeV} are $-0.993\,[-1.298,-0.688]$ for WentzelVI and $-1.030\,[-1.720,-0.340]$ for Urban. At \SI{500}{MeV}, they are $-1.046\,[-1.270,-0.822]$ and $-1.002\,[-1.644,-0.359]$ (Figure~\ref{fig:systematics}a). These two-sided 95\% Student-$t$ OLS intervals use four points and two residual degrees of freedom. All four bracket $-1$, and their widths do not resolve a sub-$0.05$ model shift.
+
+The absolute $\Delta\kappa_4$ is more model-dependent (Table~\ref{tab:systematics}). Urban reduces the scattering power by $16\%$, giving a geometric rescaling of $(a_\mathrm{eff}^\mathrm{alt}/a_\mathrm{eff})^2\simeq(0.84)^2$, and lowers the intrinsic floor by $\sim\!3\times$. The Urban-vs-WentzelVI shift is $-40$ to $-49\%$ for periodic targets and $-59$ to $-69\%$ for Voronoi. At the \SI{0.2}{mm} rectilinear cell, Geant4 gives $\gamma_2=1.97$ with WentzelVI and $0.90$ with Urban, compared with the homogeneous value $\gamma_2=0$ (Figure~\ref{fig:systematics}b). All rectilinear $c_\mathrm{homog}$ crossings are extrapolated below the \SI{5}{\micro\metre} sweep floor. Under Urban, $k_\mathrm{eff}$ decreases from $\approx0.8$ at \SI{2.5}{mm} to $\approx0.4$ at \SI{0.2}{mm}. We therefore quote the threshold envelope $c_\mathrm{homog}\lesssim\SI{1}{\micro\metre}$.
+
+\paragraph{The stochastic-Voronoi signal} Voronoi provides the stochastic $N_\mathrm{eff}\propto1/\text{cell}$ example, but its quantitative closure changes with the MSC model. Its geometric $\Delta\kappa_4$ is $\sim\!6\%$ of the raw fourth cumulant, and $k_\mathrm{eff}$ changes from $\approx\!1$ with WentzelVI to $\approx\!0.5$ with Urban. The periodic lattices therefore anchor the quantitative collapse. The floor-free ratio $\mathrm{Var}(t_\mathrm{act})/\mathrm{Var}(t_\mathrm{str})$ agrees with the Voronoi transport prediction to $\le\!1.3\%$ (Section~\ref{sec:break}). Diamond has the same floor sensitivity because its geometric excess is $1$--$8\%$ of the raw fourth cumulant. Its $C\,N_\mathrm{eff}$ is low at \SI{200}{MeV} and on the line at \SI{500}{MeV} (Section~\ref{sec:collapse}).
+
+\paragraph{Floor functional form} The all-order floor $\kappa_M(t)$ is a quadratic through the origin (Section~\ref{sec:sim}). Fits to the same six solid controls with a constrained cubic $b\,t+c\,t^2+d\,t^3$ and a monotone PCHIP spline change the periodic mean $k_\mathrm{eff}$ by less than $0.5\%$ for the cubic. The cubic values are $0.994$/$1.009$ at $200$/\SI{500}{MeV}, compared with $0.990$/$1.009$ for the quadratic. The spline changes the closure by at most $\approx\!1\%$, giving $1.001$/$1.014$, $+1.04\%$ at \SI{200}{MeV}, and $+0.48\%$ at \SI{500}{MeV}. This is comparable to the $\pm0.01$ per-configuration uncertainty. Voronoi remains more sensitive because its deconvolved signal is smaller.
+
+\paragraph{Print realism} At the \SI{2.5}{mm} campaign cell, the ray-traced response ranges are $-18$ to $+15\%$ for dimensional tolerance, $-9.3$ to $-7.9\%$ for roughness and layer lines, $-5.0$ to $-4.2\%$ for microporosity, and $-3.7$ to $+2.3\%$ for local infill variation (Table~\ref{tab:systematics}). These are configuration ranges rather than confidence intervals. For the dominant tolerance perturbation, Geant4 checks on the rectilinear $f=0.40$ target at \SI{200}{MeV} give shifts of $-4.5\%$ and $+9.2\%$ for under- and over-extrusion. The associated $N_\mathrm{eff}$ shift is at most $10\%$ and is approximately parallel to the $N_\mathrm{eff}^{-1}$ relation.
+
+\begin{table}[t]
+  \centering
+  \caption{Model and fabrication systematics on the deconvolved $\Delta\kappa_4$.
+  Entries are scenario/configuration min--max spans, not statistical confidence intervals. Urban-MSC spans are relative to locked WentzelVI over the tested periodic configurations (\SI{200}{} and \SI{500}{MeV}) and the two \SI{500}{MeV} Voronoi configurations. Fabrication spans are ray-traced responses over the rectilinear,
+  gyroid and Voronoi $f=0.40$ fields.}
+  \label{tab:systematics}
+  \footnotesize
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabular}{@{}llr@{}}
+    \toprule
+    Source & Type & $\Delta\kappa_4$ shift \\
+    \midrule
+    Urban MSC, periodic subset      & model       & $-49$ to $-40\%$ \\
+    Urban MSC, Voronoi              & model       & $-69$ to $-59\%$ \\
+    Wall tolerance (ray trace)      & fabrication & $-18$ to $+15\%$ \\
+    \quad Geant4 spot check         & fabrication & $-4.5\%,\ +9.2\%$ \\
+    Roughness / layer lines         & fabrication & $-9.3$ to $-7.9\%$ \\
+    Microporosity                   & fabrication & $-5.0$ to $-4.2\%$ \\
+    Infill variation                & fabrication & $-3.7$ to $+2.3\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_systematics.pdf}
+  \caption{Model robustness of the fourth-cumulant results. (a) Collapse slopes for the same four periodic configurations under both MSC models at each energy. Error bars are two-sided 95\% Student-$t$ OLS intervals ($n=4$), and the dashed line is the derived $-1$. (b) Geant4 excess kurtosis at the \SI{0.2}{mm} rectilinear cell under WentzelVI and Urban. Both remain above the homogeneous value zero. The magnitude budget of the model and fabrication systematics on $\Delta\kappa_4$ is given in Table~\ref{tab:systematics}.}
+  \label{fig:systematics}
+\end{figure}
+
+\subsection{The two boundaries and the recovery regime} The line-integral boundary $c_\mathrm{break}$ is defined by a $10\%$ departure of the chord variance (Section~\ref{sec:break}). It marks the limit of the straight-chord approximation, not recovery of a homogeneous Gaussian shape. The latter is described by $c_\mathrm{homog}$. Its threshold envelope is extrapolated below the \SI{5}{\micro\metre} sweep floor and reaches approximately \SI{1}{\micro\metre}, at least two orders of magnitude below detector-foam and printable features. For $\gtrsim\!\SI{100}{MeV}$ and pore sizes of $\sim\!100\!-\!\SI{500}{\micro\metre}$, the predicted geometry-induced tail is $\gamma_2\!\sim\!1\!-\!2.2$. The homogeneous shape returns for sub-micron cells or momenta of order tens of \si{MeV}. The width remains geometry-independent (Result~1).
+
+\subsection{Print-resolution scales} For sharp-strut rectilinear lattices at \SI{100}{MeV}, $c_\mathrm{break}$ is near a coarse fused-deposition scale of $\sim\!\SI{0.5}{mm}$. This applies to one topology at the lowest momentum and to departure thresholds $\le\!10\%$. The homogeneous-shape boundary remains $c_\mathrm{homog}\!\ll\!c_\mathrm{break}$.
+
+% =====================================================================
+\subsection{Limitations}
+\label{sec:limitations}
+\emph{Shape, not width.} The homogeneous model fails for the fourth cumulant. The second cumulant remains geometry-independent (Result~1), so width-based material-budget measurements are unaffected. Shape recovery requires cells of order a micron or momenta of order tens of \si{MeV}.
+
+\emph{Transport extrapolation.} The threshold-sensitive $c_\mathrm{homog}$ envelope is $\lesssim\SI{1}{\micro\metre}$, and all rectilinear crossings lie below the \SI{5}{\micro\metre} sweep floor. The foam-scale effect is anchored by the \SI{0.2}{mm} rectilinear Geant4 check. The smooth-TPMS point is limited by the competing voxel-resolution and step-size requirements.
+
+\emph{Fine-cell registration.} The periodic-lattice prediction assumes transverse cell registration through the target depth. At $100\!-\!\SI{500}{\micro\metre}$, print tolerances can move a lattice toward the stochastic branch with higher $N_\mathrm{eff}$ and lower $\gamma_2$. The print-realism sweep was performed at \SI{2.5}{mm}, while the \SI{0.2}{mm} anchor uses the designed geometry. Extrapolation beyond $L=\SI{10}{mm}$ also assumes that registration persists as lateral wandering grows with $L^{3/2}$.
+
+\emph{High $N_\mathrm{eff}$.} The stochastic points have $15\!-\!30\%$ $\Delta\kappa_4$ confidence intervals (Section~\ref{sec:collapse}), so the exponent is anchored by periodic configurations. Voronoi is used qualitatively because its closure changes with the MSC model. The diamond rerun at $3\times10^7$ resolves a positive excess for $f\le0.40$ and agrees with $C\,N_\mathrm{eff}=1$ at \SI{500}{MeV}. It remains the excluded $N_\mathrm{eff}\!\to\!\infty$ consistency limit.
+
+\emph{Stochastic realisations.} Each fill fraction initially uses one Voronoi seed. Four independent reseeds per fill with $3\times10^7$ protons each quantify the variation (Table~\ref{tab:voronoi_seed}). The seed-to-seed $\Delta\kappa_4$ scatter is $2.5$--$6.0\times$ the single-seed bootstrap interval, and the coefficient of variation in $C\,N_\mathrm{eff}$ is $20$--$46\%$. This realisation spread sets the Voronoi uncertainty for $\mathrm{Var}(t)$, $N_\mathrm{eff}$, and $\mathrm{Var}(t_\mathrm{act})/\mathrm{Var}(t_\mathrm{str})$.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Voronoi seed-to-seed variability from four independent reseeds per fill at full statistics ($3\times10^7$ protons each). The table gives the mean and range of $C\,N_\mathrm{eff}$, its coefficient of variation (CV), and the ratio of the seed-to-seed $\Delta\kappa_4$ scatter to the single-seed bootstrap CI. The realisation spread exceeds the per-proton interval by $2.5$--$6\times$ and limits the stochastic-Voronoi result. Source \texttt{data/analysis/abmax\_results.json} (B-MAX).}
+  \label{tab:voronoi_seed}
+  \small
+  \begin{tabular}{@{}r r c c c c@{}}
+    \toprule
+    $E$ [MeV] & $f$ & $\langle C\,N_\mathrm{eff}\rangle$ & $C\,N_\mathrm{eff}$ range & CV & scatter\,/\,CI \\
+    \midrule
+    200 & 0.20 & 0.80 & 0.56--1.05 & $28\%$ & $2.5\times$ \\
+    200 & 0.30 & 1.06 & 0.56--1.69 & $46\%$ & $6.0\times$ \\
+    200 & 0.40 & 0.94 & 0.63--1.09 & $22\%$ & $2.9\times$ \\
+    200 & 0.50 & 0.80 & 0.55--0.98 & $26\%$ & $5.4\times$ \\
+    \midrule
+    500 & 0.20 & 0.83 & 0.58--1.09 & $27\%$ & $2.8\times$ \\
+    500 & 0.30 & 1.16 & 0.68--1.76 & $40\%$ & $6.0\times$ \\
+    500 & 0.40 & 0.94 & 0.65--1.05 & $20\%$ & $2.7\times$ \\
+    500 & 0.50 & 0.84 & 0.52--1.04 & $28\%$ & $5.5\times$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\emph{Coverage and systematics.} The campaign spans \SI{200}{}, \SI{500}{}, and \SI{1000}{MeV}. The \SI{1000}{MeV} runs cover the three periodic families (Table~\ref{tab:collapse}). The MSC-model amplitude band is $-40$ to $-70\%$, while the foam value changes from $\gamma_2=1.97$ to $0.90$. The dominant print-realism response is $\sim\!10\!-\!18\%$ at $f=0.40$, and the collapse coordinate changes by $\le\!10\%$.
+
+\emph{Simulation scope.} The transport tool uses small-angle trajectories through a static field. Its second-order trajectory$\leftrightarrow$scattering residual is bounded by the $\sim\!1\%$ agreement in $\mathrm{Var}(t_\mathrm{act})$ with Geant4. No beam measurement or measured detector performance is reported.
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+For thin two-phase targets in the small-angle regime, geometry enters the projected MCS distribution through the beam-direction material line integral. Across all 52 configurations, the width-equivalent material fraction agrees with the realised mean path to $1.9\%$ (Result~1). The $7.9\%$ nominal-control envelope is the measured mean-material mismatch.
+
+The shape follows $\Delta\kappa_4 = 3a^2\,\mathrm{Var}(t)$ to one percent, with $k_\mathrm{eff}=1.00\pm0.01$. The periodic-family exponent is $-0.932\,[-0.992,-0.872]$. The parameter-free value $-1$ is recovered by the measured-path closure, again with $k_\mathrm{eff}=1.00\pm0.01$. The all-topology fit is $-0.916\,[-0.953,-0.880]$ because the stochastic foam has a larger realised path variance at high fill. The relation is energy-independent from 200--\SI{1000}{MeV} within the tested precision.
+
+Transport extrapolation gives $c_\mathrm{homog}\!\lesssim\!\SI{1}{\micro\metre}$. Geant4 confirms the shape effect at a \SI{0.2}{mm} rectilinear cell with $\gamma_2=1.97$. The smooth-TPMS result at foam scale is predicted by a tool validated at \SI{2.5}{mm}, but not directly at \SI{0.2}{mm}. These findings concern the angular shape and do not alter width-based material-budget measurements.
+
+The fourth-moment channel requires $\sim\!10^3\!-\!10^4\times$ more protons than the width channel but remains compatible with proton-CT-class beam rates (Section~\ref{sec:afford}). Beam validation is the next experimental step. The closed-form map $\gamma_2(f,N_\mathrm{eff})$ can also be used in differentiable detector-design pipelines~\cite{strong2024}.
+
+
+\subsection*{Data and code availability}
+The Geant4 application, physics configuration, geometry generators, transport-aware ray-tracer, cumulant analysis, deconvolution pipeline, and Voronoi seeds are available in the Zenodo repository archived from \url{https://github.com/pa1aash/mcs-detector/releases/tag/v1.0.0}. The archive may be cited as P.~Gang, R.~Mendiratta, P.~Bharti, \& D.~Punjabi. Multiple Coulomb Scattering in Lattice and Foam Detector Structures Beyond the Homogeneous-Slab Approximation: reproducible code and data (Version 1.0.0), Zenodo (2026), \url{https://doi.org/10.5281/zenodo.21402860}. Table~\ref{tab:configs} is reproducible from the recorded seeds.
+
+\acknowledgments
+We thank Dr Ellison Scheller (Department of Physics, University of California, San Diego) for feedback and discussion. We also thank the Geant4 Collaboration for developing and maintaining the toolkit~\cite{agostinelli2003, allison2006, allison2016}. The transport campaign and analysis used approximately 2310 core-hours with Geant4 11.3.2 in the documented software environment.
+
+\appendix
+\section{Notation}
+\label{app:notation}
+
+Table~\ref{tab:notation} lists the principal symbols. Quantities local to a single
+derivation (for example the telegraph chord lengths $\Lambda_s$, $\Lambda_v$ of
+Section~\ref{sec:theory:limits}) are defined where used.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{longtable}{@{}l p{0.74\linewidth}@{}}
+    \caption{Notation.}\label{tab:notation}\\
+    \toprule
+    Symbol & Meaning \\
+    \midrule
+    \endfirsthead
+    \toprule
+    Symbol & Meaning \\
+    \midrule
+    \endhead
+    \midrule
+    \multicolumn{2}{r}{\footnotesize\itshape continued on next page}\\
+    \endfoot
+    \bottomrule
+    \endlastfoot
+    \multicolumn{2}{@{}l}{\textit{Geometry and material field}}\\
+    $z$ & beam-direction coordinate \\
+    $\mathbf{r}_\perp$ & transverse position \\
+    $L$ & target depth along the beam \\
+    $\chi(\mathbf{r}_\perp,z)$ & material indicator, $1$ in solid and $0$ in void \\
+    $f$ & solid volume (infill) fraction, $f=\langle\chi\rangle$ \\
+    $t$ & beam-direction material line-integral (equivalent solid thickness) \\
+    $p(t)$ & distribution of $t$ over the beam ensemble \\
+    $\mathrm{Var}(t)$ & variance of the line-integral $t$ \\
+    $\Gamma(u)$ & chord autocovariance of $\chi$ at lag $u$ along $z$ \\
+    $\ell_\mathrm{int}$ & directional integral correlation length \\
+    $N_\mathrm{eff}$ & effective cell count, $f(1-f)L^2/\mathrm{Var}(t)$ \\
+    $c$ & lattice or foam cell size \\
+    $c_\mathrm{break}$ & cell size below which the straight-chord model for $\mathrm{Var}(t)$ fails \\
+    $\alpha$ & target tilt (incidence) angle \\
+    $c_\mathrm{homog}$ & threshold-defined cell scale where the Gaussian shape is recovered and reported as an extrapolated envelope below the transport sweep \\
+    $y_\mathrm{rms}$ & transverse multiple-scattering wander over depth $L$ \\
+    \addlinespace
+    \multicolumn{2}{@{}l}{\textit{Scattering}}\\
+    $X_0$ & radiation length \\
+    $\theta$ & projected kink angle \\
+    $\theta_0$ & Highland root-mean-square projected angle \\
+    $z_\mathrm{p}$ & projectile charge number ($z_\mathrm{p}=1$ for protons) \\
+    $\beta c p$ & velocity times momentum, the beam energy factor \\
+    $a$ & Highland scattering power (projected-angle variance per unit solid thickness) \\
+    $a_\mathrm{eff}$ & Geant4-effective scattering power, calibrated from the solid controls \\
+    $v(t)=a\,t$ & conditional projected-angle variance at fixed $t$ \\
+    \addlinespace
+    \multicolumn{2}{@{}l}{\textit{Cumulants and observables}}\\
+    $\kappa_2,\ \kappa_4$ & second and fourth cumulants of $\theta$ \\
+    $\gamma_2=\Delta\kappa_4/\kappa_2^2$ & geometry excess kurtosis (intrinsic floor subtracted) \\
+    $\kappa_M(t)=b\,t+b_2\,t^2$ & intrinsic Moli\`ere floor, the single-thickness fourth cumulant \\
+    $\Delta\kappa_4=3a^2\,\mathrm{Var}(t)$ & geometry-induced excess fourth cumulant \\
+    $C$ & straight-chord collapse ordinate $\Delta\kappa_4/[3a_\mathrm{eff}^2 f(1-f)L^2]$, theory value $N_\mathrm{eff}^{-1}$ \\
+    $W(E)$ & fixed acceptance window for the windowed cumulants \\
+    $k_\mathrm{eff}$ & measured-path closure $\Delta\kappa_4/[3a_\mathrm{eff}^2\,\mathrm{Var}(t_\mathrm{pla})]$ (unity when the scale-mixture law holds) \\
+    $C\,N_\mathrm{eff}$ & straight-chord consistency ratio (unity when the chord estimate and scale-mixture law both hold) \\
+    $\sigma$ & tail-robust core width of the kink distribution \\
+\end{longtable}
+\endgroup
+
+\section{Per-configuration campaign results}
+\label{app:configs}
+
+Table~\ref{tab:configs} lists all 52 configurations in Figure~\ref{fig:width_invariance}. It gives the as-built fill, ray-traced effective cell count, deconvolved excess fourth cumulant with its bootstrap 95\% confidence interval, straight-chord consistency ratio $C\,N_\mathrm{eff}$, and exclusion rule. The $N_\mathrm{eff}^{-1}$ collapse in Figure~\ref{fig:neff_collapse} uses the positive, non-daggered subset.
+
+Exclusion rules are evaluated before fitting. Diamond represents the $N_\mathrm{eff}\!\to\!\infty$ limit, including two \SI{200}{MeV} points consistent with zero or negative signal. A Voronoi point is excluded when $\Delta\kappa_4$ is non-positive, its bootstrap 95\% CI width reaches $30\%$ of $|\Delta\kappa_4|$ with $\mathrm{CI}/|\Delta\kappa_4|\!\ge\!0.30$, or it has fewer than $5\!\times\!10^{5}$ accepted events with $n\!<\!5\!\times\!10^{5}$. No point is excluded by its fit residual. For the extruded $f=0.50$ diamond case, zero chord variance makes $N_\mathrm{eff}$ a lower bound. The $C\,N_\mathrm{eff}$ column uses a dash for this case and for non-positive signals.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{longtable}{@{}llllll r l@{}}
+  \caption{Per-configuration campaign results. The final column names the a-priori exclusion rule (Section~\ref{sec:collapse}) for each daggered row.}\label{tab:configs}\\
+  \toprule
+  topology & $f$ & $f_\mathrm{built}$ & $E$ [MeV] & $N_\mathrm{eff}$ &
+  $\Delta\kappa_4$ [$\mathrm{rad}^4$] & $C\,N_\mathrm{eff}$ & excl.\ rule \\
+  \midrule
+  \endfirsthead
+  \toprule
+  topology & $f$ & $f_\mathrm{built}$ & $E$ [MeV] & $N_\mathrm{eff}$ &
+  $\Delta\kappa_4$ [$\mathrm{rad}^4$] & $C\,N_\mathrm{eff}$ & excl.\ rule \\
+  \midrule
+  \endhead
+  \midrule \multicolumn{8}{r}{\footnotesize\itshape continued on next page}\\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+    rectilinear & 0.20 & 0.201 & 200 & 2.13 & $3.04\,[2.86,\,3.22]\times10^{-10}$ & 0.90 & N/A \\
+    rectilinear & 0.20 & 0.201 & 500 & 2.13 & $11.03\,[10.38,\,11.67]\times10^{-12}$ & 0.93 & N/A \\
+    rectilinear & 0.20 & 0.201 & 1000 & 2.13 & $10.15\,[9.82,\,10.48]\times10^{-13}$ & 0.91 & N/A \\
+    rectilinear & 0.30 & 0.300 & 200 & 2.08 & $4.43\,[4.19,\,4.67]\times10^{-10}$ & 0.98 & N/A \\
+    rectilinear & 0.30 & 0.300 & 500 & 2.08 & $14.82\,[14.05,\,15.59]\times10^{-12}$ & 0.93 & N/A \\
+    rectilinear & 0.30 & 0.300 & 1000 & 2.08 & $14.05\,[13.62,\,14.47]\times10^{-13}$ & 0.94 & N/A \\
+    rectilinear & 0.40 & 0.400 & 200 & 2.07 & $5.17\,[4.91,\,5.43]\times10^{-10}$ & 0.99 & N/A \\
+    rectilinear & 0.40 & 0.400 & 500 & 2.07 & $17.79\,[16.92,\,18.66]\times10^{-12}$ & 0.97 & N/A \\
+    rectilinear & 0.40 & 0.400 & 1000 & 2.07 & $16.40\,[15.92,\,16.87]\times10^{-13}$ & 0.96 & N/A \\
+    rectilinear & 0.50 & 0.501 & 200 & 2.08 & $5.06\,[4.76,\,5.35]\times10^{-10}$ & 0.93 & N/A \\
+    rectilinear & 0.50 & 0.501 & 500 & 2.08 & $19.18\,[18.17,\,20.18]\times10^{-12}$ & 1.01 & N/A \\
+    rectilinear & 0.50 & 0.501 & 1000 & 2.08 & $16.96\,[16.49,\,17.44]\times10^{-13}$ & 0.95 & N/A \\
+    Schwarz-P & 0.20 & 0.201 & 200 & 2.39 & $2.96\,[2.76,\,3.15]\times10^{-10}$ & 0.98 & N/A \\
+    Schwarz-P & 0.20 & 0.201 & 500 & 2.39 & $10.34\,[9.68,\,11.00]\times10^{-12}$ & 0.98 & N/A \\
+    Schwarz-P & 0.20 & 0.201 & 1000 & 2.39 & $9.68\,[9.32,\,10.05]\times10^{-13}$ & 0.98 & N/A \\
+    Schwarz-P & 0.30 & 0.300 & 200 & 2.25 & $4.13\,[3.93,\,4.34]\times10^{-10}$ & 0.99 & N/A \\
+    Schwarz-P & 0.30 & 0.300 & 500 & 2.25 & $14.42\,[13.54,\,15.31]\times10^{-12}$ & 0.98 & N/A \\
+    Schwarz-P & 0.30 & 0.300 & 1000 & 2.25 & $13.41\,[13.01,\,13.81]\times10^{-13}$ & 0.97 & N/A \\
+    Schwarz-P & 0.40 & 0.400 & 200 & 2.18 & $4.86\,[4.60,\,5.12]\times10^{-10}$ & 0.98 & N/A \\
+    Schwarz-P & 0.40 & 0.400 & 500 & 2.18 & $17.08\,[16.15,\,18.01]\times10^{-12}$ & 0.99 & N/A \\
+    Schwarz-P & 0.40 & 0.400 & 1000 & 2.18 & $15.88\,[15.46,\,16.31]\times10^{-13}$ & 0.98 & N/A \\
+    Schwarz-P & 0.50 & 0.500 & 200 & 2.16 & $5.42\,[5.11,\,5.72]\times10^{-10}$ & 1.04 & N/A \\
+    Schwarz-P & 0.50 & 0.500 & 500 & 2.16 & $19.18\,[18.18,\,20.18]\times10^{-12}$ & 1.05 & N/A \\
+    Schwarz-P & 0.50 & 0.500 & 1000 & 2.16 & $17.44\,[16.94,\,17.95]\times10^{-13}$ & 1.02 & N/A \\
+    gyroid & 0.20 & 0.200 & 200 & 5.55 & $1.24\,[1.10,\,1.37]\times10^{-10}$ & 0.95 & N/A \\
+    gyroid & 0.20 & 0.200 & 500 & 5.55 & $5.12\,[4.68,\,5.56]\times10^{-12}$ & 1.13 & N/A \\
+    gyroid & 0.20 & 0.200 & 1000 & 5.55 & $3.85\,[3.51,\,4.19]\times10^{-13}$ & 0.90 & N/A \\
+    gyroid & 0.30 & 0.299 & 200 & 4.34 & $2.22\,[2.05,\,2.39]\times10^{-10}$ & 1.02 & N/A \\
+    gyroid & 0.30 & 0.299 & 500 & 4.34 & $7.95\,[7.38,\,8.52]\times10^{-12}$ & 1.04 & N/A \\
+    gyroid & 0.30 & 0.299 & 1000 & 4.34 & $6.93\,[6.53,\,7.33]\times10^{-13}$ & 0.97 & N/A \\
+    gyroid & 0.40 & 0.400 & 200 & 3.88 & $2.78\,[2.58,\,2.98]\times10^{-10}$ & 1.00 & N/A \\
+    gyroid & 0.40 & 0.400 & 500 & 3.88 & $9.87\,[9.23,\,10.51]\times10^{-12}$ & 1.01 & N/A \\
+    gyroid & 0.40 & 0.400 & 1000 & 3.88 & $8.87\,[8.41,\,9.34]\times10^{-13}$ & 0.97 & N/A \\
+    gyroid & 0.50 & 0.500 & 200 & 3.76 & $3.06\,[2.84,\,3.28]\times10^{-10}$ & 1.02 & N/A \\
+    gyroid & 0.50 & 0.500 & 500 & 3.76 & $10.60\,[10.00,\,11.21]\times10^{-12}$ & 1.01 & N/A \\
+    gyroid & 0.50 & 0.500 & 1000 & 3.76 & $9.91\,[9.47,\,10.36]\times10^{-13}$ & 1.01 & N/A \\
+    diamond$^{\dagger}$ & 0.20 & 0.199 & 200 & 12.47 & $0.50\,[0.44,\,0.56]\times10^{-10}$ & 0.87 & $N_\mathrm{eff}\!\to\!\infty$ \\
+    diamond$^{\dagger}$ & 0.20 & 0.199 & 500 & 12.47 & $2.19\,[1.98,\,2.39]\times10^{-12}$ & 1.08 & $N_\mathrm{eff}\!\to\!\infty$ \\
+    diamond$^{\dagger}$ & 0.30 & 0.300 & 200 & 19.07 & $0.45\,[0.38,\,0.51]\times10^{-10}$ & 0.90 & $N_\mathrm{eff}\!\to\!\infty$ \\
+    diamond$^{\dagger}$ & 0.30 & 0.300 & 500 & 19.07 & $1.74\,[1.51,\,1.98]\times10^{-12}$ & 1.00 & $N_\mathrm{eff}\!\to\!\infty$ \\
+    diamond$^{\dagger}$ & 0.40 & 0.399 & 200 & 45.03 & $0.17\,[0.09,\,0.25]\times10^{-10}$ & 0.70 & $N_\mathrm{eff}\!\to\!\infty$ \\
+    diamond$^{\dagger}$ & 0.40 & 0.399 & 500 & 45.03 & $0.94\,[0.67,\,1.21]\times10^{-12}$ & 1.12 & $N_\mathrm{eff}\!\to\!\infty$ \\
+    diamond$^{\dagger}$ & 0.50 & 0.500 & 200 & $>\!45$ & $-0.05\,[-0.15,\,0.04]\times10^{-10}$ & N/A & $N_\mathrm{eff}\!\to\!\infty$ \\
+    diamond$^{\dagger}$ & 0.50 & 0.500 & 500 & $>\!45$ & $-0.24\,[-0.53,\,0.04]\times10^{-12}$ & N/A & $N_\mathrm{eff}\!\to\!\infty$ \\
+    Voronoi$^{\dagger}$ & 0.20 & 0.200 & 200 & 16.96 & $0.24\,[0.19,\,0.29]\times10^{-10}$ & 0.57 & CI$\,\ge\!30\%$ \\
+    Voronoi$^{\dagger}$ & 0.20 & 0.200 & 500 & 16.96 & $1.14\,[0.93,\,1.35]\times10^{-12}$ & 0.77 & CI$\,\ge\!30\%$ \\
+    Voronoi$^{\dagger}$ & 0.30 & 0.300 & 200 & 13.54 & $0.37\,[0.30,\,0.44]\times10^{-10}$ & 0.53 & CI$\,\ge\!30\%$ \\
+    Voronoi$^{\dagger}$ & 0.30 & 0.300 & 500 & 13.54 & $1.62\,[1.37,\,1.88]\times10^{-12}$ & 0.66 & CI$\,\ge\!30\%$ \\
+    Voronoi & 0.40 & 0.400 & 200 & 9.32 & $1.19\,[1.11,\,1.26]\times10^{-10}$ & 1.02 & N/A \\
+    Voronoi & 0.40 & 0.400 & 500 & 9.32 & $3.90\,[3.62,\,4.18]\times10^{-12}$ & 0.96 & N/A \\
+    Voronoi & 0.50 & 0.500 & 200 & 12.62 & $1.09\,[1.00,\,1.17]\times10^{-10}$ & 1.22 & N/A \\
+    Voronoi & 0.50 & 0.500 & 500 & 12.62 & $3.94\,[3.63,\,4.26]\times10^{-12}$ & 1.26 & N/A \\
+\end{longtable}
+\endgroup
+% <<< end \input{sections/appendix_configs} >>>
+
+% bibliography inlined for single-file self-containment, references.bib+.bbl also ship.
+\providecommand{\href}[2]{#2}\begingroup\raggedright\begin{thebibliography}{10}
+
+\bibitem{highland1975}
+V.~L. Highland, \emph{Some practical remarks on multiple scattering},
+  \href{https://doi.org/10.1016/0029-554X(75)90743-0}{\emph{Nucl. Instrum.
+  Meth.} {\bfseries 129} (1975) 497}.
+
+\bibitem{lynchdahl1991}
+G.~R. Lynch and O.~I. Dahl, \emph{Approximations to multiple {Coulomb}
+  scattering}, \href{https://doi.org/10.1016/0168-583X(91)95671-Y}{\emph{Nucl.
+  Instrum. Meth. B} {\bfseries 58} (1991) 6}.
+
+\bibitem{pdg2024}
+{\scshape Particle Data Group} collaboration, \emph{Review of {Particle}
+  {Physics}}, \href{https://doi.org/10.1103/PhysRevD.110.030001}{\emph{Phys.
+  Rev. D} {\bfseries 110} (2024) 030001}.
+
+\bibitem{feher2024}
+A.~Feh{\'e}r, R.~Kov{\'a}cs, {\'A}.~Sud{\'a}r and G.~G. Barnaf{\"o}ldi,
+  \emph{Challenges in the thermal modelling of highly porous carbon foams},
+  \href{https://doi.org/10.1007/s10973-024-12927-w}{\emph{J. Therm. Anal.
+  Calorim.} {\bfseries 149} (2024) 3605}
+  [\href{https://arxiv.org/abs/2209.09561}{{\ttfamily 2209.09561}}].
+
+\bibitem{atlasibl2018}
+{\scshape ATLAS IBL} collaboration, \emph{Production and integration of the
+  {ATLAS} {Insertable} {B}-{Layer}},
+  \href{https://doi.org/10.1088/1748-0221/13/05/T05008}{\emph{JINST} {\bfseries
+  13} (2018) T05008} [\href{https://arxiv.org/abs/1803.00844}{{\ttfamily
+  1803.00844}}].
+
+\bibitem{its3_2022}
+D.~Colella, \emph{{ALICE} {ITS} 3: the first truly cylindrical inner tracker},
+  \href{https://doi.org/10.1088/1748-0221/17/09/C09018}{\emph{JINST} {\bfseries
+  17} (2022) C09018} [\href{https://arxiv.org/abs/2111.09689}{{\ttfamily
+  2111.09689}}].
+
+\bibitem{hohlmann2013}
+M.~Hohlmann, \emph{Printing out particle detectors with 3{D}-printers, a
+  potentially transformational advance for {HEP} instrumentation},
+  \href{https://arxiv.org/abs/1309.0842}{{\ttfamily 1309.0842}}.
+
+\bibitem{weber2025}
+T.~Weber, A.~Boyarintsev, U.~Kose et~al., \emph{Additive manufacturing of a
+  3{D}-segmented plastic scintillator detector for tracking and calorimetry of
+  elementary particles},
+  \href{https://doi.org/10.1038/s44172-025-00371-z}{\emph{Commun. Eng.}
+  {\bfseries 4} (2025) 41} [\href{https://arxiv.org/abs/2312.04672}{{\ttfamily
+  2312.04672}}].
+
+\bibitem{kose2024}
+U.~Kose, \emph{Advances in additive manufacturing of 3{D}-segmented plastic
+  scintillator detectors for particle tracking and calorimetry},
+  \href{https://arxiv.org/abs/2412.20267}{{\ttfamily 2412.20267}}.
+
+\bibitem{moliere1947}
+G.~Moli{\`e}re, \emph{Theorie der streuung schneller geladener teilchen {I}.
+  {Einzelstreuung} am abgeschirmten {Coulomb}-{Feld}},
+  \href{https://doi.org/10.1515/zna-1947-0302}{\emph{Z. Naturforsch. A}
+  {\bfseries 2} (1947) 133}.
+
+\bibitem{moliere1948}
+G.~Moli{\`e}re, \emph{Theorie der streuung schneller geladener teilchen {II}.
+  {Mehrfach}- und {Vielfachstreuung}},
+  \href{https://doi.org/10.1515/zna-1948-0203}{\emph{Z. Naturforsch. A}
+  {\bfseries 3} (1948) 78}.
+
+\bibitem{bethe1953}
+H.~A. Bethe, \emph{Moli{\`e}re's theory of multiple scattering},
+  \href{https://doi.org/10.1103/PhysRev.89.1256}{\emph{Phys. Rev.} {\bfseries
+  89} (1953) 1256}.
+
+\bibitem{fruhwirth2001}
+R.~Fr{\"u}hwirth and M.~Liendl, \emph{Mixture models of multiple scattering:
+  computation and simulation},
+  \href{https://doi.org/10.1016/S0010-4655(01)00403-9}{\emph{Comput. Phys.
+  Commun.} {\bfseries 141} (2001) 230}.
+
+\bibitem{vonnardroff1926}
+R.~von Nardroff, \emph{Refraction of {X}-rays by small particles},
+  \href{https://doi.org/10.1103/PhysRev.28.240}{\emph{Phys. Rev.} {\bfseries
+  28} (1926) 240}.
+
+\bibitem{pfeiffer2008}
+F.~Pfeiffer, M.~Bech, O.~Bunk, P.~Kraft, E.~F. Eikenberry, C.~Br{\"o}nnimann
+  et~al., \emph{Hard-{X}-ray dark-field imaging using a grating
+  interferometer}, \href{https://doi.org/10.1038/nmat2096}{\emph{Nature Mater.}
+  {\bfseries 7} (2008) 134}.
+
+\bibitem{wang2015}
+H.~Wang, Y.~Kashyap and K.~Sawhney, \emph{Hard-{X}-ray directional dark-field
+  imaging using the speckle scanning technique},
+  \href{https://doi.org/10.1103/PhysRevLett.114.103901}{\emph{Phys. Rev. Lett.}
+  {\bfseries 114} (2015) 103901}.
+
+\bibitem{lynch2011}
+S.~K. Lynch, V.~Pai, J.~Auxier, A.~F. Stein, E.~E. Bennett, C.~K. Kemble
+  et~al., \emph{Interpretation of dark-field contrast and particle-size
+  selectivity in grating interferometers},
+  \href{https://doi.org/10.1364/AO.50.004310}{\emph{Appl. Opt.} {\bfseries 50}
+  (2011) 4310}.
+
+\bibitem{strobl2014}
+M.~Strobl, \emph{General solution for quantitative dark-field contrast imaging
+  with grating interferometers},
+  \href{https://doi.org/10.1038/srep07243}{\emph{Sci. Rep.} {\bfseries 4}
+  (2014) 7243}.
+
+\bibitem{stolzenberg2017}
+U.~Stolzenberg, A.~Frey, B.~Schwenker, P.~Wieduwilt, C.~Mari{\~n}as and
+  F.~L{\"u}tticke, \emph{Radiation length imaging with high-resolution
+  telescopes}, \href{https://doi.org/10.1016/j.nima.2016.06.086}{\emph{Nucl.
+  Instrum. Meth. A} {\bfseries 845} (2017) 173}.
+
+\bibitem{koch2024}
+S.~F. Koch, B.~Moser, A.~Lindner, V.~Dao et~al., \emph{Measuring the {ATLAS}
+  {ITk} pixel detector material via multiple scattering of positrons at the
+  {CERN} {PS}},
+  \href{https://doi.org/10.1140/epjc/s10052-025-14092-2}{\emph{Eur. Phys. J. C}
+  {\bfseries 85} (2025) 381}
+  [\href{https://arxiv.org/abs/2412.04686}{{\ttfamily 2412.04686}}].
+
+\bibitem{cmstracker2024}
+{Tracker Group of the CMS Collaboration}, \emph{Measurement of the fractional
+  radiation length of a pixel module for the {CMS} {Phase}-2 upgrade via the
+  multiple scattering of positrons},
+  \href{https://doi.org/10.1088/1748-0221/19/10/P10023}{\emph{JINST} {\bfseries
+  19} (2024) P10023} [\href{https://arxiv.org/abs/2407.13721}{{\ttfamily
+  2407.13721}}].
+
+\bibitem{poley2021}
+L.~Poley et~al., \emph{Mapping the material distribution of a complex structure
+  in an electron beam},
+  \href{https://doi.org/10.1088/1748-0221/16/01/P01010}{\emph{JINST} {\bfseries
+  16} (2021) P01010} [\href{https://arxiv.org/abs/2105.10128}{{\ttfamily
+  2105.10128}}].
+
+\bibitem{jansen2018}
+H.~Jansen and P.~Sch{\"u}tze, \emph{Feasibility of track-based multiple
+  scattering tomography}, \href{https://doi.org/10.1063/1.5005503}{\emph{Appl.
+  Phys. Lett.} {\bfseries 112} (2018) 144101}
+  [\href{https://arxiv.org/abs/1709.01009}{{\ttfamily 1709.01009}}].
+
+\bibitem{arling2022}
+J.-H. Arling and I.-M. Gregor, \emph{Material budget imaging with multi-{GeV}
+  electrons -- calibration and applications for 2{D} material scanning},
+  \href{https://doi.org/10.1088/1742-6596/2374/1/012007}{\emph{J. Phys. Conf.
+  Ser.} {\bfseries 2374} (2022) 012007}.
+
+\bibitem{kiedrowski2024}
+B.~C. Kiedrowski and E.~H. Vu, \emph{Transit-length distribution for particle
+  transport in binary {Markovian} mixed media},
+  \href{https://arxiv.org/abs/2412.19359}{{\ttfamily 2412.19359}}.
+
+\bibitem{larmier2018cls}
+C.~Larmier, A.~Lam, P.~Brantley, F.~Malvagi, T.~Palmer and A.~Zoia, \emph{Monte
+  {Carlo} chord length sampling for $d$-dimensional {Markov} binary mixtures},
+  \href{https://doi.org/10.1016/j.jqsrt.2017.09.014}{\emph{J. Quant. Spectrosc.
+  Radiat. Transf.} {\bfseries 204} (2018) 256}
+  [\href{https://arxiv.org/abs/1708.00765}{{\ttfamily 1708.00765}}].
+
+\bibitem{larmier2018pbs}
+C.~Larmier, A.~Zoia, F.~Malvagi, E.~Dumonteil and A.~Mazzolo,
+  \emph{{Poisson}-box sampling algorithms for three-dimensional {Markov} binary
+  mixtures}, \href{https://doi.org/10.1016/j.jqsrt.2017.10.020}{\emph{J. Quant.
+  Spectrosc. Radiat. Transf.} {\bfseries 206} (2018) 70}
+  [\href{https://arxiv.org/abs/1708.04260}{{\ttfamily 1708.04260}}].
+
+\bibitem{adams1989}
+M.~L. Adams, E.~W. Larsen and G.~C. Pomraning, \emph{Benchmark results for
+  particle transport in a binary {Markov} statistical medium},
+  \href{https://doi.org/10.1016/0022-4073(89)90072-1}{\emph{J. Quant.
+  Spectrosc. Radiat. Transf.} {\bfseries 42} (1989) 253}.
+
+\bibitem{vu2021angular}
+E.~H. Vu and B.~C. Kiedrowski, \emph{Angular deflection distribution for
+  condensed history electron transport in binary {Markovian} media},
+  \href{https://doi.org/10.13182/t130-36565}{\emph{Trans. Am. Nucl. Soc.}
+  {\bfseries 125} (2021) 427}.
+
+\bibitem{gao2024}
+C.-Z. Gao, Y.~Cai, J.-W. Yin, Z.-F. Fan et~al., \emph{Benchmark simulations of
+  radiative transfer in participating binary stochastic mixtures in two
+  dimensions}, \href{https://doi.org/10.1063/5.0208236}{\emph{Matter Radiat.
+  Extremes} {\bfseries 9} (2024) 067802}.
+
+\bibitem{levermore1986}
+C.~D. Levermore, G.~C. Pomraning, D.~L. Sanzo and J.~Wong, \emph{Linear
+  transport theory in a random medium},
+  \href{https://doi.org/10.1063/1.527320}{\emph{J. Math. Phys.} {\bfseries 27}
+  (1986) 2526}.
+
+\bibitem{su1996}
+B.~Su and G.~C. Pomraning, \emph{The {Fermi}-{Eyges} beam analysis for a
+  heterogeneous absorbing stochastic medium},
+  \href{https://doi.org/10.1016/0306-4549(96)00009-6}{\emph{Ann. Nucl. Energy}
+  {\bfseries 23} (1996) 1153}.
+
+\bibitem{krah2020}
+N.~Krah, C.~T. Qui{\~n}ones, J.~M. L{\'e}tang and S.~Rit, \emph{Scattering
+  proton {CT}}, \href{https://doi.org/10.1088/1361-6560/abbd18}{\emph{Phys.
+  Med. Biol.} {\bfseries 65} (2020) 225015}.
+
+\bibitem{sawakuchi2008}
+G.~O. Sawakuchi, U.~Titt, D.~Mirkovic and R.~Mohan, \emph{Density
+  heterogeneities and the influence of multiple {Coulomb} and nuclear
+  scatterings on the {Bragg} peak distal edge of proton therapy beams},
+  \href{https://doi.org/10.1088/0031-9155/53/17/010}{\emph{Phys. Med. Biol.}
+  {\bfseries 53} (2008) 4605}.
+
+\bibitem{titt2015}
+U.~Titt, M.~Sell, J.~Unkelbach, M.~Bangert, D.~Mirkovic, U.~Oelfke et~al.,
+  \emph{Degradation of proton depth dose distributions attributable to
+  microstructures in lung-equivalent material},
+  \href{https://doi.org/10.1118/1.4932625}{\emph{Med. Phys.} {\bfseries 42}
+  (2015) 6425}.
+
+\bibitem{ringbaek2017}
+T.~P. Ringb{\ae}k, Y.~Simeonov, M.~Witt, R.~Engenhart-Cabillic, G.~Kraft,
+  K.~Zink et~al., \emph{Modulation power of porous materials and usage as
+  ripple filter in particle therapy},
+  \href{https://doi.org/10.1088/1361-6560/aa5c28}{\emph{Phys. Med. Biol.}
+  {\bfseries 62} (2017) 2892}.
+
+\bibitem{baumann2019}
+K.~S. Baumann, V.~Flatten, U.~Weber, S.~Lautenschl{\"a}ger, F.~Eberle, K.~Zink
+  et~al., \emph{Effects of the {Bragg} peak degradation due to lung tissue in
+  proton therapy of lung cancer patients},
+  \href{https://doi.org/10.1186/s13014-019-1375-0}{\emph{Radiat. Oncol.}
+  {\bfseries 14} (2019) 183}.
+
+\bibitem{yu2024mst}
+P.~Yu, Z.~Pan, Z.~He, L.~Deng, Y.~Xu, Y.~Yu et~al., \emph{A new efficient
+  imaging reconstruction method for muon scattering tomography},
+  \href{https://doi.org/10.1016/j.nima.2024.169932}{\emph{Nucl. Instrum. Meth.
+  A} {\bfseries 1069} (2024) 169932}.
+
+\bibitem{yu2025momentum}
+P.~Yu, Z.~Pan, J.~Zhai, Y.~Xu, L.~Deng, Z.~He et~al., \emph{Improving muon
+  scattering tomography performance with a muon momentum measurement scheme},
+  \href{https://arxiv.org/abs/2509.12800}{{\ttfamily 2509.12800}}.
+
+\bibitem{torquato2002}
+S.~Torquato, \emph{Random Heterogeneous Materials: Microstructure and
+  Macroscopic Properties}. Springer, New York, 2002,
+  \href{https://doi.org/10.1007/978-1-4757-6355-3}{10.1007/978-1-4757-6355-3}.
+
+\bibitem{barndorffnielsen1982}
+O.~Barndorff-Nielsen, J.~Kent and M.~S{\o}rensen, \emph{Normal variance-mean
+  mixtures and {z} distributions},
+  \href{https://doi.org/10.2307/1402598}{\emph{Int. Stat. Rev.} {\bfseries 50}
+  (1982) 145}.
+
+\bibitem{andrews1974}
+D.~F. Andrews and C.~L. Mallows, \emph{Scale mixtures of normal distributions},
+  \href{https://doi.org/10.1111/j.2517-6161.1974.tb00989.x}{\emph{J. Roy.
+  Statist. Soc. B} {\bfseries 36} (1974) 99}.
+
+\bibitem{gottschalk2010}
+B.~Gottschalk, \emph{On the scattering power of radiotherapy protons},
+  \href{https://doi.org/10.1118/1.3264177}{\emph{Med. Phys.} {\bfseries 37}
+  (2010) 352} [\href{https://arxiv.org/abs/0908.1413}{{\ttfamily 0908.1413}}].
+
+\bibitem{brillinger1969}
+D.~R. Brillinger, \emph{The calculation of cumulants via conditioning},
+  \href{https://doi.org/10.1007/BF02532246}{\emph{Ann. Inst. Statist. Math.}
+  {\bfseries 21} (1969) 215}.
+
+\bibitem{agostinelli2003}
+S.~Agostinelli et~al., \emph{{Geant4}, a simulation toolkit},
+  \href{https://doi.org/10.1016/S0168-9002(03)01368-8}{\emph{Nucl. Instrum.
+  Meth. A} {\bfseries 506} (2003) 250}.
+
+\bibitem{allison2006}
+J.~Allison et~al., \emph{Geant4 developments and applications},
+  \href{https://doi.org/10.1109/TNS.2006.869826}{\emph{IEEE Trans. Nucl. Sci.}
+  {\bfseries 53} (2006) 270}.
+
+\bibitem{allison2016}
+J.~Allison et~al., \emph{Recent developments in {Geant4}},
+  \href{https://doi.org/10.1016/j.nima.2016.06.125}{\emph{Nucl. Instrum. Meth.
+  A} {\bfseries 835} (2016) 186}.
+
+\bibitem{ivanchenko2010}
+V.~N. Ivanchenko, O.~Kadri, M.~Maire and L.~Urban, \emph{Geant4 models for
+  simulation of multiple scattering},
+  \href{https://doi.org/10.1088/1742-6596/219/3/032045}{\emph{J. Phys. Conf.
+  Ser.} {\bfseries 219} (2010) 032045}.
+
+\bibitem{fuchs2017}
+H.~Fuchs et~al., \emph{Evaluation of {GATE}/{Geant4} multiple {Coulomb}
+  scattering algorithms for a 160 {MeV} proton beam},
+  \href{https://doi.org/10.1016/j.nimb.2017.08.006}{\emph{Nucl. Instrum. Meth.
+  B} {\bfseries 410} (2017) 122}.
+
+\bibitem{birge1932}
+R.~T. Birge, \emph{The calculation of errors by the method of least squares},
+  \href{https://doi.org/10.1103/PhysRev.40.207}{\emph{Phys. Rev.} {\bfseries
+  40} (1932) 207}.
+
+\bibitem{jansen2018datura}
+H.~Jansen et~al., \emph{Scattering studies with the {DATURA} beam telescope},
+  \href{https://doi.org/10.1007/978-981-13-1313-4_47}{\emph{Springer Proc.
+  Phys.} {\bfseries 212} (2018) 243}
+  [\href{https://arxiv.org/abs/1903.04169}{{\ttfamily 1903.04169}}].
+
+\bibitem{ahlburg2020}
+P.~Ahlburg et~al., \emph{{EUDAQ}, a data acquisition software framework for
+  common beam telescopes},
+  \href{https://doi.org/10.1088/1748-0221/15/01/P01038}{\emph{JINST} {\bfseries
+  15} (2020) P01038} [\href{https://arxiv.org/abs/1909.13725}{{\ttfamily
+  1909.13725}}].
+
+\bibitem{bisanz2020}
+T.~Bisanz et~al., \emph{{EUTelescope}: A modular reconstruction framework for
+  beam telescope data},
+  \href{https://doi.org/10.1088/1748-0221/15/09/P09020}{\emph{JINST} {\bfseries
+  15} (2020) P09020} [\href{https://arxiv.org/abs/2011.10356}{{\ttfamily
+  2011.10356}}].
+
+\bibitem{fruhwirth1987}
+R.~Fr{\"u}hwirth, \emph{Application of {Kalman} filtering to track and vertex
+  fitting}, \href{https://doi.org/10.1016/0168-9002(87)90887-4}{\emph{Nucl.
+  Instrum. Meth. A} {\bfseries 262} (1987) 444}.
+
+\bibitem{blobel2006}
+V.~Blobel, \emph{A new fast track-fit algorithm based on broken lines},
+  \href{https://doi.org/10.1016/j.nima.2006.05.156}{\emph{Nucl. Instrum. Meth.
+  A} {\bfseries 566} (2006) 14}.
+
+\bibitem{johnson2017}
+R.~P. Johnson, V.~A. Bashkirov, G.~Coutrakon, V.~Giacometti, P.~Karbasi, N.~T.
+  Karonis et~al., \emph{Results from a prototype proton-{CT} head scanner},
+  \href{https://doi.org/10.1016/j.phpro.2017.09.060}{\emph{Phys. Procedia}
+  {\bfseries 90} (2017) 209}.
+
+\bibitem{strong2024}
+G.~C. Strong et~al., \emph{{TomOpt}: differential optimisation for task- and
+  constraint-aware design of particle detectors in the context of muon
+  tomography}, \href{https://doi.org/10.1088/2632-2153/ad52e7}{\emph{Mach.
+  Learn. Sci. Tech.} {\bfseries 5} (2024) 035002}.
+
+\end{thebibliography}\endgroup
+
+\end{document}

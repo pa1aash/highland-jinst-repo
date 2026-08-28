@@ -62,7 +62,7 @@ configurations under both physics models. Recomputing the collapse coordinate wi
 model's own solid-calibrated $a_\mathrm{eff}$ gives, at \SI{200}{MeV}, slopes
 $-0.993\,[-1.298,-0.688]$ (WentzelVI) and $-1.030\,[-1.720,-0.340]$ (Urban), and at
 \SI{500}{MeV}, $-1.046\,[-1.270,-0.822]$ and
-$-1.002\,[-1.644,-0.359]$, respectively (Figure~\ref{fig:systematics}a). These are
+$-1.002\,[-1.644,-0.359]$, respectively (Figure~\ref{fig:systematics}). These are
 two-sided 95\% Student-$t$ OLS intervals with only four points and two residual degrees of
 freedom: all four intervals bracket the derived $-1$, while their breadth precludes a
 precision claim about a sub-$0.05$ model shift. The supported statement is compatibility of
@@ -81,8 +81,8 @@ systematic on the deconvolved amplitude, distinct from the exponent test.
 %   -40..-49 periodic and -59..-69 Voronoi)
 The qualitative foam-shape failure is likewise robust to the MSC model and anchored by
 Geant4: at the \SI{0.2}{mm} rectilinear foam cell the measured $\gamma_2$ is $1.97$ under
-WentzelVI and $0.90$ under Urban, both far above the homogeneous $\gamma_2=0$
-(Figure~\ref{fig:systematics}b). The absolute magnitude is MSC-model dependent, and the
+WentzelVI and $0.90$ under Urban, both far above the homogeneous $\gamma_2=0$.
+The absolute magnitude is MSC-model dependent, and the
 recovery scale is less constrained still: every rectilinear threshold crossing used for
 $c_\mathrm{homog}$ lies below the \SI{5}{\micro\metre} floor of the computed sweep and is
 extrapolated. The transport scale-mixture closure also degrades toward fine cells under
@@ -102,12 +102,17 @@ at the level of the floor-model accuracy, and its closure $k_\mathrm{eff}$ swing
 $\approx\!1$ (WentzelVI) to $\approx\!0.5$ (Urban). The diagnostic shows that the stochastic
 quantitative signal is not stable under the physics-model variation; it does not show that
 the effect is absent. We therefore anchor the quantitative collapse on the periodic
-lattices. The stochastic geometry is nonetheless validated, by the floor-free observable
-$\mathrm{Var}(t_\mathrm{act})/\mathrm{Var}(t_\mathrm{str})$ (Section~\ref{sec:break}): it
-needs no
-floor subtraction, reproduces the transport prediction to $\le\!1.3\%$ for the Voronoi family,
-and is our primary stochastic-topology validation. It is the angular-space $\Delta\kappa_4$
-magnitude that is qualitative, not the geometry effect itself. The same floor-sensitivity
+lattices. The floor-free observable
+$\mathrm{Var}(t_\mathrm{act})/\mathrm{Var}(t_\mathrm{str})$ (Section~\ref{sec:break}) needs
+no floor subtraction and reproduces the transport prediction to $\le\!1.3\%$, but it has
+been evaluated against Geant4 for the rectilinear and gyroid families only; no equivalent
+floor-free check has been run on the Voronoi fields. The stochastic geometry therefore rests
+on the transport tool as validated on the periodic families, not on a direct stochastic
+measurement, and it is the angular-space $\Delta\kappa_4$ magnitude that is qualitative
+rather than the geometry effect itself.
+% SOURCE: data/analysis/transport_vs_g4.md -- rectilinear and gyroid rows only; grep for
+%   "voronoi" returns 0 hits (checked 2026-08-15).  A dedicated floor-free Voronoi run would
+%   be the stronger fix and would let this claim be made directly for the stochastic family. The same floor-sensitivity
 appears in the diamond consistency corner, whose geometry excess is
 only $1$--$8\%$ of its raw fourth cumulant, so its recovered $C\,N_\mathrm{eff}$ carries a
 floor-model-dependent bias---low at \SI{200}{MeV}, on the line at \SI{500}{MeV}
@@ -125,7 +130,7 @@ spline through the control points---moves the periodic mean closure $k_\mathrm{e
 than $0.5\%$ under the cubic ($0.994$/$1.009$ at $200$/\SI{500}{MeV} against the quadratic
 $0.990$/$1.009$) and by at most $\approx\!1\%$ under the spline ($1.001$/$1.014$; $+1.04\%$ at
 \SI{200}{MeV}, $+0.48\%$ at \SI{500}{MeV}). This floor-form sensitivity is comparable to the
-$\pm0.01$ per-configuration closure uncertainty itself, so the periodic result does not rest
+$\pm0.01$ ensemble-mean closure uncertainty itself, so the periodic result does not rest
 on the floor functional form---in contrast to the stochastic Voronoi, whose small
 deconvolved signal swings with the floor (above).
 % SOURCE: analysis/e2_floor_thirdform.py on regenerated solid controls + periodic runs
@@ -175,14 +180,15 @@ than away from it.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{fig_systematics.pdf}
-  \caption{Model robustness of the fourth-cumulant results. (a) Collapse slopes for the
-  same four periodic configurations under both MSC models at each energy; error bars are
-  two-sided 95\% Student-$t$ OLS intervals ($n=4$), and the dashed line is the derived
-  $-1$. (b) Geant4 excess kurtosis at the \SI{0.2}{mm} rectilinear cell under WentzelVI
-  and Urban; both remain above the homogeneous value zero. The magnitude budget of the
-  model and fabrication systematics on $\Delta\kappa_4$ is given in
-  Table~\ref{tab:systematics}.}
+  \includegraphics[width=0.62\linewidth]{fig_systematics.pdf}
+  \caption{Model robustness of the collapse exponent. Slopes for the same four
+  periodic configurations under both MSC models at each energy, offset horizontally for
+  legibility; error bars are two-sided 95\% Student-$t$ OLS intervals ($n=4$, two residual
+  degrees of freedom), and the dashed line is the derived exponent $-1$, which both models
+  bracket at both energies. The directly simulated foam-scale excess kurtosis under the two
+  models ($\gamma_2=1.97$ and $0.90$ at the \SI{0.2}{mm} rectilinear cell) is quoted in the
+  text, and the magnitude budget of the model and fabrication systematics on
+  $\Delta\kappa_4$ is given in Table~\ref{tab:systematics}.}
   \label{fig:systematics}
 \end{figure}
 
@@ -197,9 +203,12 @@ kurtosis becomes small. The threshold envelope is extrapolated below the
 \SI{1}{\micro\metre}, at least two orders of magnitude below every detector-foam and
 printable feature. The practical consequence is therefore not a momentum-gated partition of
 foam scales but a broad failure: across the practical range ($\gtrsim\!\SI{100}{MeV}$),
-porous components of $\sim\!100\!-\!\SI{500}{\micro\metre}$ pore size carry a
-geometry-induced non-Gaussian tail ($\gamma_2\!\sim\!1\!-\!2.2$) that the homogeneous model
-cannot reproduce. The homogeneous limit returns only for sub-micron cells, or for momenta of
+porous components of $\sim\!100$--\SI{500}{\micro\metre} pore size carry a
+geometry-induced non-Gaussian tail ($\gamma_2\!\sim\!1$--$2.2$) that the homogeneous model
+cannot reproduce. Geant4 resolves a single point directly inside that band---the rectilinear
+lattice at \SI{0.2}{mm}, $\gamma_2=1.97$ (Section~\ref{sec:break})---while the rest of the
+range, including the entire smooth-TPMS contribution, is transport-predicted and
+geometry-resolution-limited. The homogeneous limit returns only for sub-micron cells, or for momenta of
 order tens of \si{MeV} where the lateral wandering finally exceeds the pore size, both
 outside the operating regime of foam- and print-based low-mass detectors. This concerns the
 distribution shape only: the width remains geometry-blind (Result~1), so
@@ -237,7 +246,7 @@ voxel-versus-step tension, which biases toward under-stating the failure.
 \emph{As-designed registration at fine cells.} The pinned-$\gamma_2$ prediction for
 periodic lattices at pore-scale cells assumes the as-designed transverse registration of
 cells along the depth, the same property that makes $N_\mathrm{eff}$ cell-independent. At
-$100\!-\!\SI{500}{\micro\metre}$ features, absolute print tolerances become order-unity
+$100$--\SI{500}{\micro\metre} features, absolute print tolerances become order-unity
 fractional perturbations and will partially decohere a printed lattice toward the stochastic
 (higher-$N_\mathrm{eff}$, lower-$\gamma_2$) branch; the print-realism systematic above was
 evaluated at the
@@ -246,7 +255,7 @@ same reason, extrapolating $\gamma_2$ to depths well beyond the $L=\SI{10}{mm}$ 
 rests on registration persisting against the lateral wander, which grows as $L^{3/2}$.
 
 \emph{The high-$N_\mathrm{eff}$ corner is qualitative.} The stochastic points carry
-$15\!-\!30\%$ $\Delta\kappa_4$ confidence intervals and scatter on both sides of
+$15$--$30\%$ $\Delta\kappa_4$ confidence intervals and scatter on both sides of
 the line (Section~\ref{sec:collapse}); the exponent is anchored by the periodic
 configurations and no sub-scaling is claimed within the cluster. The Voronoi quantitative
 closure is not stable under the MSC-model variation and is used as a qualitative exemplar
@@ -300,7 +309,7 @@ a qualitative exemplar.
 \SI{1000}{MeV}, with the \SI{1000}{MeV} runs covering the three periodic families
 (Table~\ref{tab:collapse}). The MSC-model band (periodic exponent robust; amplitude
 $-40$ to $-70\%$; foam $\gamma_2$ $1.97\!\to\!0.90$) and the print-realism band
-(dominant dimensional tolerance, $\sim\!10\!-\!18\%$ across the $f=0.40$
+(dominant dimensional tolerance, $\sim\!10$--$18\%$ across the $f=0.40$
 configurations; collapse coordinate $\le\!10\%$) are reported in full above.
 
 \emph{Second-order transport; simulation only.} The transport tool is a small-angle

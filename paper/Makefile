@@ -14,7 +14,8 @@ LATEXMK ?= $(if $(wildcard $(TEXBIN)/latexmk),$(TEXBIN)/latexmk,latexmk)
 LATEXMKFLAGS = -pdf -interaction=nonstopmode -halt-on-error
 FIGURES = ../figs/fig_mechanism.pdf ../figs/fig_geometry.pdf \
 	../figs/fig_pt.pdf ../figs/fig_validation.pdf \
-	../figs/fig_width_invariance.pdf ../figs/fig_neff_collapse_3energy.pdf \
+	../figs/fig_width_invariance.pdf ../figs/fig_scale_mixture.pdf \
+	../figs/fig_neff_collapse_3energy.pdf \
 	../figs/fig_boundary.pdf ../figs/fig_rocking.pdf \
 	../figs/fig_impact.pdf ../figs/fig_affordability.pdf \
 	../figs/fig_systematics.pdf
@@ -43,7 +44,8 @@ figures:
 	done
 	cd ../figs/src && for f in fig_geometry.py \
 	  fig_pt.py fig_validation.py \
-	  fig_width_invariance.py fig_neff_collapse_3energy.py fig_boundary.py \
+	  fig_width_invariance.py fig_scale_mixture.py \
+	  fig_neff_collapse_3energy.py fig_boundary.py \
 	  fig_rocking.py fig_impact.py fig_affordability.py \
 	  fig_systematics.py; do echo "== $$f"; $(PYTHON) $$f || exit 1; done
 	cd ../figs/src && echo "== fig_mechanism.tex" && \

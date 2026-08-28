@@ -40,7 +40,9 @@ def main():
                  lw=1.8, zorder=4,
                  solid_capstyle="round")
         runs = sorted(r["theta"] for r in cj["rows"] if r["topo"] == topo)
-        rug_y = 0.035 if topo == "rectilinear" else 0.075
+        # the rectilinear curve starts at N_eff = 2.08, so its rug row sits
+        # below that rather than on top of the curve's first point.
+        rug_y = 0.018 if topo == "rectilinear" else 0.075
         axL.plot(runs, [rug_y] * len(runs), marker=fs.MARKERS[topo],
                  transform=axL.get_xaxis_transform(), color=fs.COLORS[topo],
                  ms=4.8, mfc="white", mew=1.0, ls="", zorder=5, clip_on=False)
@@ -54,26 +56,24 @@ def main():
 
     # one subtle band: beyond 10 deg is transport prediction only (caption says so)
     axL.axvspan(ASHADE, AMAX + 0.3, color=fs.FAINT, alpha=0.16, lw=0, zorder=0)
-    # a very short in-band cue so the band reads without the caption
-    axL.text(17.7, 660, "prediction only", fontsize=8.5, color=fs.MUTE,
-             ha="right", va="top", zorder=1)
-
-    # label sits directly above the (self-evident) commensurability peak; no
-    # arrowhead/caret -- the peak is the gyroid maximum right below it.
-    axL.text(APEAK, 250, r"$\tan\alpha=1/4$", fontsize=9, color=fs.MUTE,
-             ha="center", va="bottom")
-    # direct curve labels (no legend in this figure)
-    axL.text(3.4, 8.4, "gyroid", fontsize=9.5, color=fs.COLORS["gyroid"],
-             ha="left", va="bottom")
-    axL.text(12.5, 3.55, "rectilinear", fontsize=9.5,
-             color=fs.COLORS["rectilinear"], ha="center", va="top")
-    fs.despine(axL)
-    fs.panel_title(axL, "a", "Predicted orientation response")
+    # ONE legend for both panels: they draw the same two topologies.  v4 wrote
+    # the topology names directly on the curves in panel (a) and again beside the
+    # points in panel (b), in topology colour -- four coloured words carrying what
+    # a three-line key carries once.
+    from matplotlib.lines import Line2D
+    axL.legend(
+        [Line2D([0], [0], color=fs.COLORS[t], ls=fs.LINESTYLES[t],
+                marker=fs.MARKERS[t], mfc="white", mec=fs.COLORS[t],
+                mew=1.1, ms=5.8, lw=1.6)
+         for t in ("rectilinear", "gyroid")],
+        ["rectilinear", "gyroid"],
+        loc="upper left", fontsize=8.5, handlelength=2.4,
+        labelspacing=0.35, handletextpad=0.6, borderaxespad=0.6,
+    )
+    fs.panel(axL, "a")
 
     # ---- (b) prefactor C*N_eff(alpha) with bootstrap 95% errors -----------------
     YLO, YHI = 0.1, 1.72
-    lab_pos = {"gyroid": (2.4, 1.32, "bottom"),
-               "rectilinear": (7.2, 0.82, "top")}
     for topo in ("rectilinear", "gyroid"):
         runs = sorted([r for r in cj["rows"] if r["topo"] == topo and r["dk4"] > 0],
                       key=lambda r: r["theta"])
@@ -86,8 +86,6 @@ def main():
         axR.errorbar(th, v, yerr=[v - lo, hi - v], fmt=fs.MARKERS[topo],
                      color=col, ms=5.8, mfc="white", mew=1.1, ls="",
                      elinewidth=0.9, capsize=2.4, capthick=0.8, zorder=4)
-        x, y, va = lab_pos[topo]
-        axR.text(x, y, topo, fontsize=9.5, color=col, ha="center", va=va)
 
     axR.axhline(1.0, color=fs.MUTE, lw=0.9, ls=(0, (4, 3)), zorder=2)
     axR.set_xlim(-0.6, 11.2)
@@ -96,8 +94,7 @@ def main():
     axR.set_yticks([0.5, 1.0, 1.5])
     axR.set_xlabel(r"incidence tilt $\alpha$ [deg]")
     axR.set_ylabel(r"$C\,N_\mathrm{eff}(\alpha)$")
-    fs.despine(axR)
-    fs.panel_title(axR, "b", "Geant4 closure under tilt")
+    fs.panel(axR, "b")
 
     fs.save(fig, "fig_rocking")
     return 0

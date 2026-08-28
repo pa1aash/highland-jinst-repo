@@ -40,8 +40,10 @@ material-budget channel is unaffected.
 %     vu2021angular inaccessible; the paper claims no priority. See DECISION_LOG.md. <<<
 
 A shape (fourth-moment) channel through printed lattices or detector foam is statistically
-costlier than the established width channel ($\sim\!10^3\!-\!10^4\times$ more protons), but
-remains feasible in seconds-to-minutes of proton-CT-class beam (Section~\ref{sec:afford}).
+costlier than the established width channel: $6\times10^3$--$3\times10^4$ times more protons
+for the printable configurations, rising to $2$--$3\times10^5$ for the hardest resolved
+stochastic case. It nonetheless remains feasible in seconds-to-minutes of proton-CT-class
+beam (Section~\ref{sec:afford}).
 The framework is simulation-validated against Geant4; a beam measurement is the natural next
 step. Because the law $\gamma_2(f,N_\mathrm{eff})$ is a closed-form, differentiable map from
 microstructure to observable, it can enter end-to-end differentiable detector-design
@@ -50,11 +52,6 @@ pipelines directly, with no learned surrogate~\cite{strong2024}.
 %  test-beam proposal), in their own words.]
 % [NO SOURCE --- do not state any quantitative future-performance claim.]
 
-\subsection*{Data and code availability}
-The Geant4 application and physics-list configuration, the analytic and voxel geometry
-generators, the transport-aware ray-tracer, and the cumulant-analysis and deconvolution
-pipeline, together with the recorded Voronoi seeds, are openly available in a Zenodo
-repository, and may be cited as:
-% AUTHOR-ONLY PLACEHOLDER 2 of 2 (Zenodo DOI, minted at deposit):
-[ZENODO DOI --- AUTHOR TO COMPLETE AFTER DEPOSIT]. Every campaign configuration in
-Table~\ref{tab:configs} is reproducible from the recorded seeds.
+% Data and code availability was promoted out of this section to a top-level unnumbered
+% section after the appendices (sections/data_availability.tex), per JINST's request that it
+% appear "at the end of articles ... to improve their discoverability".

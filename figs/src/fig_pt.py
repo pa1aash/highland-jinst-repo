@@ -49,31 +49,30 @@ for ax, t in zip(axes, ORDER):
     ax.axvline(fL, color=fs.MUTE, lw=0.9, ls=(0, (5, 4)), zorder=1)
 
     # Point masses share the bin-probability scale; no density-to-height mapping.
-    def lollipop(x, p, pos, ha, xlab):
+    # v4 also printed "$P(t{=}0)=0.25$" beside each atom, inside an opaque white
+    # patch, positioned by a clearance search over the continuum it would cover.
+    # The caption states the masses; the canvas just draws them.
+    def lollipop(x, p):
         ax.plot([x, x], [0, p], color=col, lw=2.2,
                 solid_capstyle="butt", zorder=4)
         ax.plot([x], [p], marker="o", ms=5.5,
                 mfc=col, mec=col, zorder=5)
-        ax.text(xlab, p + 0.012, rf"$P(t{{=}}{pos})={p:.2f}$",
-                fontsize=8.5, color=col, ha=ha, va="bottom")
 
     if p_void > 0.005:
-        lollipop(0.0, p_void, "0", "left", 0.35)
+        lollipop(0.0, p_void)
     if p_solid > 0.005:
-        lollipop(L, p_solid, "L", "right", L - 0.35)
+        lollipop(L, p_solid)
 
-    neff = D["f_designed"] * (1.0 - D["f_designed"]) * L**2 / d["var_t_mm2"]
-    fs.panel_title(ax, "abc"[ORDER.index(t)],
-                   rf"{fs.TOPO_LABEL[t]}\quad $N_\mathrm{{eff}}={neff:.1f}$")
+    ax.text(0.5, 1.03,
+            rf"\textbf{{({'abc'[ORDER.index(t)]})}}\quad {fs.TOPO_LABEL[t]}",
+            transform=ax.transAxes, ha="center", va="bottom",
+            fontsize=9.5, color=fs.HERO)
     ax.set_xlim(-0.45, L + 0.45)
     ax.set_xticks([0, 2, 4, 6, 8, 10])
-    fs.despine(ax)
 
 axes[0].set_ylim(0, 0.295)
 axes[0].set_yticks([0, 0.1, 0.2])
 axes[0].set_ylabel(rf"probability per \SI{{{BINW:g}}}{{mm}} bin")
-axes[2].text(fL, 0.278, r"designed $fL$", fontsize=8.5,
-             color=fs.MUTE, ha="center", va="top")
 fig.supxlabel(r"material line-integral $t$ [mm]", fontsize=10)
 
 fs.save(fig, "fig_pt")

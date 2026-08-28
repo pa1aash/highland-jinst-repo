@@ -5,11 +5,14 @@ Single-particle gun fired through a target slab (a topology geometry from
 angle** per event. This is the transport engine behind E0, the full campaign,
 and the MSC systematic (E5).
 
-> **Status: stubs only (S0).** The files below are empty placeholders describing
-> intended structure. S1 implements them and gets the app building + running a
-> single track through a slab. Nothing here compiles yet.
+> **Status: implemented and in use.** The application below is complete (1113 lines
+> across `src/` and `include/`) and is the engine that produced every Geant4 number
+> in the manuscript. Build it with `make -C sim` (CMake + Geant4 11.3.2); see
+> `USAGE.md` and `make campaign` for the run entry points. The "stubs only (S0)"
+> note that stood here was left over from the S0 planning stage and was never
+> updated once S1 landed.
 
-## Intended structure
+## Structure
 
 | File | Role |
 |---|---|

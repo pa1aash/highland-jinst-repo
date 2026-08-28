@@ -29,8 +29,9 @@ sampling, uses one $48$th of the cell ($\approx\SI{52}{\micro\metre}$ at the \SI
 campaign cell), while the smooth TPMS (gyroid, Schwarz-P, diamond) and the stochastic
 Voronoi use one $32$nd ($\approx\SI{78}{\micro\metre}$). The stochastic Voronoi fields are
 single seeded realisations per fill fraction, reproducible from the recorded seeds.
-Ray-tracing $f$ and $\mathrm{Var}(t)$ across the pitch range \SIrange{21}{78}{\micro\metre}
-at the campaign cell, the four load-bearing topologies are converged to $<\!1\%$ in both
+When $f$ and $\mathrm{Var}(t)$ are ray-traced across the pitch range
+\SIrange{21}{78}{\micro\metre} at the campaign cell, the four load-bearing topologies are
+converged to $<\!1\%$ in both
 $f$ and $\mathrm{Var}(t)$ at their operating pitch (rectilinear at \SI{52}{\micro\metre};
 gyroid, Schwarz-P, and Voronoi at \SI{78}{\micro\metre}), so the geometric input to
 $N_\mathrm{eff}$ is pitch-stable at the resolution used. The diamond field, the
@@ -61,7 +62,7 @@ kink angles and the realised solid path length $t_\mathrm{pla}$ (the geometry pr
 % SOURCE: sim/campaign.py (/mcs/gun/spotXY = CELL); sim/src/RunAction.cc (ntuple)
 Campaign statistics per configuration and energy: $3\times10^6$ protons (rectilinear,
 Schwarz-P), $6\times10^6$ (gyroid), and $3\times10^7$ (diamond and Voronoi, the small-signal
-families at high $N_\mathrm{eff}$), with $10^7$ per solid control ($t=2\!-\!\SI{16}{mm}$)
+families at high $N_\mathrm{eff}$), with $10^7$ per solid control ($t=2$--\SI{16}{mm})
 and $3\times10^6$ empty-frame events; all runs carry recorded seeds. Statistical intervals
 on $\Delta\kappa_4$ are bootstrap estimates ($300$ resamples of $4\times10^5$-event
 subsamples scaled by the moment-estimator sampling law; the tilt-scan intervals use $2000$
@@ -95,7 +96,7 @@ The all-order form matters here because a small kurtosis signal sitting on a lar
 floor is biased high by any low-order (mean-thickness) expansion, an effect that scales with
 the path skewness and inversely with the signal. We adopt a constrained physical-form floor
 $\kappa_M(t)=b\,t+b_2\,t^2$ through the origin (fit to solid controls at
-$t\in\{2,3,4,5,8,16\}$ mm to $<\!1\%$), which removes an interpolation-artifact
+$t\in\{2,3,4,5,8,16\}$~mm to $<\!1\%$), which removes an interpolation-artefact
 systematic.
 % SOURCE: data/analysis/e2_methods_lock.md; analysis/e2_analysis.py (build_floor);
 %   STATE.md Phase-0b (physical-form floor).
@@ -145,11 +146,18 @@ The locked physics list rests on the WentzelVI + single-Coulomb split; the few-p
 solid-slab width offsets it produces are consistent with the published Geant4 proton-MCS
 validation literature~\cite{fuchs2017}. Because Fuchs et al.\ evaluate an earlier
 Geant4/MSC-default generation, we also anchor the offset directly to analytic theory: the
-Highland parameterization is itself a percent-level fit to the Moli\`ere/Fano/Hanson
-scattering-power theory, accurate to $\approx\!5\%$ over the relevant thickness
-range~\cite{highland1975,lynchdahl1991,gottschalk2010}, so the $-3$ to $-5\%$
-Geant4-vs-Highland core-width residual (Section~\ref{sec:validation}) sits within the
-parameterization's own intrinsic accuracy rather than signalling a transport error. As a
+Highland parametrisation is an empirical fit to Moli\`ere/Bethe/Hanson
+theory~\cite{highland1975,gottschalk2010}, and its accuracy across materials and
+thicknesses is at the ten-percent level---Lynch and Dahl find the standard form good to
+better than $11\%$ for all $Z$ over $10^{-3}<x/X_0<100$~\cite{lynchdahl1991}. The $-3.1$ to
+$-5.2\%$ Geant4-vs-Highland core-width residual (Section~\ref{sec:validation}) therefore
+sits well inside the parametrisation's own intrinsic accuracy rather than signalling a
+transport error.
+% SOURCE: lynchdahl1991 (NIM B58 6) sec.9: eq.(12), the 13.6 MeV / 0.088 standard form, is
+%   "good to better than 11% everywhere"; the original Highland form is "good to better
+%   than 17%". gottschalk2010 sec.2.7: Highland "parameterized Moliere/Bethe/Hanson theory"
+%   -- NOT the Fano form, which Gottschalk keeps distinct -- and is "not computed from a
+%   scattering power". Both re-read from primary text 2026-08-15. As a
 model systematic we re-run a subset of the campaign on byte-identical geometry under an
 alternative MSC model (\texttt{G4EmStandardPhysics\_option3}, UrbanMsc-based), a
 deliberately large, conservative perturbation: it lowers the effective scattering power by
